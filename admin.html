@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Admin — Grufind</title>
+  <meta name="description" content="Panel Admin Grufind — Setiap Detik Terukur, Setiap Like Bernilai." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --primary: #0f172a;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --success: #059669;
+      --danger: #dc2626;
+      --warning-bg: #fffbeb;
+      --warning-border: #fde68a;
+      --warning-text: #92400e;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-tagline {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+
+    nav a:hover {
+      background: #f1f5f9;
+    }
+
+    nav a.active-link {
+      color: var(--accent);
+      background: #eff6ff;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 24px auto;
+      padding: 0 20px 48px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .kpi-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .kpi-value {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-top: 4px;
+    }
+
+    .kpi-value.green {
+      color: var(--success);
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 22px;
+      align-items: start;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    h2 {
+      font-size: 1.18rem;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: #ffffff;
+    }
+
+    textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-approve {
+      background: var(--success);
+      color: #ffffff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-reject {
+      background: var(--danger);
+      color: #ffffff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .item-box {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 14px;
+      background: #ffffff;
+      font-size: 0.86rem;
+    }
+
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: var(--accent);
+    }
+
+    .badge.match-ok {
+      background: #ecfdf5;
+      color: #065f46;
+    }
+
+    .badge.match-no {
+      background: #fef2f2;
+      color: #991b1b;
+    }
+
+    .actions-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .status-note {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--success);
+      display: none;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: #f8fafc;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    @media (max-width: 880px) {
+      .section-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div>
+        <a href="index.html" class="brand-title">Grufind</a>
+        <span class="brand-tagline">Setiap Detik Terukur, Setiap Like Bernilai.</span>
+      </div>
+      <nav>
+        <a href="index.html">Beranda</a>
+        <a href="pasang-iklan.html">Pasang Iklan</a>
+        <a href="dompet.html">Dompet</a>
+        <a href="blog.html">Panduan</a>
+        <a href="admin.html" class="active-link">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div style="margin-bottom:18px;">
+      <h1>Panel Admin Grufind</h1>
+      <p class="subtitle">
+        Kelola 3 slot iklan spesial di paling atas beranda, pantau pendaftar otomatis, verifikasi pencairan rekening, dan awasi akumulasi like serta saldo admin.
+      </p>
+    </div>
+
+    <!-- Ringkasan Metrik -->
+    <section class="kpi-grid">
+      <div class="card">
+        <span class="kpi-label">Total Pendaftar Terverifikasi</span>
+        <div class="kpi-value" id="adminTotalUsers">0</div>
+      </div>
+
+      <div class="card">
+        <span class="kpi-label">Total Like Tervalidasi</span>
+        <div class="kpi-value" id="adminTotalLikes">0</div>
+      </div>
+
+      <div class="card">
+        <span class="kpi-label">Akumulasi Saldo Admin</span>
+        <div class="kpi-value green" id="adminBalance">Rp0</div>
+        <div style="font-size:0.78rem; color:var(--muted); margin-top:2px;">
+          Otomatis bertambah Rp80 per like valid (Rp120 ke pengguna).
+        </div>
+      </div>
+    </section>
+
+    <div class="section-grid">
+
+      <!-- Pengaturan 3 Slot Iklan Spesial Paling Atas -->
+      <section class="card">
+        <h2>Atur 3 Slot Iklan Spesial (Slider Atas)</h2>
+        <form id="specialSlotForm">
+          <div class="form-group">
+            <label for="slotSelect">Pilih Slot Iklan Spesial</label>
+            <select id="slotSelect">
+              <option value="slot_1">Slot Spesial #1</option>
+              <option value="slot_2">Slot Spesial #2</option>
+              <option value="slot_3">Slot Spesial #3</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="slotTitle">Judul Iklan Spesial *</label>
+            <input type="text" id="slotTitle" placeholder="Judul yang tampil di slider paling atas" required />
+          </div>
+
+          <div class="form-group">
+            <label for="slotDesc">Deskripsi Singkat *</label>
+            <textarea id="slotDesc" placeholder="Ringkasan penawaran atau kampanye spesial..." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="slotUrl">Tautan Tujuan (URL) *</label>
+            <input type="url" id="slotUrl" placeholder="https://contoh-tujuan.com" required />
+          </div>
+
+          <button type="submit" class="btn-primary" id="saveSlotBtn">Simpan Slot Iklan Spesial</button>
+          <div class="status-note" id="slotSavedMsg">Slot iklan spesial berhasil diperbarui.</div>
+        </form>
+      </section>
+
+      <!-- Verifikasi Pencairan Rekening -->
+      <section class="card">
+        <h2>Verifikasi Pencairan Rekening</h2>
+        <p class="subtitle" style="margin-bottom:12px;">
+          Pastikan <strong>Nama Rekening</strong> sama persis dengan <strong>Nama Pendaftaran</strong> sebelum menyetujui pencairan.
+        </p>
+
+        <div class="stack" id="adminWithdrawalsList">
+          <div style="color:var(--muted); font-size:0.88rem;">Memuat data pengajuan pencairan...</div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Daftar Anggota & ID Otomatis -->
+    <section class="card">
+      <h2>Daftar Anggota & ID Otomatis (Identitas Publik)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID Publik</th>
+              <th>Nama Pendaftaran (Rekening)</th>
+              <th>Jenis Kelamin</th>
+              <th>No. HP</th>
+              <th>Saldo (Rp)</th>
+            </tr>
+          </thead>
+          <tbody id="adminUsersTableBody">
+            <tr><td colspan="5" style="color:var(--muted);">Memuat data anggota...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      updateDoc,
+      onSnapshot,
+      increment,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+    // GANTI DENGAN KONFIGURASI FIREBASE PROJECT KHUSUS GRUFIND
+    const firebaseConfig = {
+      apiKey: "ISI_API_KEY_GRUFIND",
+      authDomain: "ISI_AUTH_DOMAIN_GRUFIND.firebaseapp.com",
+      projectId: "ISI_PROJECT_ID_GRUFIND",
+      storageBucket: "ISI_STORAGE_BUCKET_GRUFIND.firebasestorage.app",
+      messagingSenderId: "ISI_MESSAGING_SENDER_ID",
+      appId: "ISI_APP_ID_GRUFIND"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // 1. Pantau jumlah pendaftar & tabel anggota
+    const adminTotalUsers = document.getElementById("adminTotalUsers");
+    const adminUsersTableBody = document.getElementById("adminUsersTableBody");
+
+    onSnapshot(collection(db, "users"), (snap) => {
+      adminTotalUsers.textContent = snap.size.toLocaleString("id-ID");
+
+      if (snap.empty) {
+        adminUsersTableBody.innerHTML = `<tr><td colspan="5" style="color:var(--muted);">Belum ada pendaftar.</td></tr>`;
+        return;
+      }
+
+      adminUsersTableBody.innerHTML = snap.docs.map((d) => {
+        const u = d.data();
+        return `
+          <tr>
+            <td><strong>${u.public_id || "-"}</strong></td>
+            <td>${u.fullName || "-"}</td>
+            <td>${u.gender || "-"}</td>
+            <td>${u.phone || "-"}</td>
+            <td>Rp${Number(u.balance || 0).toLocaleString("id-ID")}</td>
+          </tr>
+        `;
+      }).join("");
+    });
+
+    // 2. Pantau saldo admin & total like tervalidasi
+    onSnapshot(doc(db, "admin_stats", "summary"), (snap) => {
+      if (snap.exists()) {
+        const s = snap.data();
+        document.getElementById("adminTotalLikes").textContent =
+          Number(s.totalValidatedLikes || 0).toLocaleString("id-ID");
+        document.getElementById("adminBalance").textContent =
+          "Rp" + Number(s.totalAdminBalance || 0).toLocaleString("id-ID");
+      }
+    });
+
+    // 3. Simpan pengaturan 3 slot iklan spesial di paling atas
+    const specialSlotForm = document.getElementById("specialSlotForm");
+    const slotSavedMsg = document.getElementById("slotSavedMsg");
+
+    specialSlotForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      slotSavedMsg.style.display = "none";
+
+      const slotKey = document.getElementById("slotSelect").value;
+      const title = document.getElementById("slotTitle").value.trim();
+      const description = document.getElementById("slotDesc").value.trim();
+      const targetUrl = document.getElementById("slotUrl").value.trim();
+
+      try {
+        await setDoc(doc(db, "special_slots", slotKey), {
+          title,
+          description,
+          targetUrl,
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+
+        slotSavedMsg.textContent = `${slotKey.replace("_", " ").toUpperCase()} berhasil disimpan.`;
+        slotSavedMsg.style.display = "block";
+      } catch (err) {
+        alert("Gagal menyimpan slot iklan: " + err.message);
+      }
+    });
+
+    // 4. Pantau & proses pencairan rekening
+    const adminWithdrawalsList = document.getElementById("adminWithdrawalsList");
+
+    function norm(s) {
+      return (s || "").trim().toLowerCase().replace(/\s+/g, " ");
+    }
+
+    onSnapshot(collection(db, "withdrawals"), (snap) => {
+      if (snap.empty) {
+        adminWithdrawalsList.innerHTML = `<div style="color:var(--muted); font-size:0.88rem;">Belum ada pengajuan pencairan.</div>`;
+        return;
+      }
+
+      const items = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      adminWithdrawalsList.innerHTML = items.map((w) => {
+        const isMatched = norm(w.accountHolderName) === norm(w.registeredName);
+        const matchBadge = isMatched
+          ? `<span class="badge match-ok">Nama Cocok</span>`
+          : `<span class="badge match-no">Nama Tidak Sama</span>`;
+
+        const canAct = w.status === "Menunggu Verifikasi";
+
+        return `
+          <div class="item-box">
+            <div class="item-top">
+              <div>
+                <strong>Rp${Number(w.amount || 0).toLocaleString("id-ID")}</strong> &bull; ${w.bankName || "-"} (${w.accountNumber || "-"})
+              </div>
+              <div style="display:flex; gap:6px; align-items:center;">
+                ${matchBadge}
+                <span class="badge">${w.status || "Menunggu"}</span>
+              </div>
+            </div>
+            <div style="color:var(--muted); font-size:0.82rem;">
+              ID Publik: <strong>${w.publicId || "-"}</strong> &bull;
+              Nama Rekening: <strong>${w.accountHolderName || "-"}</strong> &bull;
+              Nama Akun: <strong>${w.registeredName || "-"}</strong>
+            </div>
+            ${canAct ? `
+              <div class="actions-row">
+                <button type="button" class="btn-approve" data-approve="${w.id}">Setujui Pencairan</button>
+                <button type="button" class="btn-reject" data-reject="${w.id}" data-uid="${w.userId}" data-amt="${w.amount}">Tolak & Kembalikan Saldo</button>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+
+      document.querySelectorAll("[data-approve]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = btn.dataset.approve;
+          await updateDoc(doc(db, "withdrawals", id), {
+            status: "Disetujui",
+            processedAt: serverTimestamp()
+          });
+        });
+      });
+
+      document.querySelectorAll("[data-reject]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = btn.dataset.reject;
+          const uid = btn.dataset.uid;
+          const amt = Number(btn.dataset.amt || 0);
+          await updateDoc(doc(db, "withdrawals", id), {
+            status: "Ditolak",
+            processedAt: serverTimestamp()
+          });
+          if (uid && amt > 0) {
+            await updateDoc(doc(db, "users", uid), {
+              balance: increment(amt)
+            });
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
