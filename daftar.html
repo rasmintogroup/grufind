@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daftar & Masuk — Grufind</title>
+  <meta name="description" content="Pendaftaran dan akses akun Grufind — Setiap Detik Terukur, Setiap Like Bernilai." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --primary: #0f172a;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --success: #059669;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --danger-text: #991b1b;
+      --warning-bg: #fffbeb;
+      --warning-border: #fde68a;
+      --warning-text: #92400e;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-tagline {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+
+    nav a:hover {
+      background: #f1f5f9;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 28px auto;
+      padding: 0 20px 40px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #f1f5f9;
+      padding: 5px;
+      border-radius: 10px;
+      margin-bottom: 22px;
+    }
+
+    .mode-btn {
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      background: transparent;
+      color: var(--muted);
+      transition: all 0.2s;
+    }
+
+    .mode-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+
+    h1 {
+      font-size: 1.45rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .bank-warning {
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      border-left: 5px solid #d97706;
+      color: var(--warning-text);
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      margin-bottom: 20px;
+    }
+
+    .bank-warning strong {
+      display: block;
+      font-size: 0.94rem;
+      margin-bottom: 4px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.93rem;
+      color: var(--text);
+      background: #ffffff;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.86rem;
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+
+    .checkbox-row input {
+      width: auto;
+      margin-top: 3px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-submit:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .alert-box {
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      margin-top: 14px;
+      display: none;
+    }
+
+    .alert-error {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    .alert-success {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+    }
+
+    .logged-box {
+      display: none;
+      text-align: center;
+      padding: 10px 0;
+    }
+
+    .id-badge {
+      display: inline-block;
+      margin: 12px 0;
+      padding: 10px 18px;
+      border-radius: 10px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: var(--accent);
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .action-links {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .btn-secondary {
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.9rem;
+      background: var(--surface);
+      cursor: pointer;
+    }
+
+    @media (max-width: 600px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div>
+        <a href="index.html" class="brand-title">Grufind</a>
+        <span class="brand-tagline">Setiap Detik Terukur, Setiap Like Bernilai.</span>
+      </div>
+      <nav>
+        <a href="index.html">Beranda</a>
+        <a href="pasang-iklan.html">Pasang Iklan</a>
+        <a href="dompet.html">Dompet</a>
+        <a href="blog.html">Panduan</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="card">
+
+      <!-- Tampilan Jika Sudah Masuk -->
+      <div class="logged-box" id="loggedInView">
+        <h2>Akun Grufind Aktif</h2>
+        <p class="subtitle" style="margin-bottom:6px;">Di halaman publik situs, identitas Anda tampil sebagai ID unik berikut:</p>
+        <div class="id-badge" id="activePublicId">GF-000000</div>
+        <p style="font-size:0.88rem; color:var(--muted);">
+          Nama terdaftar untuk pencairan rekening: <strong id="activeFullName">-</strong>
+        </p>
+
+        <div class="action-links">
+          <a href="index.html" class="btn-submit" style="width:auto;">Ke Beranda Iklan</a>
+          <a href="dompet.html" class="btn-secondary">Buka Dompet</a>
+          <button type="button" class="btn-secondary" id="logoutBtn">Keluar</button>
+        </div>
+      </div>
+
+      <!-- Form Daftar / Masuk -->
+      <div id="authFormsView">
+        <div class="mode-switch">
+          <button type="button" class="mode-btn active" id="tabRegister">Daftar Akun Baru</button>
+          <button type="button" class="mode-btn" id="tabLogin">Masuk Akun</button>
+        </div>
+
+        <!-- FORM PENDAFTARAN LENGKAP -->
+        <form id="registerForm">
+          <h1>Pendaftaran Anggota Grufind</h1>
+          <p class="subtitle">
+            Lengkapi data identitas secara akurat. Nama asli tidak ditampilkan ke publik; sistem akan menerbitkan <strong>ID Otomatis</strong> untuk akun Anda.
+          </p>
+
+          <div class="bank-warning">
+            <strong>Peringatan Penting Pencairan Dana</strong>
+            Nama lengkap yang Anda isi saat pendaftaran <strong>wajib sama persis</strong> dengan nama pemilik rekening tujuan pencairan. Apabila nama tidak sama, pencairan dana <strong>tidak dapat diproses</strong>.
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group full">
+              <label for="fullName">Nama Lengkap (Sesuai Rekening Pencairan) *</label>
+              <input type="text" id="fullName" name="fullName" placeholder="Contoh: Budi Santoso" required />
+            </div>
+
+            <div class="form-group">
+              <label for="birthPlace">Tempat Lahir *</label>
+              <input type="text" id="birthPlace" name="birthPlace" placeholder="Contoh: Tanjung Pinang" required />
+            </div>
+
+            <div class="form-group">
+              <label for="birthDate">Tanggal Lahir *</label>
+              <input type="date" id="birthDate" name="birthDate" required />
+            </div>
+
+            <div class="form-group">
+              <label for="gender">Jenis Kelamin *</label>
+              <select id="gender" name="gender" required>
+                <option value="">-- Pilih Jenis Kelamin --</option>
+                <option value="Laki-laki">Laki-laki</option>
+                <option value="Perempuan">Perempuan</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Nomor HP Aktif *</label>
+              <input type="tel" id="phone" name="phone" placeholder="Contoh: 081234567890" required />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email *</label>
+              <input type="email" id="email" name="email" placeholder="nama@email.com" required />
+            </div>
+
+            <div class="form-group">
+              <label for="password">Kata Sandi (Minimal 6 Karakter) *</label>
+              <input type="password" id="password" name="password" minlength="6" placeholder="Buat kata sandi" required />
+            </div>
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="agreeBankRule" required />
+            <span>
+              Saya memahami dan menyetujui bahwa nama pendaftaran harus sama persis dengan nama pemilik rekening pencairan (jika berbeda maka tidak bisa dicairkan), identitas publik memakai ID otomatis, serta setiap iklan yang sama memiliki jeda 30 hari.
+            </span>
+          </label>
+
+          <button type="submit" class="btn-submit" id="registerSubmitBtn">Daftar & Terbitkan ID Otomatis</button>
+        </form>
+
+        <!-- FORM MASUK AKUN -->
+        <form id="loginForm" style="display:none;">
+          <h1>Masuk ke Grufind</h1>
+          <p class="subtitle">Masuk menggunakan email dan kata sandi akun yang sudah terdaftar.</p>
+
+          <div class="form-group">
+            <label for="loginEmail">Email</label>
+            <input type="email" id="loginEmail" required placeholder="nama@email.com" />
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword">Kata Sandi</label>
+            <input type="password" id="loginPassword" required placeholder="Masukkan kata sandi" />
+          </div>
+
+          <button type="submit" class="btn-submit" id="loginSubmitBtn">Masuk</button>
+        </form>
+
+        <div class="alert-box alert-error" id="errorAlert"></div>
+        <div class="alert-box alert-success" id="successAlert"></div>
+      </div>
+
+    </div>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import {
+      getAuth,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      getDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+    // GANTI DENGAN KONFIGURASI FIREBASE PROJECT KHUSUS GRUFIND
+    const firebaseConfig = {
+      apiKey: "ISI_API_KEY_GRUFIND",
+      authDomain: "ISI_AUTH_DOMAIN_GRUFIND.firebaseapp.com",
+      projectId: "ISI_PROJECT_ID_GRUFIND",
+      storageBucket: "ISI_STORAGE_BUCKET_GRUFIND.firebasestorage.app",
+      messagingSenderId: "ISI_MESSAGING_SENDER_ID",
+      appId: "ISI_APP_ID_GRUFIND"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const tabRegister = document.getElementById("tabRegister");
+    const tabLogin = document.getElementById("tabLogin");
+    const registerForm = document.getElementById("registerForm");
+    const loginForm = document.getElementById("loginForm");
+    const errorAlert = document.getElementById("errorAlert");
+    const successAlert = document.getElementById("successAlert");
+    const loggedInView = document.getElementById("loggedInView");
+    const authFormsView = document.getElementById("authFormsView");
+
+    function showError(msg) {
+      successAlert.style.display = "none";
+      errorAlert.textContent = msg;
+      errorAlert.style.display = "block";
+    }
+
+    function showSuccess(msg) {
+      errorAlert.style.display = "none";
+      successAlert.textContent = msg;
+      successAlert.style.display = "block";
+    }
+
+    function clearAlerts() {
+      errorAlert.style.display = "none";
+      successAlert.style.display = "none";
+    }
+
+    tabRegister.addEventListener("click", () => {
+      clearAlerts();
+      tabRegister.classList.add("active");
+      tabLogin.classList.remove("active");
+      registerForm.style.display = "block";
+      loginForm.style.display = "none";
+    });
+
+    tabLogin.addEventListener("click", () => {
+      clearAlerts();
+      tabLogin.classList.add("active");
+      tabRegister.classList.remove("active");
+      loginForm.style.display = "block";
+      registerForm.style.display = "none";
+    });
+
+    function generatePublicId() {
+      const randomNum = Math.floor(100000 + Math.random() * 900000);
+      return `GF-${randomNum}`;
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        const snap = await getDoc(doc(db, "users", user.uid));
+        const data = snap.exists() ? snap.data() : {};
+        document.getElementById("activePublicId").textContent = data.public_id || "GF-AKTIF";
+        document.getElementById("activeFullName").textContent = data.fullName || user.email;
+        authFormsView.style.display = "none";
+        loggedInView.style.display = "block";
+      } else {
+        loggedInView.style.display = "none";
+        authFormsView.style.display = "block";
+      }
+    });
+
+    registerForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearAlerts();
+
+      const submitBtn = document.getElementById("registerSubmitBtn");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Memproses Pendaftaran...";
+
+      const fullName = document.getElementById("fullName").value.trim();
+      const birthPlace = document.getElementById("birthPlace").value.trim();
+      const birthDate = document.getElementById("birthDate").value;
+      const gender = document.getElementById("gender").value;
+      const phone = document.getElementById("phone").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      try {
+        const cred = await createUserWithEmailAndPassword(auth, email, password);
+        const uid = cred.user.uid;
+        const publicId = generatePublicId();
+
+        await setDoc(doc(db, "users", uid), {
+          public_id: publicId,
+          fullName: fullName,
+          birthPlace: birthPlace,
+          birthDate: birthDate,
+          gender: gender,
+          phone: phone,
+          email: email,
+          balance: 0,
+          createdAt: serverTimestamp()
+        });
+
+        showSuccess(`Pendaftaran berhasil. ID Otomatis Anda adalah ${publicId}.`);
+      } catch (err) {
+        showError("Gagal mendaftar: " + err.message);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Daftar & Terbitkan ID Otomatis";
+      }
+    });
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearAlerts();
+
+      const submitBtn = document.getElementById("loginSubmitBtn");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sedang Masuk...";
+
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPassword").value;
+
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        showSuccess("Berhasil masuk ke akun Grufind.");
+      } catch (err) {
+        showError("Gagal masuk: " + err.message);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Masuk";
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      await signOut(auth);
+      clearAlerts();
+    });
+  </script>
+</body>
+</html>
