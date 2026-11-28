@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grufind — Mulai dari kotamu, terhubung ke grup yang tepat.</title>
+  <meta name="description" content="Mulai dari kotamu, terhubung ke grup yang tepat. Jelajah grup lokal dan nasional untuk hobi, jual beli, dan bisnis di Grufind." />
+  <style>
+    :root {
+      /* Dominasi Biru Air Elektrik (Elemen Air) */
+      --air-elektrik: #0095ff;
+      --air-elektrik-gelap: #006fd6;
+      --air-elektrik-muda: #e6f4ff;
+
+      /* Palet 6 Elemen: Api, Tanah, Air, Udara, Besi, Kayu */
+      --elemen-api: #ea580c;
+      --elemen-tanah: #854d0e;
+      --elemen-air: #0095ff;
+      --elemen-udara: #f8fafc;
+      --elemen-besi: #334155;
+      --elemen-kayu: #78350f;
+
+      --permukaan: #ffffff;
+      --garis: #e2e8f0;
+      --teks: #0f172a;
+      --teks-redup: #475569;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--elemen-udara);
+      color: var(--teks);
+      line-height: 1.5;
+      padding-bottom: 76px; /* Ruang untuk navigasi bawah berbasis ikon */
+    }
+
+    /* Header Utama */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: linear-gradient(135deg, var(--air-elektrik-gelap), var(--air-elektrik));
+      color: #ffffff;
+      padding: 14px 16px;
+      box-shadow: 0 2px 10px rgba(0, 149, 255, 0.22);
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-tagline {
+      font-size: 0.82rem;
+      opacity: 0.95;
+      margin-top: 2px;
+    }
+
+    .btn-saldo {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      white-space: nowrap;
+    }
+
+    .btn-saldo:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    /* Kontainer Utama */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Panel Filter Wilayah & Pencarian */
+    .filter-card {
+      background: var(--permukaan);
+      border: 1px solid var(--garis);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .input-box,
+    .select-box {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--garis);
+      font-size: 0.92rem;
+      color: var(--teks);
+      background: #ffffff;
+    }
+
+    .input-box:focus,
+    .select-box:focus {
+      outline: none;
+      border-color: var(--air-elektrik);
+      box-shadow: 0 0 0 3px var(--air-elektrik-muda);
+    }
+
+    /* Baris Kategori Ikon */
+    .category-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 0 14px;
+      scrollbar-width: none;
+    }
+
+    .category-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--garis);
+      background: var(--permukaan);
+      color: var(--elemen-besi);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .cat-chip.active {
+      background: var(--air-elektrik);
+      border-color: var(--air-elektrik);
+      color: #ffffff;
+    }
+
+    /* Header Daftar Grup */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--elemen-besi);
+    }
+
+    .group-count {
+      font-size: 0.82rem;
+      color: var(--teks-redup);
+      font-weight: 600;
+    }
+
+    /* Grid Kartu Grup */
+    .group-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 12px;
+    }
+
+    .group-card {
+      background: var(--permukaan);
+      border: 1px solid var(--garis);
+      border-top: 3px solid var(--air-elektrik);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .group-card:hover {
+      border-color: var(--air-elektrik);
+      box-shadow: 0 4px 14px rgba(0, 149, 255, 0.1);
+    }
+
+    .group-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .group-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--air-elektrik-muda);
+      color: var(--air-elektrik-gelap);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .group-name {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--teks);
+    }
+
+    .group-meta {
+      font-size: 0.78rem;
+      color: var(--teks-redup);
+      margin-top: 2px;
+    }
+
+    .group-rule {
+      font-size: 0.83rem;
+      color: var(--elemen-kayu);
+      background: #fffbeb;
+      border-left: 3px solid var(--elemen-tanah);
+      padding: 6px 9px;
+      border-radius: 6px;
+    }
+
+    .group-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--teks-redup);
+      padding-top: 8px;
+      border-top: 1px solid var(--garis);
+    }
+
+    .badge-api {
+      color: var(--elemen-api);
+      font-weight: 700;
+    }
+
+    .empty-state {
+      background: var(--permukaan);
+      border: 1px dashed var(--garis);
+      border-radius: var(--radius);
+      padding: 28px 18px;
+      text-align: center;
+      color: var(--teks-redup);
+      font-size: 0.92rem;
+    }
+
+    /* Navigasi Bawah Berbasis Ikon (Mirip Grup FB/WA) */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--permukaan);
+      border-top: 1px solid var(--garis);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 6px;
+      z-index: 30;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      text-decoration: none;
+      color: var(--elemen-besi);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+
+    .nav-item.active {
+      color: var(--air-elektrik-gelap);
+      background: var(--air-elektrik-muda);
+    }
+
+    .icon-svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <div class="brand-title">
+          <!-- Ikon Grup -->
+          <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span>Grufind</span>
+        </div>
+        <p class="brand-tagline">Mulai dari kotamu, terhubung ke grup yang tepat.</p>
+      </div>
+
+      <a href="saldo.html" class="btn-saldo" title="Saldo & Deposit (Min. Rp100.000)">
+        <!-- Ikon Dompet/Saldo -->
+        <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path>
+          <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path>
+          <path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path>
+        </svg>
+        <span id="saldoTampil">Rp0</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Filter Wilayah & Kata Kunci -->
+    <section class="filter-card" aria-label="Pencarian dan Filter Wilayah">
+      <div class="filter-grid">
+        <select id="filterProvinsi" class="select-box" aria-label="Pilih Provinsi">
+          <option value="kepri">Kepulauan Riau</option>
+          <option value="nasional">Grup Nasional</option>
+        </select>
+
+        <select id="filterKota" class="select-box" aria-label="Pilih Kota atau Kabupaten">
+          <option value="semua">Semua Kota/Kabupaten (Kepri)</option>
+          <option value="provinsi_kepri">Tingkat Provinsi Kepri</option>
+          <option value="batam">Kota Batam</option>
+          <option value="tanjungpinang">Kota Tanjungpinang</option>
+          <option value="bintan">Kabupaten Bintan</option>
+          <option value="karimun">Kabupaten Karimun</option>
+          <option value="lingga">Kabupaten Lingga</option>
+          <option value="natuna">Kabupaten Natuna</option>
+          <option value="anambas">Kabupaten Kepulauan Anambas</option>
+        </select>
+
+        <input
+          id="inputCariGrup"
+          type="search"
+          class="input-box"
+          placeholder="Cari nama grup atau topik..."
+          aria-label="Cari nama grup atau topik"
+        />
+      </div>
+    </section>
+
+    <!-- Kategori Berbasis Ikon -->
+    <nav class="category-strip" id="categoryStrip" aria-label="Kategori Grup">
+      <button type="button" class="cat-chip active" data-kategori="semua">
+        <span>Semua</span>
+      </button>
+      <button type="button" class="cat-chip" data-kategori="jual-beli">
+        <span>Jual Beli</span>
+      </button>
+      <button type="button" class="cat-chip" data-kategori="otomotif">
+        <span>Otomotif</span>
+      </button>
+      <button type="button" class="cat-chip" data-kategori="properti">
+        <span>Properti</span>
+      </button>
+      <button type="button" class="cat-chip" data-kategori="jasa-loker">
+        <span>Jasa & Loker</span>
+      </button>
+      <button type="button" class="cat-chip" data-kategori="hobi">
+        <span>Hobi</span>
+      </button>
+    </nav>
+
+    <!-- Daftar Grup -->
+    <div class="section-header">
+      <h1 class="section-title" id="judulDaftarGrup">Grup di Kepulauan Riau</h1>
+      <span class="group-count" id="jumlahGrupTampil">0 grup</span>
+    </div>
+
+    <div class="group-list" id="groupList"></div>
+  </main>
+
+  <!-- Navigasi Bawah Berbasis Ikon -->
+  <nav class="bottom-nav" aria-label="Navigasi Utama">
+    <a href="index.html" class="nav-item active" title="Jelajah Grup">
+      <svg class="icon-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+      <span>Grup</span>
+    </a>
+    <a href="posting.html" class="nav-item" title="Buat Postingan (Rp2.500)">
+      <svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v8"></path><path d="M8 12h8"></path></svg>
+      <span>Posting</span>
+    </a>
+    <a href="saldo.html" class="nav-item" title="Saldo & Deposit">
+      <svg class="icon-svg" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+      <span>Saldo</span>
+    </a>
+    <a href="blog.html" class="nav-item" title="Blog & Panduan">
+      <svg class="icon-svg" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path></svg>
+      <span>Blog</span>
+    </a>
+    <a href="profil.html" class="nav-item" title="Profil & Grup Saya">
+      <svg class="icon-svg" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+      <span>Profil</span>
+    </a>
+  </nav>
+
+  <script type="module">
+    // Hubungkan ke konfigurasi Firebase Anda pada file terpisah (./js/firebase-config.js)
+    // Di tahap awal, data grup dimuat dari database (koleksi `groups`) agar halaman kosong/bersih
+    // sebelum grup dibuat oleh admin melalui Panel Admin.
+
+    const state = {
+      provinsi: "kepri",
+      kota: "semua",
+      kategori: "semua",
+      kataKunci: "",
+      groups: [] // Akan diisi dari Firestore koleksi `groups`
+    };
+
+    const elProvinsi = document.getElementById("filterProvinsi");
+    const elKota = document.getElementById("filterKota");
+    const elCari = document.getElementById("inputCariGrup");
+    const elKategori = document.querySelectorAll(".cat-chip");
+    const elGroupList = document.getElementById("groupList");
+    const elJumlah = document.getElementById("jumlahGrupTampil");
+    const elJudul = document.getElementById("judulDaftarGrup");
+
+    function renderGroups() {
+      const filtered = state.groups.filter((g) => {
+        const cocokProvinsi =
+          state.provinsi === "nasional"
+            ? g.cakupan === "nasional"
+            : g.provinsi_id === state.provinsi;
+
+        const cocokKota =
+          state.provinsi === "nasional" ||
+          state.kota === "semua" ||
+          g.kota_id === state.kota ||
+          (state.kota === "provinsi_kepri" && g.cakupan === "provinsi");
+
+        const cocokKategori =
+          state.kategori === "semua" || g.kategori === state.kategori;
+
+        const q = state.kataKunci.trim().toLowerCase();
+        const cocokKata =
+          !q ||
+          (g.nama_grup && g.nama_grup.toLowerCase().includes(q)) ||
+          (g.aturan_singkat && g.aturan_singkat.toLowerCase().includes(q));
+
+        return cocokProvinsi && cocokKota && cocokKategori && cocokKata;
+      });
+
+      elJumlah.textContent = `${filtered.length} grup`;
+
+      if (filtered.length === 0) {
+        elGroupList.innerHTML = `
+          <div class="empty-state">
+            Belum ada grup yang tampil untuk pilihan filter ini.
+          </div>
+        `;
+        return;
+      }
+
+      elGroupList.innerHTML = filtered
+        .map(
+          (g) => `
+          <a href="grup.html?id=${encodeURIComponent(g.group_id)}" class="group-card">
+            <div class="group-top">
+              <div class="group-icon">
+                <svg class="icon-svg" viewBox="0 0 24 24">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                </svg>
+              </div>
+              <div>
+                <div class="group-name">${g.nama_grup}</div>
+                <div class="group-meta">${g.label_wilayah || g.kota_id || "Kepulauan Riau"}</div>
+              </div>
+            </div>
+            <div class="group-rule">${g.aturan_singkat || "Topik terarah sesuai kategori grup."}</div>
+            <div class="group-footer">
+              <span>${g.jumlah_postingan || 0} postingan</span>
+              <span class="badge-api">Rp2.500 / posting</span>
+            </div>
+          </a>
+        `
+        )
+        .join("");
+    }
+
+    elProvinsi.addEventListener("change", (e) => {
+      state.provinsi = e.target.value;
+      elKota.disabled = state.provinsi === "nasional";
+      elJudul.textContent =
+        state.provinsi === "nasional" ? "Grup Nasional" : "Grup di Kepulauan Riau";
+      renderGroups();
+    });
+
+    elKota.addEventListener("change", (e) => {
+      state.kota = e.target.value;
+      renderGroups();
+    });
+
+    elCari.addEventListener("input", (e) => {
+      state.kataKunci = e.target.value;
+      renderGroups();
+    });
+
+    elKategori.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        elKategori.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.kategori = btn.dataset.kategori;
+        renderGroups();
+      });
+    });
+
+    renderGroups();
+  </script>
+</body>
+</html>
