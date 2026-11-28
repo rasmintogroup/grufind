@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saldo & Deposit — Grufind</title>
+  <style>
+    :root {
+      --air-elektrik: #0095ff;
+      --air-elektrik-gelap: #006fd6;
+      --air-elektrik-muda: #e6f4ff;
+
+      --elemen-api: #ea580c;
+      --elemen-tanah: #854d0e;
+      --elemen-air: #0095ff;
+      --elemen-udara: #f8fafc;
+      --elemen-besi: #334155;
+      --elemen-kayu: #78350f;
+
+      --permukaan: #ffffff;
+      --garis: #e2e8f0;
+      --teks: #0f172a;
+      --teks-redup: #475569;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--elemen-udara);
+      color: var(--teks);
+      line-height: 1.5;
+      padding-bottom: 76px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: linear-gradient(135deg, var(--air-elektrik-gelap), var(--air-elektrik));
+      color: #ffffff;
+      padding: 12px 16px;
+      box-shadow: 0 2px 10px rgba(0, 149, 255, 0.22);
+    }
+
+    .topbar-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-icon-header {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .topbar-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .saldo-banner {
+      background: linear-gradient(135deg, var(--air-elektrik-gelap), var(--air-elektrik));
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 18px rgba(0, 149, 255, 0.18);
+    }
+
+    .saldo-label {
+      font-size: 0.82rem;
+      opacity: 0.9;
+    }
+
+    .saldo-value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin: 4px 0;
+      letter-spacing: -0.02em;
+    }
+
+    .saldo-kuota {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-top: 4px;
+    }
+
+    .card {
+      background: var(--permukaan);
+      border: 1px solid var(--garis);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--elemen-besi);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .preset-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .preset-btn {
+      padding: 9px 8px;
+      border-radius: 10px;
+      border: 1.5px solid var(--garis);
+      background: var(--elemen-udara);
+      color: var(--teks);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .preset-btn.active,
+    .preset-btn:hover {
+      border-color: var(--air-elektrik);
+      background: var(--air-elektrik-muda);
+      color: var(--air-elektrik-gelap);
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--elemen-besi);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--garis);
+      font-size: 0.95rem;
+      color: var(--teks);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--air-elektrik);
+      box-shadow: 0 0 0 3px var(--air-elektrik-muda);
+    }
+
+    .helper-note {
+      font-size: 0.78rem;
+      color: var(--teks-redup);
+      margin-top: 6px;
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .status-msg.error {
+      display: block;
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+    }
+
+    .status-msg.info {
+      display: block;
+      background: var(--air-elektrik-muda);
+      color: var(--air-elektrik-gelap);
+      border: 1px solid #bae6fd;
+    }
+
+    .btn-submit {
+      width: 100%;
+      margin-top: 12px;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--air-elektrik-gelap), var(--air-elektrik));
+      color: #ffffff;
+      font-size: 0.94rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .trx-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .trx-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--elemen-udara);
+      border: 1px solid var(--garis);
+      font-size: 0.86rem;
+    }
+
+    .trx-desc {
+      font-weight: 700;
+      color: var(--teks);
+    }
+
+    .trx-meta {
+      font-size: 0.76rem;
+      color: var(--teks-redup);
+    }
+
+    .trx-nominal.plus {
+      font-weight: 800;
+      color: #15803d;
+      white-space: nowrap;
+    }
+
+    .trx-nominal.minus {
+      font-weight: 800;
+      color: var(--elemen-api);
+      white-space: nowrap;
+    }
+
+    .empty-trx {
+      text-align: center;
+      padding: 18px 10px;
+      font-size: 0.86rem;
+      color: var(--teks-redup);
+      border: 1px dashed var(--garis);
+      border-radius: 10px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--permukaan);
+      border-top: 1px solid var(--garis);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 6px;
+      z-index: 30;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      text-decoration: none;
+      color: var(--elemen-besi);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+
+    .nav-item.active {
+      color: var(--air-elektrik-gelap);
+      background: var(--air-elektrik-muda);
+    }
+
+    .icon-svg {
+      width: 19px;
+      height: 19px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="btn-icon-header" title="Kembali ke Jelajah Grup">
+        <svg class="icon-svg" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+      </a>
+      <div class="topbar-title">Saldo & Deposit</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Ringkasan Saldo -->
+    <section class="saldo-banner" aria-label="Ringkasan Saldo">
+      <div class="saldo-label">Saldo Postingan Anda</div>
+      <div class="saldo-value" id="nominalSaldo">Rp0</div>
+      <div class="saldo-kuota" id="estimasiKuota">
+        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        <span>Estimasi: 0 postingan (@ Rp2.500)</span>
+      </div>
+    </section>
+
+    <!-- Form Deposit Minimal Rp100.000 -->
+    <form class="card" id="formDeposit">
+      <h1 class="section-title">
+        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+        <span>Top-Up Deposit (Minimal Rp100.000)</span>
+      </h1>
+
+      <div class="preset-row">
+        <button type="button" class="preset-btn active" data-nominal="100000">Rp100.000</button>
+        <button type="button" class="preset-btn" data-nominal="250000">Rp250.000</button>
+        <button type="button" class="preset-btn" data-nominal="500000">Rp500.000</button>
+      </div>
+
+      <label for="inputNominal" class="form-label">Nominal Deposit (Rupiah)</label>
+      <input
+        type="number"
+        id="inputNominal"
+        class="form-control"
+        value="100000"
+        min="100000"
+        step="5000"
+        required
+      />
+      <p class="helper-note">
+        Minimal deposit Rp100.000 (setara 40 postingan dengan biaya Rp2.500 per postingan).
+      </p>
+
+      <div class="status-msg" id="statusMsg" role="alert"></div>
+
+      <button type="submit" class="btn-submit">Ajukan Deposit</button>
+    </form>
+
+    <!-- Riwayat Mutasi -->
+    <section class="card" aria-label="Riwayat Transaksi">
+      <h2 class="section-title">
+        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+        <span>Riwayat Saldo & Postingan</span>
+      </h2>
+      <div class="trx-list" id="trxList">
+        <div class="empty-trx">Belum ada riwayat transaksi.</div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navigasi Utama">
+    <a href="index.html" class="nav-item" title="Jelajah Grup">
+      <svg class="icon-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <span>Grup</span>
+    </a>
+    <a href="posting.html" class="nav-item" title="Buat Postingan (Rp2.500)">
+      <svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
+      <span>Posting</span>
+    </a>
+    <a href="saldo.html" class="nav-item active" title="Saldo & Deposit">
+      <svg class="icon-svg" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      <span>Saldo</span>
+    </a>
+    <a href="blog.html" class="nav-item" title="Blog & Panduan">
+      <svg class="icon-svg" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+      <span>Blog</span>
+    </a>
+    <a href="profil.html" class="nav-item" title="Profil & Grup Saya">
+      <svg class="icon-svg" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>Profil</span>
+    </a>
+  </nav>
+
+  <script type="module">
+    const MIN_DEPOSIT = 100000;
+    const BIAYA_POSTING = 2500;
+
+    const elNominalSaldo = document.getElementById("nominalSaldo");
+    const elEstimasiKuota = document.getElementById("estimasiKuota");
+    const elInputNominal = document.getElementById("inputNominal");
+    const elPresetBtns = document.querySelectorAll(".preset-btn");
+    const elForm = document.getElementById("formDeposit");
+    const elStatus = document.getElementById("statusMsg");
+    const elTrxList = document.getElementById("trxList");
+
+    function formatRupiah(angka) {
+      return new Intl.NumberFormat("id-ID", {
+        style: "currency",
+        currency: "IDR",
+        maximumFractionDigits: 0
+      }).format(angka || 0);
+    }
+
+    function perbaruiTampilanSaldo(saldo) {
+      const aman = Math.max(0, Number(saldo) || 0);
+      const kuota = Math.floor(aman / BIAYA_POSTING);
+      elNominalSaldo.textContent = formatRupiah(aman);
+      elEstimasiKuota.querySelector("span").textContent =
+        `Estimasi: ${kuota} postingan (@ Rp2.500)`;
+    }
+
+    function renderTransaksi(items) {
+      if (!Array.isArray(items) || items.length === 0) {
+        elTrxList.innerHTML = `<div class="empty-trx">Belum ada riwayat transaksi.</div>`;
+        return;
+      }
+
+      elTrxList.innerHTML = items
+        .map((t) => {
+          const isPlus = Number(t.nominal) > 0;
+          return `
+            <div class="trx-item">
+              <div>
+                <div class="trx-desc">${t.keterangan || t.tipe || "Transaksi"}</div>
+                <div class="trx-meta">${t.status || "SUCCESS"} ${t.waktu_tampil ? "• " + t.waktu_tampil : ""}</div>
+              </div>
+              <div class="trx-nominal ${isPlus ? "plus" : "minus"}">
+                ${isPlus ? "+" : ""}${formatRupiah(t.nominal)}
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function tampilPesan(teks, tipe = "error") {
+      elStatus.textContent = teks;
+      elStatus.className = `status-msg ${tipe}`;
+    }
+
+    elPresetBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        elPresetBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        elInputNominal.value = btn.dataset.nominal;
+      });
+    });
+
+    elForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nominal = Number(elInputNominal.value);
+
+      if (Number.isNaN(nominal) || nominal < MIN_DEPOSIT) {
+        tampilPesan(`Minimal deposit adalah ${formatRupiah(MIN_DEPOSIT)}.`, "error");
+        return;
+      }
+
+      // Hubungkan ke koleksi `wallet_transactions` di Firebase untuk membuat pengajuan deposit
+      tampilPesan(
+        `Pengajuan deposit ${formatRupiah(nominal)} siap dicatat ke sistem transaksi.`,
+        "info"
+      );
+    });
+
+    perbaruiTampilanSaldo(0);
+    renderTransaksi([]);
+  </script>
+</body>
+</html>
