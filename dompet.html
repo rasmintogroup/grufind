@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dompet & Pencairan — Grufind</title>
+  <meta name="description" content="Dompet dan pencairan saldo Grufind — Setiap Detik Terukur, Setiap Like Bernilai." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --primary: #0f172a;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --success: #059669;
+      --warning-bg: #fffbeb;
+      --warning-border: #fde68a;
+      --warning-text: #92400e;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --danger-text: #991b1b;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .nav-container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-tagline {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+
+    nav a:hover {
+      background: #f1f5f9;
+    }
+
+    nav a.active-link {
+      color: var(--accent);
+      background: #eff6ff;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff !important;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 26px auto;
+      padding: 0 20px 44px;
+    }
+
+    .wallet-summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .label-muted {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .balance-big {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--success);
+      margin-top: 4px;
+    }
+
+    .id-big {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-top: 4px;
+    }
+
+    .name-match-info {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 4px;
+    }
+
+    .rule-banner {
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      border-left: 5px solid #d97706;
+      color: var(--warning-text);
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      margin-bottom: 22px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: #ffffff;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-submit:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .alert-box {
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      margin-top: 14px;
+      display: none;
+    }
+
+    .alert-error {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    .alert-success {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+    }
+
+    .list-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .history-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      background: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.86rem;
+    }
+
+    .status-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .empty-msg {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    @media (max-width: 820px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div>
+        <a href="index.html" class="brand-title">Grufind</a>
+        <span class="brand-tagline">Setiap Detik Terukur, Setiap Like Bernilai.</span>
+      </div>
+      <nav>
+        <a href="index.html">Beranda</a>
+        <a href="pasang-iklan.html">Pasang Iklan</a>
+        <a href="dompet.html" class="active-link">Dompet</a>
+        <a href="blog.html">Panduan</a>
+        <a href="daftar.html" class="btn-primary">Daftar / Masuk</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="wallet-summary">
+      <div class="card">
+        <span class="label-muted">Saldo Akun</span>
+        <div class="balance-big" id="walletBalance">Rp0</div>
+        <div style="font-size:0.8rem; color:var(--muted); margin-top:4px;">
+          Bertambah otomatis Rp120 setiap like valid (Rp80 ke admin).
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="label-muted">ID Otomatis Publik</span>
+        <div class="id-big" id="walletPublicId">Belum Masuk</div>
+        <div style="font-size:0.8rem; color:var(--muted); margin-top:4px;">
+          Ditampilkan di situs sebagai pengganti nama asli.
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="label-muted">Nama Terdaftar Pencairan</span>
+        <div class="name-match-info" id="walletRegisteredName">-</div>
+        <div style="font-size:0.8rem; color:var(--muted); margin-top:4px;">
+          Nama pemilik rekening harus sama persis dengan nama ini.
+        </div>
+      </div>
+    </section>
+
+    <div class="rule-banner">
+      <strong>Syarat Mutlak Pencairan Dana:</strong> Nama pemilik rekening tujuan pencairan <strong>harus sama persis</strong> dengan nama pendaftaran akun Anda. Jika berbeda, sistem menolak pengajuan dan dana tidak dapat dicairkan.
+    </div>
+
+    <div class="grid-2">
+
+      <!-- Form Pengajuan Pencairan -->
+      <section class="card">
+        <h1 style="font-size:1.25rem; margin-bottom:6px;">Ajukan Pencairan Saldo</h1>
+        <p style="font-size:0.88rem; color:var(--muted); margin-bottom:16px;">
+          Pastikan nama pemilik rekening sama persis dengan nama akun pendaftaran.
+        </p>
+
+        <form id="withdrawForm">
+          <div class="form-group">
+            <label for="bankName">Nama Bank / E-Wallet *</label>
+            <input type="text" id="bankName" placeholder="Contoh: BCA, BRI, Mandiri, DANA" required />
+          </div>
+
+          <div class="form-group">
+            <label for="accountNumber">Nomor Rekening / Tujuan *</label>
+            <input type="text" id="accountNumber" placeholder="Masukkan nomor rekening" required />
+          </div>
+
+          <div class="form-group">
+            <label for="accountHolderName">Nama Pemilik Rekening (Wajib Sama dengan Nama Akun) *</label>
+            <input type="text" id="accountHolderName" placeholder="Samakan persis dengan nama pendaftaran" required />
+          </div>
+
+          <div class="form-group">
+            <label for="withdrawAmount">Nominal Pencairan (Rp) *</label>
+            <input type="number" id="withdrawAmount" min="120" step="1" placeholder="Contoh: 1200" required />
+          </div>
+
+          <button type="submit" class="btn-submit" id="withdrawSubmitBtn">Kirim Pengajuan Pencairan</button>
+        </form>
+
+        <div class="alert-box alert-error" id="errorAlert"></div>
+        <div class="alert-box alert-success" id="successAlert"></div>
+      </section>
+
+      <!-- Riwayat Pencairan & Interaksi -->
+      <section class="card">
+        <h2 style="font-size:1.2rem; color:var(--primary);">Riwayat Pengajuan Pencairan</h2>
+        <div class="list-stack" id="withdrawalsList">
+          <div class="empty-msg">Masuk ke akun Anda untuk melihat riwayat pencairan.</div>
+        </div>
+
+        <hr style="border:none; border-top:1px solid var(--border); margin:20px 0;" />
+
+        <h2 style="font-size:1.2rem; color:var(--primary);">Riwayat Like & Durasi (Jeda 30 Hari)</h2>
+        <div class="list-stack" id="interactionsList">
+          <div class="empty-msg">Belum ada riwayat interaksi like tercatat.</div>
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      updateDoc,
+      addDoc,
+      collection,
+      query,
+      where,
+      onSnapshot,
+      increment,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+    // GANTI DENGAN KONFIGURASI FIREBASE PROJECT KHUSUS GRUFIND
+    const firebaseConfig = {
+      apiKey: "ISI_API_KEY_GRUFIND",
+      authDomain: "ISI_AUTH_DOMAIN_GRUFIND.firebaseapp.com",
+      projectId: "ISI_PROJECT_ID_GRUFIND",
+      storageBucket: "ISI_STORAGE_BUCKET_GRUFIND.firebasestorage.app",
+      messagingSenderId: "ISI_MESSAGING_SENDER_ID",
+      appId: "ISI_APP_ID_GRUFIND"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let currentUser = null;
+    let currentUserProfile = null;
+
+    const walletBalanceEl = document.getElementById("walletBalance");
+    const walletPublicIdEl = document.getElementById("walletPublicId");
+    const walletRegisteredNameEl = document.getElementById("walletRegisteredName");
+    const errorAlert = document.getElementById("errorAlert");
+    const successAlert = document.getElementById("successAlert");
+
+    function showError(msg) {
+      successAlert.style.display = "none";
+      errorAlert.textContent = msg;
+      errorAlert.style.display = "block";
+    }
+
+    function showSuccess(msg) {
+      errorAlert.style.display = "none";
+      successAlert.textContent = msg;
+      successAlert.style.display = "block";
+    }
+
+    function normalizeName(str) {
+      return (str || "").trim().toLowerCase().replace(/\s+/g, " ");
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      if (!user) {
+        currentUserProfile = null;
+        walletBalanceEl.textContent = "Rp0";
+        walletPublicIdEl.textContent = "Belum Masuk";
+        walletRegisteredNameEl.textContent = "-";
+        return;
+      }
+
+      // Pantau data profil & saldo secara real-time
+      onSnapshot(doc(db, "users", user.uid), (snap) => {
+        if (snap.exists()) {
+          currentUserProfile = snap.data();
+          walletBalanceEl.textContent = "Rp" + Number(currentUserProfile.balance || 0).toLocaleString("id-ID");
+          walletPublicIdEl.textContent = currentUserProfile.public_id || "GF-USER";
+          walletRegisteredNameEl.textContent = currentUserProfile.fullName || "-";
+        }
+      });
+
+      // Muat riwayat pencairan user
+      const qWithdraw = query(collection(db, "withdrawals"), where("userId", "==", user.uid));
+      onSnapshot(qWithdraw, (snap) => {
+        const listEl = document.getElementById("withdrawalsList");
+        if (snap.empty) {
+          listEl.innerHTML = `<div class="empty-msg">Belum ada pengajuan pencairan.</div>`;
+          return;
+        }
+        const rows = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        listEl.innerHTML = rows.map((item) => `
+          <div class="history-item">
+            <div>
+              <strong>Rp${Number(item.amount || 0).toLocaleString("id-ID")}</strong> &bull; ${item.bankName || "-"} (${item.accountNumber || "-"})
+              <div style="font-size:0.78rem; color:var(--muted);">A/N: ${item.accountHolderName || "-"}</div>
+            </div>
+            <span class="status-pill">${item.status || "Menunggu"}</span>
+          </div>
+        `).join("");
+      });
+
+      // Muat riwayat interaksi like user
+      const qInter = query(collection(db, "interactions"), where("userId", "==", user.uid));
+      onSnapshot(qInter, (snap) => {
+        const interEl = document.getElementById("interactionsList");
+        if (snap.empty) {
+          interEl.innerHTML = `<div class="empty-msg">Belum ada riwayat interaksi like tercatat.</div>`;
+          return;
+        }
+        const items = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        interEl.innerHTML = items.map((it) => `
+          <div class="history-item">
+            <div>
+              Postingan: <strong>${it.campaignId || "-"}</strong>
+              <div style="font-size:0.78rem; color:var(--muted);">Durasi tercatat: ${it.spentSeconds || 5} detik &bull; Jeda 30 hari aktif</div>
+            </div>
+            <span class="status-pill">+Rp120</span>
+          </div>
+        `).join("");
+      });
+    });
+
+    document.getElementById("withdrawForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errorAlert.style.display = "none";
+      successAlert.style.display = "none";
+
+      if (!currentUser || !currentUserProfile) {
+        showError("Silakan daftar atau masuk terlebih dahulu sebelum mengajukan pencairan.");
+        return;
+      }
+
+      const bankName = document.getElementById("bankName").value.trim();
+      const accountNumber = document.getElementById("accountNumber").value.trim();
+      const accountHolderName = document.getElementById("accountHolderName").value.trim();
+      const amount = Number(document.getElementById("withdrawAmount").value) || 0;
+      const currentBalance = Number(currentUserProfile.balance || 0);
+
+      // Validasi kecocokan nama pendaftaran dengan nama pemilik rekening
+      if (normalizeName(accountHolderName) !== normalizeName(currentUserProfile.fullName)) {
+        showError(
+          `Pencairan ditolak: Nama pemilik rekening (${accountHolderName}) tidak sama persis dengan nama pendaftaran akun (${currentUserProfile.fullName}).`
+        );
+        return;
+      }
+
+      if (amount <= 0 || amount > currentBalance) {
+        showError("Nominal pencairan tidak valid atau melebihi saldo akun Anda.");
+        return;
+      }
+
+      const submitBtn = document.getElementById("withdrawSubmitBtn");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Memproses...";
+
+      try {
+        await addDoc(collection(db, "withdrawals"), {
+          userId: currentUser.uid,
+          publicId: currentUserProfile.public_id || "",
+          registeredName: currentUserProfile.fullName,
+          accountHolderName: accountHolderName,
+          bankName: bankName,
+          accountNumber: accountNumber,
+          amount: amount,
+          status: "Menunggu Verifikasi",
+          createdAt: serverTimestamp()
+        });
+
+        await updateDoc(doc(db, "users", currentUser.uid), {
+          balance: increment(-amount)
+        });
+
+        document.getElementById("withdrawForm").reset();
+        showSuccess(`Pengajuan pencairan sebesar Rp${amount.toLocaleString("id-ID")} berhasil dikirim.`);
+      } catch (err) {
+        showError("Gagal mengajukan pencairan: " + err.message);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Kirim Pengajuan Pencairan";
+      }
+    });
+  </script>
+</body>
+</html>
