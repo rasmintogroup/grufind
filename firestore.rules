@@ -1,0 +1,69 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // 1. Data pendaftar & saldo pengguna
+    // Catatan: read diizinkan agar penghitung pendaftar otomatis dapat membaca jumlah dokumen
+    // pada tahap awal; untuk keamanan data pribadi penuh, gunakan dokumen statistik publik terpisah.
+    match /users/{userId} {
+      allow read: if true;
+      allow create: if isOwner(userId)
+        && request.resource.data.balance == 0
+        && request.resource.data.public_id is string
+        && request.resource.data.fullName is string;
+      allow update: if isOwner(userId)
+        && request.resource.data.public_id == resource.data.public_id
+        && request.resource.data.fullName == resource.data.fullName;
+      allow delete: if false;
+    }
+
+    // 2. Postingan iklan dari Iklaner
+    match /campaigns/{campaignId} {
+      allow read: if true;
+      allow create: if isSignedIn()
+        && request.resource.data.advertiserId == request.auth.uid
+        && request.resource.data.totalLikes == 0
+        && request.resource.data.totalSecondsSpent == 0;
+      allow update: if isSignedIn();
+      allow delete: if isSignedIn() && resource.data.advertiserId == request.auth.uid;
+    }
+
+    // 3. 3 Slot iklan spesial di slider paling atas
+    match /special_slots/{slotId} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+
+    // 4. Riwayat interaksi like, durasi detik & jeda 30 hari
+    match /interactions/{interactionId} {
+      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if isSignedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.spentSeconds >= 5;
+      allow update, delete: if false;
+    }
+
+    // 5. Pengajuan pencairan rekening
+    match /withdrawals/{withdrawalId} {
+      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if isSignedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.amount > 0;
+      allow update, delete: if false;
+    }
+
+    // 6. Ringkasan statistik & saldo admin
+    match /admin_stats/{docId} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn();
+    }
+  }
+}
