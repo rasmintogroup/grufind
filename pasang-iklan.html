@@ -15,6 +15,9 @@
       --success: #059669;
       --gold-soft: #fffbeb;
       --gold-border: #fde68a;
+      --warning-bg: #fffbeb;
+      --warning-border: #fde68a;
+      --warning-text: #92400e;
       --danger-bg: #fef2f2;
       --danger-border: #fecaca;
       --danger-text: #991b1b;
@@ -42,7 +45,6 @@
       padding-bottom: calc(var(--bottom-nav-h) + 28px);
     }
 
-    /* Header Ringkas Seragam dengan index.html */
     header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -247,12 +249,22 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 12px 14px;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
       font-size: 0.88rem;
     }
 
     .budget-preview strong {
       color: var(--primary);
+    }
+
+    .verify-notice {
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      color: var(--warning-text);
+      border-radius: 10px;
+      padding: 10px 13px;
+      font-size: 0.82rem;
+      margin-bottom: 14px;
     }
 
     .btn-submit {
@@ -332,22 +344,34 @@
       color: var(--accent);
     }
 
+    .tag.pending {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .tag.active {
+      background: #dcfce7;
+      color: #166534;
+    }
+
     .campaign-thumbs {
       display: flex;
       gap: 8px;
       overflow-x: auto;
       margin-bottom: 10px;
+      padding: 4px 0;
     }
 
     .campaign-thumbs img {
-      height: 64px;
+      height: 76px;
       width: auto;
-      max-width: 110px;
+      max-width: 124px;
       object-fit: contain;
       border: 1px solid var(--border);
       border-radius: 8px;
       background: #f8fafc;
       padding: 2px;
+      flex-shrink: 0;
     }
 
     .metrics-grid {
@@ -373,7 +397,6 @@
       padding: 12px 0;
     }
 
-    /* Navigasi Ikon di Bawah Layar (Seragam dengan index.html) */
     .bottom-nav {
       position: fixed;
       left: 0;
@@ -459,7 +482,7 @@
     <section class="card">
       <h1>Pasang Iklan</h1>
       <p class="subtitle">
-        Buat postingan promosi dengan maksimal 4 foto, target provinsi atau kota spesifik, target jenis kelamin, dan deposit kampanye sesuai kebutuhan Anda.
+        Buat postingan promosi dengan maksimal 4 foto, target provinsi dan kota spesifik, target jenis kelamin, target usia, serta deposit kampanye.
       </p>
     </section>
 
@@ -487,52 +510,59 @@
             <div class="photo-preview-grid" id="photoPreviewGrid"></div>
           </div>
 
-          <div class="form-row">
-            <div class="form-group">
-              <label for="targetProvince">Target Lokasi (Provinsi) *</label>
-              <select id="targetProvince" required>
-                <option value="Nasional">Nasional (Seluruh Provinsi)</option>
-                <option value="Aceh">Aceh</option>
-                <option value="Sumatera Utara">Sumatera Utara</option>
-                <option value="Sumatera Barat">Sumatera Barat</option>
-                <option value="Riau">Riau</option>
-                <option value="Kepulauan Riau">Kepulauan Riau</option>
-                <option value="Jambi">Jambi</option>
-                <option value="Sumatera Selatan">Sumatera Selatan</option>
-                <option value="Bangka Belitung">Kepulauan Bangka Belitung</option>
-                <option value="Bengkulu">Bengkulu</option>
-                <option value="Lampung">Lampung</option>
-                <option value="DKI Jakarta">DKI Jakarta</option>
-                <option value="Jawa Barat">Jawa Barat</option>
-                <option value="Jawa Tengah">Jawa Tengah</option>
-                <option value="DI Yogyakarta">DI Yogyakarta</option>
-                <option value="Jawa Timur">Jawa Timur</option>
-                <option value="Banten">Banten</option>
-                <option value="Bali">Bali</option>
-                <option value="Nusa Tenggara Barat">Nusa Tenggara Barat</option>
-                <option value="Nusa Tenggara Timur">Nusa Tenggara Timur</option>
-                <option value="Kalimantan Barat">Kalimantan Barat</option>
-                <option value="Kalimantan Tengah">Kalimantan Tengah</option>
-                <option value="Kalimantan Selatan">Kalimantan Selatan</option>
-                <option value="Kalimantan Timur">Kalimantan Timur</option>
-                <option value="Kalimantan Utara">Kalimantan Utara</option>
-                <option value="Sulawesi Utara">Sulawesi Utara</option>
-                <option value="Sulawesi Tengah">Sulawesi Tengah</option>
-                <option value="Sulawesi Selatan">Sulawesi Selatan</option>
-                <option value="Sulawesi Tenggara">Sulawesi Tenggara</option>
-                <option value="Gorontalo">Gorontalo</option>
-                <option value="Sulawesi Barat">Sulawesi Barat</option>
-                <option value="Maluku">Maluku</option>
-                <option value="Maluku Utara">Maluku Utara</option>
-                <option value="Papua">Papua</option>
-                <option value="Papua Barat">Papua Barat</option>
-                <option value="Papua Selatan">Papua Selatan</option>
-                <option value="Papua Tengah">Papua Tengah</option>
-                <option value="Papua Pegunungan">Papua Pegunungan</option>
-                <option value="Papua Barat Daya">Papua Barat Daya</option>
-              </select>
-            </div>
+          <!-- Target Lokasi: Provinsi lalu tepat di bawahnya Kota Spesifik -->
+          <div class="form-group">
+            <label for="targetProvince">Target Lokasi (Provinsi) *</label>
+            <select id="targetProvince" required>
+              <option value="Nasional">Nasional (Seluruh Provinsi)</option>
+              <option value="Aceh">Aceh</option>
+              <option value="Sumatera Utara">Sumatera Utara</option>
+              <option value="Sumatera Barat">Sumatera Barat</option>
+              <option value="Riau">Riau</option>
+              <option value="Kepulauan Riau">Kepulauan Riau</option>
+              <option value="Jambi">Jambi</option>
+              <option value="Sumatera Selatan">Sumatera Selatan</option>
+              <option value="Bangka Belitung">Kepulauan Bangka Belitung</option>
+              <option value="Bengkulu">Bengkulu</option>
+              <option value="Lampung">Lampung</option>
+              <option value="DKI Jakarta">DKI Jakarta</option>
+              <option value="Jawa Barat">Jawa Barat</option>
+              <option value="Jawa Tengah">Jawa Tengah</option>
+              <option value="DI Yogyakarta">DI Yogyakarta</option>
+              <option value="Jawa Timur">Jawa Timur</option>
+              <option value="Banten">Banten</option>
+              <option value="Bali">Bali</option>
+              <option value="Nusa Tenggara Barat">Nusa Tenggara Barat</option>
+              <option value="Nusa Tenggara Timur">Nusa Tenggara Timur</option>
+              <option value="Kalimantan Barat">Kalimantan Barat</option>
+              <option value="Kalimantan Tengah">Kalimantan Tengah</option>
+              <option value="Kalimantan Selatan">Kalimantan Selatan</option>
+              <option value="Kalimantan Timur">Kalimantan Timur</option>
+              <option value="Kalimantan Utara">Kalimantan Utara</option>
+              <option value="Sulawesi Utara">Sulawesi Utara</option>
+              <option value="Sulawesi Tengah">Sulawesi Tengah</option>
+              <option value="Sulawesi Selatan">Sulawesi Selatan</option>
+              <option value="Sulawesi Tenggara">Sulawesi Tenggara</option>
+              <option value="Gorontalo">Gorontalo</option>
+              <option value="Sulawesi Barat">Sulawesi Barat</option>
+              <option value="Maluku">Maluku</option>
+              <option value="Maluku Utara">Maluku Utara</option>
+              <option value="Papua">Papua</option>
+              <option value="Papua Barat">Papua Barat</option>
+              <option value="Papua Selatan">Papua Selatan</option>
+              <option value="Papua Tengah">Papua Tengah</option>
+              <option value="Papua Pegunungan">Papua Pegunungan</option>
+              <option value="Papua Barat Daya">Papua Barat Daya</option>
+            </select>
+          </div>
 
+          <div class="form-group">
+            <label for="targetCity">Kota / Kabupaten Target Spesifik (Opsional)</label>
+            <input type="text" id="targetCity" placeholder="Contoh: Tanjung Pinang, Batam, Medan, Surabaya..." />
+          </div>
+
+          <!-- Jenis Kelamin & Target Usia -->
+          <div class="form-row">
             <div class="form-group">
               <label for="targetGender">Jenis Kelamin *</label>
               <select id="targetGender" required>
@@ -541,11 +571,17 @@
                 <option value="Perempuan">Perempuan</option>
               </select>
             </div>
-          </div>
 
-          <div class="form-group">
-            <label for="targetCity">Kota / Kabupaten Target Spesifik (Opsional)</label>
-            <input type="text" id="targetCity" placeholder="Contoh: Tanjung Pinang, Batam, Medan, Surabaya..." />
+            <div class="form-group">
+              <label for="targetAge">Target Usia *</label>
+              <select id="targetAge" required>
+                <option value="Semua Usia">Semua Usia</option>
+                <option value="18-24 Tahun">18–24 Tahun</option>
+                <option value="25-34 Tahun">25–34 Tahun</option>
+                <option value="35-44 Tahun">35–44 Tahun</option>
+                <option value="45+ Tahun">45+ Tahun</option>
+              </select>
+            </div>
           </div>
 
           <div class="form-group">
@@ -558,7 +594,11 @@
             <div>Perkiraan like: <strong id="previewInteractions">100 like</strong></div>
           </div>
 
-          <button type="submit" class="btn-submit" id="publishAdBtn">Terbitkan Iklan</button>
+          <div class="verify-notice">
+            <strong>Status Awal Menunggu Verifikasi:</strong> Iklan tidak langsung aktif saat dikirim. Iklan akan aktif setelah admin memverifikasi pembayaran deposit masuk.
+          </div>
+
+          <button type="submit" class="btn-submit" id="publishAdBtn">Kirim Iklan (Menunggu Verifikasi)</button>
         </form>
 
         <div class="alert-box alert-error" id="errorBox"></div>
@@ -569,7 +609,7 @@
       <section class="card">
         <h2 style="font-size:1.18rem; color:var(--primary); margin-bottom:6px;">Laporan Iklan</h2>
         <p class="subtitle" style="margin-bottom:16px;">
-          Pantau jumlah like dan total waktu yang dihabiskan pada setiap postingan iklan.
+          Pantau status verifikasi, jumlah like, dan total waktu yang dihabiskan pada setiap postingan iklan.
         </p>
 
         <div class="campaign-list" id="reportsContainer">
@@ -687,7 +727,7 @@
     const photoPreviewGrid = document.getElementById("photoPreviewGrid");
     let compressedPhotos = [];
 
-    function compressImageNoCrop(file, maxDimension = 1200, quality = 0.78) {
+    function compressImageNoCrop(file, maxDimension = 1024, quality = 0.72) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = (event) => {
@@ -708,9 +748,18 @@
             canvas.width = Math.max(1, width);
             canvas.height = Math.max(1, height);
             const ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
             ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
 
-            const dataUrl = canvas.toDataURL("image/jpeg", quality);
+            let currentQuality = quality;
+            let dataUrl = canvas.toDataURL("image/jpeg", currentQuality);
+
+            while (dataUrl.length > 450000 && currentQuality > 0.35) {
+              currentQuality = Number((currentQuality - 0.1).toFixed(2));
+              dataUrl = canvas.toDataURL("image/jpeg", currentQuality);
+            }
+
             const approxKb = Math.max(1, Math.round((dataUrl.length * 3) / 4 / 1024));
             resolve({
               name: file.name,
@@ -737,16 +786,19 @@
           <img src="${item.dataUrl}" alt="${item.name}" />
           <div class="photo-meta-row">
             <span>~${item.approxKb} KB</span>
-            <button type="button" class="btn-remove-photo" onclick="window.removePhoto(${idx})">Hapus</button>
+            <button type="button" class="btn-remove-photo" data-remove-idx="${idx}">Hapus</button>
           </div>
         </div>
       `).join("");
-    }
 
-    window.removePhoto = function(index) {
-      compressedPhotos.splice(index, 1);
-      renderPhotoPreviews();
-    };
+      photoPreviewGrid.querySelectorAll("[data-remove-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.removeIdx);
+          compressedPhotos.splice(idx, 1);
+          renderPhotoPreviews();
+        });
+      });
+    }
 
     const errorBox = document.getElementById("errorBox");
     const successBox = document.getElementById("successBox");
@@ -794,7 +846,7 @@
       }
     });
 
-    // Terbitkan iklan ke Realtime Database
+    // Kirim iklan ke Realtime Database dengan status Menunggu Verifikasi (tidak langsung aktif)
     const campaignForm = document.getElementById("campaignForm");
     const publishAdBtn = document.getElementById("publishAdBtn");
 
@@ -804,7 +856,7 @@
       successBox.style.display = "none";
 
       if (!currentUser) {
-        showError("Silakan daftar atau masuk terlebih dahulu untuk menerbitkan iklan.");
+        showError("Silakan daftar atau masuk terlebih dahulu untuk mengajukan iklan.");
         return;
       }
 
@@ -813,6 +865,7 @@
       const targetProvince = document.getElementById("targetProvince").value;
       const targetCity = document.getElementById("targetCity").value.trim();
       const targetGender = document.getElementById("targetGender").value;
+      const targetAge = document.getElementById("targetAge").value;
       const budget = Number(budgetInput.value) || 0;
 
       if (budget < 20000) {
@@ -826,20 +879,27 @@
       }
 
       publishAdBtn.disabled = true;
-      publishAdBtn.textContent = "Menerbitkan...";
+      publishAdBtn.textContent = "Mengirim...";
 
       try {
+        const photosToSave = compressedPhotos
+          .map((p) => p.dataUrl)
+          .filter((src) => typeof src === "string" && src.startsWith("data:image/"));
+
         const newRef = push(ref(db, "campaigns"));
         await set(newRef, {
           advertiserId: currentUser.uid,
           title,
           description,
-          photos: compressedPhotos.map((p) => p.dataUrl),
+          photos: photosToSave,
           targetProvince,
           targetRegion: targetProvince,
           targetCity,
           targetGender,
+          targetAge,
           budget,
+          status: "Menunggu Verifikasi",
+          isActive: false,
           totalLikes: 0,
           totalSecondsSpent: 0,
           createdAt: Date.now()
@@ -850,12 +910,12 @@
         renderPhotoPreviews();
         budgetInput.value = "20000";
         updateBudgetPreview();
-        showSuccess("Iklan berhasil diterbitkan.");
+        showSuccess("Iklan berhasil dikirim dengan status Menunggu Verifikasi. Iklan akan aktif setelah pembayaran deposit diverifikasi admin.");
       } catch (err) {
-        showError("Gagal menerbitkan iklan: " + err.message);
+        showError("Gagal mengirim iklan: " + err.message);
       } finally {
         publishAdBtn.disabled = false;
-        publishAdBtn.textContent = "Terbitkan Iklan";
+        publishAdBtn.textContent = "Kirim Iklan (Menunggu Verifikasi)";
       }
     });
 
@@ -880,16 +940,28 @@
         const locationLabel = d.targetCity
           ? `${d.targetProvince || d.targetRegion || "Nasional"} — ${d.targetCity}`
           : (d.targetProvince || d.targetRegion || "Nasional");
-        const photoThumbs = Array.isArray(d.photos) && d.photos.length
-          ? `<div class="campaign-thumbs">${d.photos.map((src) => `<img src="${src}" alt="Foto iklan" />`).join("")}</div>`
+        const ageLabel = d.targetAge || "Semua Usia";
+        const isVerifiedActive = d.isActive === true || d.status === "Aktif";
+        const statusLabel = isVerifiedActive ? "Aktif" : (d.status || "Menunggu Verifikasi");
+        const statusClass = isVerifiedActive ? "tag active" : "tag pending";
+
+        const photoList = Array.isArray(d.photos)
+          ? d.photos
+          : (d.photos && typeof d.photos === "object" ? Object.values(d.photos) : []);
+        const validPhotos = photoList.filter((src) => typeof src === "string" && src.startsWith("data:image/"));
+
+        const photoThumbs = validPhotos.length
+          ? `<div class="campaign-thumbs">${validPhotos.map((src) => `<img src="${src}" alt="Foto iklan" />`).join("")}</div>`
           : "";
 
         return `
           <div class="campaign-item">
             <div class="campaign-title">${d.title || "Tanpa Judul"}</div>
             <div class="tags">
+              <span class="${statusClass}">${statusLabel}</span>
               <span class="tag">${locationLabel}</span>
               <span class="tag">${d.targetGender || "Semua"}</span>
+              <span class="tag">${ageLabel}</span>
             </div>
             ${photoThumbs}
             <div class="metrics-grid">
