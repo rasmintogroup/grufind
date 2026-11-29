@@ -45,6 +45,7 @@
       padding-bottom: calc(var(--bottom-nav-h) + 28px);
     }
 
+    /* Header Ringkas Seragam dengan index.html */
     header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -363,9 +364,9 @@
     }
 
     .campaign-thumbs img {
-      height: 76px;
+      height: 74px;
       width: auto;
-      max-width: 124px;
+      max-width: 120px;
       object-fit: contain;
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -397,6 +398,7 @@
       padding: 12px 0;
     }
 
+    /* Navigasi Ikon di Bawah Layar (Seragam dengan index.html) */
     .bottom-nav {
       position: fixed;
       left: 0;
@@ -482,7 +484,7 @@
     <section class="card">
       <h1>Pasang Iklan</h1>
       <p class="subtitle">
-        Buat postingan promosi dengan maksimal 4 foto, target provinsi dan kota spesifik, target jenis kelamin, target usia, serta deposit kampanye.
+        Buat postingan promosi dengan maksimal 4 foto, target provinsi dan kota spesifik, target jenis kelamin, target usia, dan deposit kampanye sesuai kebutuhan Anda.
       </p>
     </section>
 
@@ -510,7 +512,7 @@
             <div class="photo-preview-grid" id="photoPreviewGrid"></div>
           </div>
 
-          <!-- Target Lokasi: Provinsi lalu tepat di bawahnya Kota Spesifik -->
+          <!-- Provinsi lalu tepat di bawahnya Kota Spesifik -->
           <div class="form-group">
             <label for="targetProvince">Target Lokasi (Provinsi) *</label>
             <select id="targetProvince" required>
@@ -561,7 +563,6 @@
             <input type="text" id="targetCity" placeholder="Contoh: Tanjung Pinang, Batam, Medan, Surabaya..." />
           </div>
 
-          <!-- Jenis Kelamin & Target Usia -->
           <div class="form-row">
             <div class="form-group">
               <label for="targetGender">Jenis Kelamin *</label>
@@ -595,7 +596,7 @@
           </div>
 
           <div class="verify-notice">
-            <strong>Status Awal Menunggu Verifikasi:</strong> Iklan tidak langsung aktif saat dikirim. Iklan akan aktif setelah admin memverifikasi pembayaran deposit masuk.
+            <strong>Menunggu Verifikasi Admin:</strong> Iklan tidak langsung aktif saat dikirim; akan aktif setelah pembayaran deposit diverifikasi oleh admin.
           </div>
 
           <button type="submit" class="btn-submit" id="publishAdBtn">Kirim Iklan (Menunggu Verifikasi)</button>
@@ -754,7 +755,6 @@
 
             let currentQuality = quality;
             let dataUrl = canvas.toDataURL("image/jpeg", currentQuality);
-
             while (dataUrl.length > 450000 && currentQuality > 0.35) {
               currentQuality = Number((currentQuality - 0.1).toFixed(2));
               dataUrl = canvas.toDataURL("image/jpeg", currentQuality);
@@ -786,19 +786,16 @@
           <img src="${item.dataUrl}" alt="${item.name}" />
           <div class="photo-meta-row">
             <span>~${item.approxKb} KB</span>
-            <button type="button" class="btn-remove-photo" data-remove-idx="${idx}">Hapus</button>
+            <button type="button" class="btn-remove-photo" onclick="window.removePhoto(${idx})">Hapus</button>
           </div>
         </div>
       `).join("");
-
-      photoPreviewGrid.querySelectorAll("[data-remove-idx]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const idx = Number(btn.dataset.removeIdx);
-          compressedPhotos.splice(idx, 1);
-          renderPhotoPreviews();
-        });
-      });
     }
+
+    window.removePhoto = function(index) {
+      compressedPhotos.splice(index, 1);
+      renderPhotoPreviews();
+    };
 
     const errorBox = document.getElementById("errorBox");
     const successBox = document.getElementById("successBox");
@@ -884,7 +881,7 @@
       try {
         const photosToSave = compressedPhotos
           .map((p) => p.dataUrl)
-          .filter((src) => typeof src === "string" && src.startsWith("data:image/"));
+          .filter((src) => typeof src === "string" && (src.startsWith("data:image/") || src.startsWith("http")));
 
         const newRef = push(ref(db, "campaigns"));
         await set(newRef, {
@@ -910,7 +907,7 @@
         renderPhotoPreviews();
         budgetInput.value = "20000";
         updateBudgetPreview();
-        showSuccess("Iklan berhasil dikirim dengan status Menunggu Verifikasi. Iklan akan aktif setelah pembayaran deposit diverifikasi admin.");
+        showSuccess("Iklan berhasil dikirim dengan status Menunggu Verifikasi. Iklan akan aktif setelah deposit diverifikasi admin.");
       } catch (err) {
         showError("Gagal mengirim iklan: " + err.message);
       } finally {
@@ -918,6 +915,13 @@
         publishAdBtn.textContent = "Kirim Iklan (Menunggu Verifikasi)";
       }
     });
+
+    function extractValidPhotos(ad) {
+      const raw = Array.isArray(ad.photos)
+        ? ad.photos
+        : (ad.photos && typeof ad.photos === "object" ? Object.values(ad.photos) : []);
+      return raw.filter((src) => typeof src === "string" && (src.startsWith("data:image/") || src.startsWith("http")));
+    }
 
     // Tampilkan laporan iklan
     const reportsContainer = document.getElementById("reportsContainer");
@@ -941,15 +945,11 @@
           ? `${d.targetProvince || d.targetRegion || "Nasional"} — ${d.targetCity}`
           : (d.targetProvince || d.targetRegion || "Nasional");
         const ageLabel = d.targetAge || "Semua Usia";
-        const isVerifiedActive = d.isActive === true || d.status === "Aktif";
-        const statusLabel = isVerifiedActive ? "Aktif" : (d.status || "Menunggu Verifikasi");
-        const statusClass = isVerifiedActive ? "tag active" : "tag pending";
+        const isActive = d.isActive === true || d.status === "Aktif";
+        const statusLabel = isActive ? "Aktif" : (d.status || "Menunggu Verifikasi");
+        const statusClass = isActive ? "tag active" : "tag pending";
 
-        const photoList = Array.isArray(d.photos)
-          ? d.photos
-          : (d.photos && typeof d.photos === "object" ? Object.values(d.photos) : []);
-        const validPhotos = photoList.filter((src) => typeof src === "string" && src.startsWith("data:image/"));
-
+        const validPhotos = extractValidPhotos(d);
         const photoThumbs = validPhotos.length
           ? `<div class="campaign-thumbs">${validPhotos.map((src) => `<img src="${src}" alt="Foto iklan" />`).join("")}</div>`
           : "";
