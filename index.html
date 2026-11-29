@@ -13,13 +13,16 @@
       --accent: #2563eb;
       --accent-hover: #1d4ed8;
       --success: #059669;
-      --warning-bg: #fffbeb;
-      --warning-border: #fde68a;
-      --warning-text: #92400e;
+      --gold-1: #fde047;
+      --gold-2: #f59e0b;
+      --gold-3: #b45309;
+      --gold-soft: #fffbeb;
+      --gold-border: #fde68a;
       --text: #1e293b;
       --muted: #64748b;
       --border: #e2e8f0;
       --radius: 14px;
+      --bottom-nav-h: 68px;
     }
 
     * {
@@ -33,9 +36,10 @@
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.6;
+      padding-bottom: calc(var(--bottom-nav-h) + 28px);
     }
 
-    /* Header & Navigasi */
+    /* Header Ringkas */
     header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -47,12 +51,30 @@
     .nav-container {
       max-width: 1080px;
       margin: 0 auto;
-      padding: 14px 20px;
+      padding: 12px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      flex-wrap: wrap;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .gold-like-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, var(--gold-soft) 0%, #fef3c7 100%);
+      border: 1px solid var(--gold-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(180, 83, 9, 0.14);
+      flex-shrink: 0;
     }
 
     .brand {
@@ -61,11 +83,12 @@
     }
 
     .brand-title {
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       font-weight: 800;
       color: var(--primary);
       letter-spacing: -0.02em;
       text-decoration: none;
+      line-height: 1.15;
     }
 
     .brand-tagline {
@@ -74,80 +97,35 @@
       font-weight: 500;
     }
 
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    nav a {
-      text-decoration: none;
-      color: var(--text);
-      font-size: 0.9rem;
-      font-weight: 600;
-      padding: 6px 10px;
-      border-radius: 8px;
-      transition: background 0.2s;
-    }
-
-    nav a:hover {
-      background: #f1f5f9;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #ffffff !important;
-      padding: 8px 16px;
-      border-radius: 8px;
-      font-weight: 600;
-      border: none;
-      cursor: pointer;
-      text-decoration: none;
+    .people-counter {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      font-size: 0.9rem;
-      transition: background 0.2s;
-    }
-
-    .btn-primary:hover {
-      background: var(--accent-hover);
-    }
-
-    .btn-outline {
-      background: var(--surface);
-      color: var(--primary);
+      gap: 6px;
+      background: #f1f5f9;
       border: 1px solid var(--border);
-      padding: 8px 16px;
-      border-radius: 8px;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-      font-size: 0.9rem;
+      color: var(--primary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .people-counter svg {
+      width: 18px;
+      height: 18px;
+      color: var(--accent);
     }
 
     .container {
       max-width: 1080px;
       margin: 0 auto;
-      padding: 20px;
+      padding: 20px 18px;
     }
 
-    /* 3 Slot Iklan Spesial Paling Atas (Slider) */
+    /* Slider Iklan Spesial (Tanpa tulisan Terbatas 3 SLOT & tanpa label SLOT Spesial 1-3) */
     .special-slider-section {
-      margin-bottom: 24px;
-    }
-
-    .slider-label {
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      margin-bottom: 22px;
     }
 
     .slider-wrapper {
@@ -166,7 +144,7 @@
 
     .slide-item {
       min-width: 100%;
-      padding: 24px 28px;
+      padding: 22px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -184,24 +162,14 @@
     }
 
     .slide-info h2 {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       margin-bottom: 6px;
     }
 
     .slide-info p {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: #e2e8f0;
       max-width: 620px;
-    }
-
-    .slide-badge {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.16);
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      margin-bottom: 8px;
     }
 
     .slide-cta {
@@ -260,124 +228,71 @@
       margin-left: 4px;
     }
 
-    /* Hero & Statistik Pendaftar Otomatis */
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.5fr 1fr;
-      gap: 20px;
-      margin-bottom: 24px;
-    }
-
+    /* Bagian Makna "Setiap Detik Terukur" & Manfaat Reviewer / Iklaner */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 24px;
+      padding: 22px;
+      margin-bottom: 22px;
     }
 
-    .hero-card h1 {
-      font-size: 1.75rem;
+    .meaning-card h1 {
+      font-size: 1.55rem;
       color: var(--primary);
       line-height: 1.25;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
-    .hero-card p {
+    .meaning-lead {
       color: var(--muted);
-      font-size: 0.96rem;
-      margin-bottom: 18px;
+      font-size: 0.95rem;
+      margin-bottom: 16px;
     }
 
-    .hero-actions {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
     }
 
-    .stats-card {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-    }
-
-    .stats-label {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .stats-number {
-      font-size: 2.6rem;
-      font-weight: 800;
-      color: var(--accent);
-      line-height: 1.15;
-      margin: 6px 0;
-    }
-
-    .stats-note {
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .user-pill {
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px dashed var(--border);
-      font-size: 0.85rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    /* Peringatan Aturan Sistem */
-    .notice-box {
-      background: var(--warning-bg);
-      border: 1px solid var(--warning-border);
-      color: var(--warning-text);
-      padding: 14px 18px;
+    .benefit-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
       border-radius: 12px;
-      font-size: 0.88rem;
-      margin-bottom: 24px;
+      padding: 14px 16px;
     }
 
-    /* Filter & Daftar Postingan Iklaner */
+    .benefit-box h2 {
+      font-size: 0.98rem;
+      color: var(--primary);
+      margin-bottom: 5px;
+    }
+
+    .benefit-box p {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Daftar Postingan Iklaner Otomatis */
     .section-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .section-header h2 {
-      font-size: 1.25rem;
+      font-size: 1.22rem;
       color: var(--primary);
-    }
-
-    .filters {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .filters select {
-      padding: 8px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      font-size: 0.88rem;
-      color: var(--text);
     }
 
     .ads-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
       gap: 16px;
-      margin-bottom: 32px;
+      margin-bottom: 24px;
     }
 
     .ad-card {
@@ -425,6 +340,26 @@
       color: var(--muted);
       padding-top: 10px;
       border-top: 1px solid var(--border);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
     }
 
     /* Modal Interaksi Iklan (Buka -> Timer 5 Detik -> Like) */
@@ -512,17 +447,54 @@
       color: #ffffff;
     }
 
+    /* Navigasi Ikon di Bawah Layar (Gaya Aplikasi HP) */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: var(--bottom-nav-h);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      z-index: 60;
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    .bottom-nav a {
+      text-decoration: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px;
+    }
+
+    .bottom-nav a svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .bottom-nav a.active {
+      color: var(--accent);
+    }
+
     footer {
       border-top: 1px solid var(--border);
       background: var(--surface);
-      padding: 20px;
+      padding: 18px;
       text-align: center;
       font-size: 0.84rem;
       color: var(--muted);
     }
 
     @media (max-width: 768px) {
-      .hero-grid {
+      .benefits-grid {
         grid-template-columns: 1fr;
       }
       .slide-item {
@@ -534,58 +506,66 @@
 </head>
 <body>
 
-  <!-- Header -->
+  <!-- Header Ringkas dengan Ikon Like Emas Unik & Jumlah Orang -->
   <header>
     <div class="nav-container">
-      <div class="brand">
-        <a href="index.html" class="brand-title">Grufind</a>
-        <span class="brand-tagline">Setiap Detik Terukur, Setiap Like Bernilai.</span>
+      <div class="brand-row">
+        <span class="gold-like-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+            <path d="M14 2L15.3 5.1L18.4 6.4L15.3 7.7L14 10.8L12.7 7.7L9.6 6.4L12.7 5.1L14 2Z" fill="#b45309" />
+            <path d="M8.5 13.5H11.2L13.5 7.8C14.1 6.4 16.2 6.8 16.2 8.4V12.2H20.8C22.2 12.2 23.2 13.5 22.9 14.9L21.6 21.1C21.3 22.4 20.2 23.3 18.8 23.3H8.5V13.5Z" fill="url(#grufindGoldGrad)" stroke="#92400e" stroke-width="1.3" stroke-linejoin="round" />
+            <rect x="4.5" y="12.8" width="4" height="11.2" rx="1.6" fill="#f59e0b" stroke="#92400e" stroke-width="1.2" />
+            <defs>
+              <linearGradient id="grufindGoldGrad" x1="8.5" y1="7" x2="22.5" y2="23.3" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fde047" />
+                <stop offset="55%" stop-color="#f59e0b" />
+                <stop offset="100%" stop-color="#b45309" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <div class="brand">
+          <a href="index.html" class="brand-title">Grufind</a>
+          <span class="brand-tagline">Setiap Detik Terukur, Setiap Like Bernilai.</span>
+        </div>
       </div>
-      <nav>
-        <a href="index.html">Beranda</a>
-        <a href="pasang-iklan.html">Pasang Iklan</a>
-        <a href="dompet.html">Dompet</a>
-        <a href="blog.html">Panduan</a>
-        <a href="daftar.html" class="btn-primary" id="navAuthBtn">Daftar / Masuk</a>
-      </nav>
+
+      <div class="people-counter" title="Pengguna Terdaftar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
+        <span id="totalUsersCount">0</span>
+      </div>
     </div>
   </header>
 
   <main class="container">
 
-    <!-- 3 Slot Iklan Spesial Paling Atas (Slider Terbatas) -->
+    <!-- Slider Iklan Spesial (Tanpa tulisan Terbatas 3 SLOT & tanpa label SLOT SPESIAL #1-#3) -->
     <section class="special-slider-section" aria-label="Iklan Spesial">
-      <div class="slider-label">
-        <span>Iklan Spesial (Terbatas 3 Slot)</span>
-        <span id="slideCounter">1 / 3</span>
-      </div>
-
       <div class="slider-wrapper">
         <div class="slider-track" id="sliderTrack">
-          <!-- Slot 1 -->
           <div class="slide-item slot-1">
             <div class="slide-info">
-              <span class="slide-badge">SLOT SPESIAL #1</span>
               <h2 id="specialTitle1">Ruang Iklan Spesial Teratas Grufind</h2>
               <p id="specialDesc1">Tampilkan penawaran utama Anda di posisi paling atas dengan tautan langsung ke halaman tujuan.</p>
             </div>
             <a href="pasang-iklan.html" target="_blank" rel="noopener" class="slide-cta" id="specialLink1">Kunjungi Tujuan &rarr;</a>
           </div>
 
-          <!-- Slot 2 -->
           <div class="slide-item slot-2">
             <div class="slide-info">
-              <span class="slide-badge">SLOT SPESIAL #2</span>
               <h2 id="specialTitle2">Jangkau Audiens Sesuai Target Wilayah & Gender</h2>
               <p id="specialDesc2">Dapatkan laporan jumlah like dan total waktu perhatian nyata dari setiap interaksi.</p>
             </div>
             <a href="pasang-iklan.html" target="_blank" rel="noopener" class="slide-cta" id="specialLink2">Kunjungi Tujuan &rarr;</a>
           </div>
 
-          <!-- Slot 3 -->
           <div class="slide-item slot-3">
             <div class="slide-info">
-              <span class="slide-badge">SLOT SPESIAL #3</span>
               <h2 id="specialTitle3">Slot Eksklusif Tersedia untuk Iklaner</h2>
               <p id="specialDesc3">Pasang kampanye Anda dan arahkan pengunjung langsung ke tautan pilihan Anda.</p>
             </div>
@@ -595,9 +575,9 @@
 
         <div class="slider-controls">
           <div class="slider-dots">
-            <button class="dot active" data-index="0" aria-label="Slide 1"></button>
-            <button class="dot" data-index="1" aria-label="Slide 2"></button>
-            <button class="dot" data-index="2" aria-label="Slide 3"></button>
+            <button type="button" class="dot active" data-index="0" aria-label="Slide 1"></button>
+            <button type="button" class="dot" data-index="1" aria-label="Slide 2"></button>
+            <button type="button" class="dot" data-index="2" aria-label="Slide 3"></button>
           </div>
           <div class="slider-arrows">
             <button type="button" id="prevSlide" aria-label="Sebelumnya">&lsaquo;</button>
@@ -607,56 +587,32 @@
       </div>
     </section>
 
-    <!-- Hero & Jumlah Pendaftar Otomatis -->
-    <section class="hero-grid">
-      <div class="card hero-card">
-        <h1>Setiap Detik Terukur, Setiap Like Bernilai.</h1>
-        <p>
-          Buka postingan <strong>Iklaner</strong> untuk membaca detail lengkap dan mengaktifkan timer 5 detik sebelum memberi like.
-          Setiap interaksi valid otomatis menambah saldo <strong>Rp120</strong> ke akun Anda (dan <strong>Rp80</strong> ke sistem admin), sementara Iklaner menerima laporan total like dan akumulasi waktu yang dihabiskan.
-        </p>
-        <div class="hero-actions">
-          <a href="daftar.html" class="btn-primary">Daftar Sekarang</a>
-          <a href="pasang-iklan.html" class="btn-outline">Pasang Iklan</a>
+    <!-- Makna "Setiap Detik Terukur" & Manfaat Reviewer / Iklaner -->
+    <section class="card meaning-card">
+      <h1>Mengapa "Setiap Detik Terukur" Itu Bermakna?</h1>
+      <p class="meaning-lead">
+        Klik asal-asalan tanpa sempat membaca sering membuat informasi penting terlewat. Dengan waktu baca terukur sebelum like diberikan, setiap detik perhatian menjadi bukti nyata bahwa sebuah postingan benar-benar dibuka dan dibaca.
+      </p>
+      <div class="benefits-grid">
+        <div class="benefit-box">
+          <h2>Mengapa Reviewer Bergabung?</h2>
+          <p>
+            Reviewer mendapatkan alur yang jelas dan terukur—membaca isi iklan terlebih dahulu sebelum memberi like, sehingga waktu yang diluangkan terasa terarah dan bernilai.
+          </p>
         </div>
-      </div>
-
-      <div class="card stats-card">
-        <span class="stats-label">Total Pendaftar Terverifikasi</span>
-        <div class="stats-number" id="totalUsersCount">0</div>
-        <span class="stats-note">Ter-update otomatis dari database Grufind untuk menjangkau kampanye Iklaner.</span>
-
-        <div class="user-pill">
-          <span>ID Publik Anda: <strong id="currentPublicId">Belum Masuk</strong></span>
-          <span>Saldo: <strong id="currentBalance">Rp0</strong></span>
+        <div class="benefit-box">
+          <h2>Mengapa Iklaner Bergabung?</h2>
+          <p>
+            Iklaner dapat menjangkau audiens yang relevan dan melihat ketertarikan nyata melalui catatan like serta durasi waktu yang dihabiskan pada postingannya.
+          </p>
         </div>
       </div>
     </section>
 
-    <!-- Peringatan Aturan Akun, ID Publik & Jeda 30 Hari -->
-    <div class="notice-box">
-      <strong>Ketentuan Sistem Grufind:</strong> Identitas publik hanya menampilkan <strong>ID Otomatis</strong> sistem (bukan nama asli).
-      Pastikan nama pendaftaran sama persis dengan <strong>nama pemilik rekening pencairan</strong> agar saldo dapat dicairkan.
-      Postingan iklan yang sama hanya dapat di-like kembali setelah melewati <strong>30 hari</strong>.
-    </div>
-
-    <!-- Daftar Postingan Iklaner -->
+    <!-- Daftar Postingan Iklaner Otomatis (Tanpa Filter, Kriteria Dicek Saat Membuka/Menekan) -->
     <section>
       <div class="section-header">
         <h2>Postingan Iklaner Aktif</h2>
-        <div class="filters">
-          <select id="filterRegion" aria-label="Filter Kebutuhan / Wilayah">
-            <option value="ALL">Semua Kebutuhan / Wilayah</option>
-            <option value="Nasional">Nasional (Seluruh Indonesia)</option>
-            <option value="Kepulauan Riau">Kepulauan Riau</option>
-            <option value="Jasa & Produk">Jasa & Produk</option>
-          </select>
-          <select id="filterGender" aria-label="Filter Jenis Kelamin">
-            <option value="ALL">Semua Jenis Kelamin</option>
-            <option value="Laki-laki">Laki-laki</option>
-            <option value="Perempuan">Perempuan</option>
-          </select>
-        </div>
       </div>
 
       <div class="ads-grid" id="adsContainer">
@@ -694,22 +650,60 @@
     &copy; 2026 <strong>Grufind</strong> — Setiap Detik Terukur, Setiap Like Bernilai.
   </footer>
 
-  <!-- Firebase SDK (Project Khusus Grufind) -->
+  <!-- Navigasi Ikon di Bawah Layar (Seperti Aplikasi HP) -->
+  <nav class="bottom-nav" aria-label="Menu Aplikasi">
+    <a href="index.html" class="active" title="Beranda">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" />
+      </svg>
+      <span>Beranda</span>
+    </a>
+
+    <a href="pasang-iklan.html" title="Pasang Iklan">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="5" width="18" height="14" rx="2" />
+        <path d="M12 9v6" />
+        <path d="M9 12h6" />
+      </svg>
+      <span>Pasang</span>
+    </a>
+
+    <a href="dompet.html" title="Dompet">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5z" />
+        <path d="M16 12h5v4h-5a2 2 0 0 1 0-4z" />
+      </svg>
+      <span>Dompet</span>
+    </a>
+
+    <a href="blog.html" title="Panduan">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+      </svg>
+      <span>Panduan</span>
+    </a>
+
+    <a href="daftar.html" id="navAuthBtn" title="Daftar / Masuk">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+        <circle cx="12" cy="7" r="4" />
+      </svg>
+      <span id="navAuthLabel">Masuk</span>
+    </a>
+  </nav>
+
+  <!-- Firebase SDK (Realtime Database Project Grufind) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import {
-      getFirestore,
-      collection,
-      doc,
-      getDoc,
-      setDoc,
-      updateDoc,
-      onSnapshot,
-      increment,
-      serverTimestamp,
-      query,
-      orderBy
-    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+      getDatabase,
+      ref,
+      get,
+      set,
+      update,
+      onValue
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js";
     import {
       getAuth,
       onAuthStateChanged
@@ -718,6 +712,7 @@
     const firebaseConfig = {
       apiKey: "AIzaSyD13fEQ4PL5Kj0gs-DjSZHCkVsOvqPG9dA",
       authDomain: "grufind.firebaseapp.com",
+      databaseURL: "https://grufind-default-rtdb.asia-southeast1.firebasedatabase.app",
       projectId: "grufind",
       storageBucket: "grufind.firebasestorage.app",
       messagingSenderId: "132901361475",
@@ -726,14 +721,13 @@
     };
 
     const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
+    const db = getDatabase(app);
     const auth = getAuth(app);
 
     /* =========================================================
-       1. SLIDER 3 SLOT IKLAN SPESIAL PALING ATAS
+1. SLIDER 3 SLOT IKLAN SPESIAL
        ========================================================= */
     const sliderTrack = document.getElementById("sliderTrack");
-    const slideCounter = document.getElementById("slideCounter");
     const dots = document.querySelectorAll(".dot");
     let currentSlide = 0;
     const totalSlides = 3;
@@ -741,7 +735,6 @@
     function goToSlide(index) {
       currentSlide = (index + totalSlides) % totalSlides;
       sliderTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
-      slideCounter.textContent = `${currentSlide + 1} / ${totalSlides}`;
       dots.forEach((d, i) => d.classList.toggle("active", i === currentSlide));
     }
 
@@ -753,13 +746,12 @@
 
     setInterval(() => goToSlide(currentSlide + 1), 6000);
 
-    // Muat data 3 slot iklan spesial dari Firestore (koleksi: special_slots)
     async function loadSpecialSlots() {
       try {
         for (let i = 1; i <= 3; i++) {
-          const snap = await getDoc(doc(db, "special_slots", `slot_${i}`));
+          const snap = await get(ref(db, `special_slots/slot_${i}`));
           if (snap.exists()) {
-            const data = snap.data();
+            const data = snap.val();
             if (data.title) document.getElementById(`specialTitle${i}`).textContent = data.title;
             if (data.description) document.getElementById(`specialDesc${i}`).textContent = data.description;
             if (data.targetUrl) document.getElementById(`specialLink${i}`).href = data.targetUrl;
@@ -772,76 +764,73 @@
     loadSpecialSlots();
 
     /* =========================================================
-       2. JUMLAH PENDAFTAR OTOMATIS UPDATE DI HALAMAN AWAL
+2. JUMLAH PENDAFTAR OTOMATIS (IKON ORANG + ANGKA SAJA)
        ========================================================= */
     const totalUsersEl = document.getElementById("totalUsersCount");
-    onSnapshot(collection(db, "users"), (snapshot) => {
-      totalUsersEl.textContent = snapshot.size.toLocaleString("id-ID");
-    }, (err) => {
-      console.warn("Menunggu koneksi Firestore users:", err.message);
+    onValue(ref(db, "users"), (snapshot) => {
+      const val = snapshot.val();
+      const count = val ? Object.keys(val).length : 0;
+      totalUsersEl.textContent = count.toLocaleString("id-ID");
     });
 
     /* =========================================================
-       3. STATUS PENGGUNA AKTIF & ID OTOMATIS PUBLIK
+3. STATUS PENGGUNA AKTIF
        ========================================================= */
     let currentUser = null;
     let currentUserData = null;
 
     onAuthStateChanged(auth, async (user) => {
       currentUser = user;
+      const authLabel = document.getElementById("navAuthLabel");
       if (user) {
-        document.getElementById("navAuthBtn").textContent = "Akun Saya";
-        const userSnap = await getDoc(doc(db, "users", user.uid));
-        if (userSnap.exists()) {
-          currentUserData = userSnap.data();
-          document.getElementById("currentPublicId").textContent = currentUserData.public_id || "GF-USER";
-          document.getElementById("currentBalance").textContent =
-            "Rp" + (currentUserData.balance || 0).toLocaleString("id-ID");
-        }
+        authLabel.textContent = "Akun";
+        const userSnap = await get(ref(db, `users/${user.uid}`));
+        currentUserData = userSnap.exists() ? userSnap.val() : null;
       } else {
+        authLabel.textContent = "Masuk";
         currentUserData = null;
-        document.getElementById("currentPublicId").textContent = "Belum Masuk";
-        document.getElementById("currentBalance").textContent = "Rp0";
       }
     });
 
+    function checkCriteria(ad) {
+      const targetRegion = ad.targetRegion || "Nasional";
+      const targetGender = ad.targetGender || "Semua";
+
+      if (targetGender !== "Semua" && currentUserData?.gender && currentUserData.gender !== targetGender) {
+        return { ok: false, reason: `Iklan ini khusus untuk kriteria jenis kelamin ${targetGender}.` };
+      }
+      if (targetRegion !== "Nasional" && targetRegion !== "Jasa & Produk" && currentUserData?.region && currentUserData.region !== targetRegion) {
+        return { ok: false, reason: `Iklan ini khusus untuk kriteria wilayah ${targetRegion}.` };
+      }
+      return { ok: true, reason: "" };
+    }
+
     /* =========================================================
-       4. DAFTAR POSTINGAN IKLANER & FILTER
+4. DAFTAR SEMUA POSTINGAN IKLANER OTOMATIS
        ========================================================= */
     let allCampaigns = [];
     const adsContainer = document.getElementById("adsContainer");
-    const filterRegion = document.getElementById("filterRegion");
-    const filterGender = document.getElementById("filterGender");
 
     function renderCampaigns() {
-      const regionVal = filterRegion.value;
-      const genderVal = filterGender.value;
-
-      const filtered = allCampaigns.filter((item) => {
-        const matchRegion = regionVal === "ALL" || item.targetRegion === regionVal || item.targetRegion === "Nasional";
-        const matchGender = genderVal === "ALL" || item.targetGender === genderVal || item.targetGender === "Semua";
-        return matchRegion && matchGender;
-      });
-
-      if (filtered.length === 0) {
-        adsContainer.innerHTML = `<div class="card">Belum ada postingan Iklaner yang aktif pada filter ini.</div>`;
+      if (allCampaigns.length === 0) {
+        adsContainer.innerHTML = `<div class="card">Belum ada postingan Iklaner yang aktif.</div>`;
         return;
       }
 
-      adsContainer.innerHTML = filtered.map((ad) => `
+      adsContainer.innerHTML = allCampaigns.map((ad) => `
         <article class="ad-card">
           <div>
             <div class="ad-meta">
               <span class="tag">${ad.targetRegion || "Nasional"}</span>
               <span class="tag">${ad.targetGender || "Semua Gender"}</span>
             </div>
-            <h3>${ad.title}</h3>
+            <h3>${ad.title || "Tanpa Judul"}</h3>
             <p class="ad-preview-hint">Tekan postingan untuk membuka deskripsi lengkap dan mengaktifkan timer 5 detik.</p>
           </div>
           <div>
             <div class="ad-stats-row">
-              <span>Total Like: <strong>${(ad.totalLikes || 0).toLocaleString("id-ID")}</strong></span>
-              <span>Total Waktu: <strong>${(ad.totalSecondsSpent || 0).toLocaleString("id-ID")} dtk</strong></span>
+              <span>Total Like: <strong>${Number(ad.totalLikes || 0).toLocaleString("id-ID")}</strong></span>
+              <span>Total Waktu: <strong>${Number(ad.totalSecondsSpent || 0).toLocaleString("id-ID")} dtk</strong></span>
             </div>
             <button type="button" class="btn-primary" style="width:100%; margin-top:12px;" data-open-ad="${ad.id}">
               Buka Postingan Iklan
@@ -855,18 +844,23 @@
       });
     }
 
-    onSnapshot(query(collection(db, "campaigns"), orderBy("createdAt", "desc")), (snapshot) => {
-      allCampaigns = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+    onValue(ref(db, "campaigns"), (snapshot) => {
+      const raw = snapshot.val();
+      if (!raw) {
+        allCampaigns = [];
+        renderCampaigns();
+        return;
+      }
+      allCampaigns = Object.entries(raw)
+        .map(([id, data]) => ({ id, ...(data || {}) }))
+        .sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
       renderCampaigns();
     }, () => {
-      adsContainer.innerHTML = `<div class="card">Hubungkan konfigurasi Firebase Grufind untuk memuat postingan Iklaner.</div>`;
+      adsContainer.innerHTML = `<div class="card">Belum dapat memuat daftar postingan Iklaner.</div>`;
     });
 
-    filterRegion.addEventListener("change", renderCampaigns);
-    filterGender.addEventListener("change", renderCampaigns);
-
     /* =========================================================
-       5. BUKA IKLAN -> TIMER 5 DETIK -> LIKE + CATAT DURASI + JEDA 30 HARI
+5. BUKA IKLAN -> CEK KRITERIA & JEDA 30 HARI -> TIMER 5 DETIK -> LIKE
        ========================================================= */
     const adModal = document.getElementById("adModal");
     const modalTargetTag = document.getElementById("modalTargetTag");
@@ -890,11 +884,16 @@
       activeAd = allCampaigns.find((a) => a.id === adId);
       if (!activeAd) return;
 
-      // Cek jeda 30 hari pada iklan yang sama
+      const criteria = checkCriteria(activeAd);
+      if (!criteria.ok) {
+        alert(criteria.reason);
+        return;
+      }
+
       const interactionId = `${currentUser.uid}_${activeAd.id}`;
-      const interactionSnap = await getDoc(doc(db, "interactions", interactionId));
+      const interactionSnap = await get(ref(db, `interactions/${interactionId}`));
       if (interactionSnap.exists()) {
-        const lastLikedAt = interactionSnap.data().lastLikedAt?.toMillis?.() || 0;
+        const lastLikedAt = Number(interactionSnap.val().lastLikedAt || 0);
         const thirtyDaysMs = 30 * 24 * 60 * 60 * 1000;
         const diffMs = Date.now() - lastLikedAt;
         if (diffMs < thirtyDaysMs) {
@@ -904,9 +903,8 @@
         }
       }
 
-      // Tampilkan deskripsi iklan & mulai timer 5 detik
       modalTargetTag.textContent = `${activeAd.targetRegion || "Nasional"} • ${activeAd.targetGender || "Semua"}`;
-      modalAdTitle.textContent = activeAd.title;
+      modalAdTitle.textContent = activeAd.title || "Tanpa Judul";
       modalAdDesc.textContent = activeAd.description || "Tidak ada deskripsi tambahan.";
 
       let secondsLeft = 5;
@@ -946,44 +944,49 @@
     confirmLikeBtn.addEventListener("click", async () => {
       if (!currentUser || !activeAd || confirmLikeBtn.disabled) return;
 
+      const criteria = checkCriteria(activeAd);
+      if (!criteria.ok) {
+        alert(criteria.reason);
+        return;
+      }
+
       confirmLikeBtn.disabled = true;
       confirmLikeBtn.textContent = "Menyimpan Like...";
 
       const spentSeconds = Math.max(5, Math.round((Date.now() - openedAtMs) / 1000));
       const interactionId = `${currentUser.uid}_${activeAd.id}`;
+      const now = Date.now();
 
       try {
-        // 1. Catat interaksi & jeda 30 hari (hanya menyimpan public_id, bukan nama asli)
-        await setDoc(doc(db, "interactions", interactionId), {
+        await set(ref(db, `interactions/${interactionId}`), {
           userId: currentUser.uid,
           publicId: currentUserData?.public_id || "",
           campaignId: activeAd.id,
           spentSeconds: spentSeconds,
-          lastLikedAt: serverTimestamp()
+          lastLikedAt: now
         });
 
-        // 2. Tambah total like & akumulasi waktu yang dihabiskan untuk laporan Iklaner
-        await updateDoc(doc(db, "campaigns", activeAd.id), {
-          totalLikes: increment(1),
-          totalSecondsSpent: increment(spentSeconds)
+        await update(ref(db, `campaigns/${activeAd.id}`), {
+          totalLikes: Number(activeAd.totalLikes || 0) + 1,
+          totalSecondsSpent: Number(activeAd.totalSecondsSpent || 0) + spentSeconds
         });
 
-        // 3. Otomatis tambah saldo Rp120 ke pengulas & Rp80 ke admin
-        await updateDoc(doc(db, "users", currentUser.uid), {
-          balance: increment(120)
+        const prevUserBal = Number(currentUserData?.balance || 0);
+        await update(ref(db, `users/${currentUser.uid}`), {
+          balance: prevUserBal + 120
+        });
+        if (currentUserData) currentUserData.balance = prevUserBal + 120;
+
+        const adminSnap = await get(ref(db, "admin_stats/summary"));
+        const prevAdminBal = Number(adminSnap.val()?.totalAdminBalance || 0);
+        const prevAdminLikes = Number(adminSnap.val()?.totalValidatedLikes || 0);
+        await set(ref(db, "admin_stats/summary"), {
+          totalAdminBalance: prevAdminBal + 80,
+          totalValidatedLikes: prevAdminLikes + 1,
+          updatedAt: now
         });
 
-        await setDoc(doc(db, "admin_stats", "summary"), {
-          totalAdminBalance: increment(80),
-          totalValidatedLikes: increment(1)
-        }, { merge: true });
-
-        // Perbarui tampilan saldo di layar
-        const newBal = (currentUserData?.balance || 0) + 120;
-        if (currentUserData) currentUserData.balance = newBal;
-        document.getElementById("currentBalance").textContent = "Rp" + newBal.toLocaleString("id-ID");
-
-        alert(`Like berhasil dicatat (${spentSeconds} detik). Saldo Anda bertambah Rp120.`);
+        alert(`Like berhasil dicatat (${spentSeconds} detik).`);
         closeAdModal();
       } catch (err) {
         alert("Gagal menyimpan interaksi: " + err.message);
