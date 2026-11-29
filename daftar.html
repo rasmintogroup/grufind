@@ -448,19 +448,19 @@
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
-    // GANTI DENGAN KONFIGURASI FIREBASE PROJECT KHUSUS GRUFIND
-const firebaseConfig = {
-  apiKey: "AIzaSyD13fEQ4PL5Kj0gs-DjSZHCkVsOvqPG9dA",
-  authDomain: "grufind.firebaseapp.com",
-  projectId: "grufind",
-  storageBucket: "grufind.firebasestorage.app",
-  messagingSenderId: "132901361475",
-  appId: "1:132901361475:web:64920853ce136fec2dc1f6",
-  measurementId: "G-XCXR1SJB62"
-};
+    const firebaseConfig = {
+      apiKey: "AIzaSyD13fEQ4PL5Kj0gs-DjSZHCkVsOvqPG9dA",
+      authDomain: "grufind.firebaseapp.com",
+      projectId: "grufind",
+      storageBucket: "grufind.firebasestorage.app",
+      messagingSenderId: "132901361475",
+      appId: "1:132901361475:web:64920853ce136fec2dc1f6",
+      measurementId: "G-XCXR1SJB62"
+    };
 
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
 
     const tabRegister = document.getElementById("tabRegister");
     const tabLogin = document.getElementById("tabLogin");
