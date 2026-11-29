@@ -121,6 +121,50 @@
       padding: 0 18px 24px;
     }
 
+    .login-card {
+      max-width: 440px;
+      margin: 36px auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .login-error {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      font-size: 0.85rem;
+      display: none;
+    }
+
+    .admin-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .btn-logout-admin {
+      background: #ffffff;
+      color: var(--primary);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .btn-logout-admin:hover {
+      background: #f1f5f9;
+    }
+
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -221,8 +265,13 @@
       width: 100%;
     }
 
-    .btn-primary:hover {
+    .btn-primary:hover:not(:disabled) {
       background: var(--accent-hover);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
     }
 
     .btn-approve {
@@ -445,121 +494,148 @@
   </header>
 
   <main class="container">
-    <div style="margin-bottom:18px;">
-      <h1>Panel Admin Grufind</h1>
+
+    <!-- Layar Login Khusus Admin -->
+    <section class="login-card" id="adminLoginView">
+      <h1>Masuk Admin Grufind</h1>
       <p class="subtitle">
-        Verifikasi iklan masuk, atur 3 slot iklan spesial di paling atas beranda, pantau identitas pendaftar, verifikasi pencairan rekening, dan awasi akumulasi like serta saldo admin.
+        Halaman ini khusus admin terdaftar. Masuk menggunakan email dan kata sandi akun admin.
       </p>
-    </div>
-
-    <!-- Ringkasan Metrik -->
-    <section class="kpi-grid">
-      <div class="card" style="margin-bottom:0;">
-        <span class="kpi-label">Total Pendaftar Terverifikasi</span>
-        <div class="kpi-value" id="adminTotalUsers">0</div>
-      </div>
-
-      <div class="card" style="margin-bottom:0;">
-        <span class="kpi-label">Iklan Menunggu Verifikasi</span>
-        <div class="kpi-value" id="adminPendingAds">0</div>
-      </div>
-
-      <div class="card" style="margin-bottom:0;">
-        <span class="kpi-label">Total Like Tervalidasi</span>
-        <div class="kpi-value" id="adminTotalLikes">0</div>
-      </div>
-
-      <div class="card" style="margin-bottom:0;">
-        <span class="kpi-label">Akumulasi Saldo Admin</span>
-        <div class="kpi-value green" id="adminBalance">Rp0</div>
-        <div style="font-size:0.78rem; color:var(--muted); margin-top:2px;">
-          Otomatis bertambah Rp80 per like valid (Rp120 ke pengguna).
+      <form id="adminLoginForm">
+        <div class="form-group">
+          <label for="adminEmail">Email Admin</label>
+          <input type="email" id="adminEmail" required placeholder="admin@email.com" />
         </div>
-      </div>
+        <div class="form-group">
+          <label for="adminPassword">Kata Sandi Admin</label>
+          <input type="password" id="adminPassword" required placeholder="Masukkan kata sandi" />
+        </div>
+        <button type="submit" class="btn-primary" id="adminLoginBtn">Masuk Panel Admin</button>
+      </form>
+      <div class="login-error" id="adminLoginError"></div>
     </section>
 
-    <!-- Verifikasi Iklan Masuk -->
-    <section class="card">
-      <h2>Verifikasi &amp; Aktivasi Iklan Masuk</h2>
-      <p class="subtitle" style="margin-bottom:12px;">
-        Iklan baru masuk dengan status <strong>Menunggu Verifikasi</strong>. Aktifkan setelah pembayaran/deposit dipastikan masuk agar tampil di beranda.
-      </p>
-      <div class="stack" id="adminCampaignsList">
-        <div style="color:var(--muted); font-size:0.88rem;">Memuat data iklan masuk...</div>
+    <!-- Konten Panel Admin (Hanya Tampil Setelah Terverifikasi Admin) -->
+    <div id="adminDashboardView" style="display:none;">
+      <div class="admin-header-bar">
+        <div>
+          <h1>Panel Admin Grufind</h1>
+          <p class="subtitle" style="margin-bottom:0;">
+            Verifikasi iklan masuk, atur 3 slot iklan spesial di paling atas beranda, pantau identitas pendaftar, verifikasi pencairan rekening, dan awasi akumulasi like serta saldo admin.
+          </p>
+        </div>
+        <button type="button" class="btn-logout-admin" id="adminLogoutBtn">Keluar Admin</button>
       </div>
-    </section>
 
-    <div class="section-grid">
+      <!-- Ringkasan Metrik -->
+      <section class="kpi-grid">
+        <div class="card" style="margin-bottom:0;">
+          <span class="kpi-label">Total Pendaftar Terverifikasi</span>
+          <div class="kpi-value" id="adminTotalUsers">0</div>
+        </div>
 
-      <!-- Pengaturan 3 Slot Iklan Spesial Paling Atas -->
-      <section class="card" style="margin-bottom:0;">
-        <h2>Atur 3 Slot Iklan Spesial (Slider Atas)</h2>
-        <form id="specialSlotForm">
-          <div class="form-group">
-            <label for="slotSelect">Pilih Slot Iklan Spesial</label>
-            <select id="slotSelect">
-              <option value="slot_1">Slot Spesial #1</option>
-              <option value="slot_2">Slot Spesial #2</option>
-              <option value="slot_3">Slot Spesial #3</option>
-            </select>
+        <div class="card" style="margin-bottom:0;">
+          <span class="kpi-label">Iklan Menunggu Verifikasi</span>
+          <div class="kpi-value" id="adminPendingAds">0</div>
+        </div>
+
+        <div class="card" style="margin-bottom:0;">
+          <span class="kpi-label">Total Like Tervalidasi</span>
+          <div class="kpi-value" id="adminTotalLikes">0</div>
+        </div>
+
+        <div class="card" style="margin-bottom:0;">
+          <span class="kpi-label">Akumulasi Saldo Admin</span>
+          <div class="kpi-value green" id="adminBalance">Rp0</div>
+          <div style="font-size:0.78rem; color:var(--muted); margin-top:2px;">
+            Otomatis bertambah Rp80 per like valid (Rp120 ke pengguna).
           </div>
-
-          <div class="form-group">
-            <label for="slotTitle">Judul Iklan Spesial *</label>
-            <input type="text" id="slotTitle" placeholder="Judul yang tampil di slider paling atas" required />
-          </div>
-
-          <div class="form-group">
-            <label for="slotDesc">Deskripsi Singkat *</label>
-            <textarea id="slotDesc" placeholder="Ringkasan penawaran atau kampanye spesial..." required></textarea>
-          </div>
-
-          <div class="form-group">
-            <label for="slotUrl">Tautan Tujuan (URL) *</label>
-            <input type="url" id="slotUrl" placeholder="https://contoh-tujuan.com" required />
-          </div>
-
-          <button type="submit" class="btn-primary" id="saveSlotBtn">Simpan Slot Iklan Spesial</button>
-          <div class="status-note" id="slotSavedMsg">Slot iklan spesial berhasil diperbarui.</div>
-        </form>
+        </div>
       </section>
 
-      <!-- Verifikasi Pencairan Rekening -->
-      <section class="card" style="margin-bottom:0;">
-        <h2>Verifikasi Pencairan Rekening</h2>
+      <!-- Verifikasi Iklan Masuk -->
+      <section class="card">
+        <h2>Verifikasi &amp; Aktivasi Iklan Masuk</h2>
         <p class="subtitle" style="margin-bottom:12px;">
-          Pastikan <strong>Nama Rekening</strong> sama persis dengan <strong>Nama Pendaftaran</strong> sebelum menyetujui pencairan.
+          Iklan baru masuk dengan status <strong>Menunggu Verifikasi</strong>. Aktifkan setelah pembayaran/deposit dipastikan masuk agar tampil di beranda.
         </p>
-
-        <div class="stack" id="adminWithdrawalsList">
-          <div style="color:var(--muted); font-size:0.88rem;">Memuat data pengajuan pencairan...</div>
+        <div class="stack" id="adminCampaignsList">
+          <div style="color:var(--muted); font-size:0.88rem;">Memuat data iklan masuk...</div>
         </div>
       </section>
 
-    </div>
+      <div class="section-grid">
 
-    <!-- Daftar Anggota & Identitas Publik -->
-    <section class="card">
-      <h2>Daftar Anggota &amp; Identitas Publik</h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>ID Publik</th>
-              <th>Nama Pendaftaran (Rekening)</th>
-              <th>Tanggal Lahir</th>
-              <th>Lokasi Pendaftaran</th>
-              <th>Jenis Kelamin</th>
-              <th>No. HP</th>
-              <th>Saldo (Rp)</th>
-            </tr>
-          </thead>
-          <tbody id="adminUsersTableBody">
-            <tr><td colspan="7" style="color:var(--muted);">Memuat data anggota...</td></tr>
-          </tbody>
-        </table>
+        <!-- Pengaturan 3 Slot Iklan Spesial Paling Atas -->
+        <section class="card" style="margin-bottom:0;">
+          <h2>Atur 3 Slot Iklan Spesial (Slider Atas)</h2>
+          <form id="specialSlotForm">
+            <div class="form-group">
+              <label for="slotSelect">Pilih Slot Iklan Spesial</label>
+              <select id="slotSelect">
+                <option value="slot_1">Slot Spesial #1</option>
+                <option value="slot_2">Slot Spesial #2</option>
+                <option value="slot_3">Slot Spesial #3</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="slotTitle">Judul Iklan Spesial *</label>
+              <input type="text" id="slotTitle" placeholder="Judul yang tampil di slider paling atas" required />
+            </div>
+
+            <div class="form-group">
+              <label for="slotDesc">Deskripsi Singkat *</label>
+              <textarea id="slotDesc" placeholder="Ringkasan penawaran atau kampanye spesial..." required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="slotUrl">Tautan Tujuan (URL) *</label>
+              <input type="url" id="slotUrl" placeholder="https://contoh-tujuan.com" required />
+            </div>
+
+            <button type="submit" class="btn-primary" id="saveSlotBtn">Simpan Slot Iklan Spesial</button>
+            <div class="status-note" id="slotSavedMsg">Slot iklan spesial berhasil diperbarui.</div>
+          </form>
+        </section>
+
+        <!-- Verifikasi Pencairan Rekening -->
+        <section class="card" style="margin-bottom:0;">
+          <h2>Verifikasi Pencairan Rekening</h2>
+          <p class="subtitle" style="margin-bottom:12px;">
+            Pastikan <strong>Nama Rekening</strong> sama persis dengan <strong>Nama Pendaftaran</strong> sebelum menyetujui pencairan.
+          </p>
+
+          <div class="stack" id="adminWithdrawalsList">
+            <div style="color:var(--muted); font-size:0.88rem;">Memuat data pengajuan pencairan...</div>
+          </div>
+        </section>
+
       </div>
-    </section>
+
+      <!-- Daftar Anggota & Identitas Publik -->
+      <section class="card">
+        <h2>Daftar Anggota &amp; Identitas Publik</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID Publik</th>
+                <th>Nama Pendaftaran (Rekening)</th>
+                <th>Tanggal Lahir</th>
+                <th>Lokasi Pendaftaran</th>
+                <th>Jenis Kelamin</th>
+                <th>No. HP</th>
+                <th>Saldo (Rp)</th>
+              </tr>
+            </thead>
+            <tbody id="adminUsersTableBody">
+              <tr><td colspan="7" style="color:var(--muted);">Memuat data anggota...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
   </main>
 
   <!-- Navigasi Ikon di Bawah Layar (Gaya Aplikasi HP) -->
@@ -608,6 +684,12 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+    import {
       getDatabase,
       ref,
       get,
@@ -629,7 +711,35 @@
     };
 
     const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
     const db = getDatabase(app);
+
+    const adminLoginView = document.getElementById("adminLoginView");
+    const adminDashboardView = document.getElementById("adminDashboardView");
+    const adminLoginForm = document.getElementById("adminLoginForm");
+    const adminLoginBtn = document.getElementById("adminLoginBtn");
+    const adminLoginError = document.getElementById("adminLoginError");
+    const adminLogoutBtn = document.getElementById("adminLogoutBtn");
+
+    let dashboardInitialized = false;
+    let adminListeners = [];
+
+    function showLoginError(msg) {
+      adminLoginError.textContent = msg;
+      adminLoginError.style.display = "block";
+    }
+
+    function clearLoginError() {
+      adminLoginError.textContent = "";
+      adminLoginError.style.display = "none";
+    }
+
+    function cleanupAdminListeners() {
+      adminListeners.forEach((unsub) => {
+        if (typeof unsub === "function") unsub();
+      });
+      adminListeners = [];
+    }
 
     function formatBirthDate(user) {
       const raw = user.birthDate || user.dob || user.tanggalLahir || user.birth_date || "";
@@ -646,54 +756,6 @@
       return city || prov || "-";
     }
 
-    // 1. Pantau jumlah pendaftar (header & KPI) & tabel identitas anggota
-    const totalUsersCount = document.getElementById("totalUsersCount");
-    const adminTotalUsers = document.getElementById("adminTotalUsers");
-    const adminUsersTableBody = document.getElementById("adminUsersTableBody");
-
-    onValue(ref(db, "users"), (snap) => {
-      const raw = snap.val();
-      const entries = raw ? Object.entries(raw) : [];
-      const countText = entries.length.toLocaleString("id-ID");
-      totalUsersCount.textContent = countText;
-      adminTotalUsers.textContent = countText;
-
-      if (!entries.length) {
-        adminUsersTableBody.innerHTML = `<tr><td colspan="7" style="color:var(--muted);">Belum ada pendaftar.</td></tr>`;
-        return;
-      }
-
-      adminUsersTableBody.innerHTML = entries.map(([, u]) => {
-        const user = u || {};
-        return `
-          <tr>
-            <td><strong>${user.public_id || "-"}</strong></td>
-            <td>${user.fullName || "-"}</td>
-            <td>${formatBirthDate(user)}</td>
-            <td>${formatRegistrationLocation(user)}</td>
-            <td>${user.gender || "-"}</td>
-            <td>${user.phone || "-"}</td>
-            <td>Rp${Number(user.balance || 0).toLocaleString("id-ID")}</td>
-          </tr>
-        `;
-      }).join("");
-    });
-
-    // 2. Pantau saldo admin & total like tervalidasi
-    onValue(ref(db, "admin_stats/summary"), (snap) => {
-      const s = snap.val();
-      if (s) {
-        document.getElementById("adminTotalLikes").textContent =
-          Number(s.totalValidatedLikes || 0).toLocaleString("id-ID");
-        document.getElementById("adminBalance").textContent =
-          "Rp" + Number(s.totalAdminBalance || 0).toLocaleString("id-ID");
-      }
-    });
-
-    // 3. Verifikasi & Aktivasi Iklan Masuk
-    const adminCampaignsList = document.getElementById("adminCampaignsList");
-    const adminPendingAds = document.getElementById("adminPendingAds");
-
     function getAdPhotos(ad) {
       const raw = Array.isArray(ad.photos)
         ? ad.photos
@@ -701,84 +763,10 @@
       return raw.filter((src) => typeof src === "string" && (src.startsWith("data:image/") || src.startsWith("http")));
     }
 
-    onValue(ref(db, "campaigns"), (snap) => {
-      const raw = snap.val();
-      if (!raw) {
-        adminPendingAds.textContent = "0";
-        adminCampaignsList.innerHTML = `<div style="color:var(--muted); font-size:0.88rem;">Belum ada iklan yang masuk.</div>`;
-        return;
-      }
+    function norm(s) {
+      return (s || "").trim().toLowerCase().replace(/\s+/g, " ");
+    }
 
-      const list = Object.entries(raw)
-        .map(([id, data]) => ({ id, ...(data || {}) }))
-        .sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
-
-      const pendingCount = list.filter((ad) => !(ad.isActive === true || ad.status === "Aktif")).length;
-      adminPendingAds.textContent = pendingCount.toLocaleString("id-ID");
-
-      adminCampaignsList.innerHTML = list.map((ad) => {
-        const isActive = ad.isActive === true || ad.status === "Aktif";
-        const statusText = isActive ? "Aktif" : (ad.status || "Menunggu Verifikasi");
-        const prov = ad.targetProvince || ad.targetRegion || "Nasional";
-        const loc = ad.targetCity ? `${prov} — ${ad.targetCity}` : prov;
-        const age = ad.targetAge || "Semua Usia";
-        const photos = getAdPhotos(ad);
-        const thumbsHtml = photos.length
-          ? `<div class="ad-thumbs">${photos.map((src) => `<img src="${src}" alt="Foto iklan" />`).join("")}</div>`
-          : "";
-
-        return `
-          <div class="item-box">
-            <div class="item-top">
-              <div><strong>${ad.title || "Tanpa Judul"}</strong></div>
-              <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-                <span class="badge ${isActive ? "match-ok" : "pending"}">${statusText}</span>
-                <span class="badge">Deposit: Rp${Number(ad.budget || 0).toLocaleString("id-ID")}</span>
-                <span class="badge">${loc}</span>
-                <span class="badge">${ad.targetGender || "Semua"}</span>
-                <span class="badge">${age}</span>
-              </div>
-            </div>
-            <div style="color:var(--muted); font-size:0.84rem;">${ad.description || ""}</div>
-            ${thumbsHtml}
-            <div class="actions-row">
-              ${!isActive
-                ? `<button type="button" class="btn-approve" data-ad-activate="${ad.id}">Setujui &amp; Aktifkan</button>`
-                : `<button type="button" class="btn-pending" data-ad-pending="${ad.id}">Kembalikan ke Menunggu</button>`
-              }
-              <button type="button" class="btn-reject" data-ad-delete="${ad.id}">Hapus Iklan</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      adminCampaignsList.querySelectorAll("[data-ad-activate]").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          await update(ref(db, `campaigns/${btn.dataset.adActivate}`), {
-            status: "Aktif",
-            isActive: true,
-            verifiedAt: Date.now()
-          });
-        });
-      });
-
-      adminCampaignsList.querySelectorAll("[data-ad-pending]").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          await update(ref(db, `campaigns/${btn.dataset.adPending}`), {
-            status: "Menunggu Verifikasi",
-            isActive: false
-          });
-        });
-      });
-
-      adminCampaignsList.querySelectorAll("[data-ad-delete]").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          await remove(ref(db, `campaigns/${btn.dataset.adDelete}`));
-        });
-      });
-    });
-
-    // 4. Muat & simpan pengaturan 3 slot iklan spesial di paling atas
     const slotSelect = document.getElementById("slotSelect");
     const slotTitleInput = document.getElementById("slotTitle");
     const slotDescInput = document.getElementById("slotDesc");
@@ -804,118 +792,306 @@
       }
     }
 
-    slotSelect.addEventListener("change", () => {
-      slotSavedMsg.style.display = "none";
+    function initAdminFormsOnce() {
+      if (dashboardInitialized) return;
+      dashboardInitialized = true;
+
+      slotSelect.addEventListener("change", () => {
+        slotSavedMsg.style.display = "none";
+        loadSlotForm(slotSelect.value);
+      });
+
+      specialSlotForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        slotSavedMsg.style.display = "none";
+
+        const slotKey = slotSelect.value;
+        const title = slotTitleInput.value.trim();
+        const description = slotDescInput.value.trim();
+        const targetUrl = slotUrlInput.value.trim();
+
+        try {
+          await set(ref(db, `special_slots/${slotKey}`), {
+            title,
+            description,
+            targetUrl,
+            updatedAt: Date.now()
+          });
+
+          slotSavedMsg.textContent = `${slotKey.replace("_", " ").toUpperCase()} berhasil disimpan.`;
+          slotSavedMsg.style.display = "block";
+        } catch (err) {
+          alert("Gagal menyimpan slot iklan: " + err.message);
+        }
+      });
+    }
+
+    function startAdminDashboard() {
+      initAdminFormsOnce();
+      cleanupAdminListeners();
       loadSlotForm(slotSelect.value);
-    });
-    loadSlotForm(slotSelect.value);
 
-    specialSlotForm.addEventListener("submit", async (e) => {
+      const totalUsersCount = document.getElementById("totalUsersCount");
+      const adminTotalUsers = document.getElementById("adminTotalUsers");
+      const adminUsersTableBody = document.getElementById("adminUsersTableBody");
+      const adminCampaignsList = document.getElementById("adminCampaignsList");
+      const adminPendingAds = document.getElementById("adminPendingAds");
+      const adminWithdrawalsList = document.getElementById("adminWithdrawalsList");
+
+      adminListeners.push(
+        onValue(ref(db, "users"), (snap) => {
+          const raw = snap.val();
+          const entries = raw ? Object.entries(raw) : [];
+          const countText = entries.length.toLocaleString("id-ID");
+          totalUsersCount.textContent = countText;
+          adminTotalUsers.textContent = countText;
+
+          if (!entries.length) {
+            adminUsersTableBody.innerHTML = `<tr><td colspan="7" style="color:var(--muted);">Belum ada pendaftar.</td></tr>`;
+            return;
+          }
+
+          adminUsersTableBody.innerHTML = entries.map(([, u]) => {
+            const user = u || {};
+            return `
+              <tr>
+                <td><strong>${user.public_id || "-"}</strong></td>
+                <td>${user.fullName || "-"}</td>
+                <td>${formatBirthDate(user)}</td>
+                <td>${formatRegistrationLocation(user)}</td>
+                <td>${user.gender || "-"}</td>
+                <td>${user.phone || "-"}</td>
+                <td>Rp${Number(user.balance || 0).toLocaleString("id-ID")}</td>
+              </tr>
+            `;
+          }).join("");
+        })
+      );
+
+      adminListeners.push(
+        onValue(ref(db, "admin_stats/summary"), (snap) => {
+          const s = snap.val();
+          if (s) {
+            document.getElementById("adminTotalLikes").textContent =
+              Number(s.totalValidatedLikes || 0).toLocaleString("id-ID");
+            document.getElementById("adminBalance").textContent =
+              "Rp" + Number(s.totalAdminBalance || 0).toLocaleString("id-ID");
+          }
+        })
+      );
+
+      adminListeners.push(
+        onValue(ref(db, "campaigns"), (snap) => {
+          const raw = snap.val();
+          if (!raw) {
+            adminPendingAds.textContent = "0";
+            adminCampaignsList.innerHTML = `<div style="color:var(--muted); font-size:0.88rem;">Belum ada iklan yang masuk.</div>`;
+            return;
+          }
+
+          const list = Object.entries(raw)
+            .map(([id, data]) => ({ id, ...(data || {}) }))
+            .sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
+
+          const pendingCount = list.filter((ad) => !(ad.isActive === true || ad.status === "Aktif")).length;
+          adminPendingAds.textContent = pendingCount.toLocaleString("id-ID");
+
+          adminCampaignsList.innerHTML = list.map((ad) => {
+            const isActive = ad.isActive === true || ad.status === "Aktif";
+            const statusText = isActive ? "Aktif" : (ad.status || "Menunggu Verifikasi");
+            const prov = ad.targetProvince || ad.targetRegion || "Nasional";
+            const loc = ad.targetCity ? `${prov} — ${ad.targetCity}` : prov;
+            const age = ad.targetAge || "Semua Usia";
+            const photos = getAdPhotos(ad);
+            const thumbsHtml = photos.length
+              ? `<div class="ad-thumbs">${photos.map((src) => `<img src="${src}" alt="Foto iklan" />`).join("")}</div>`
+              : "";
+
+            return `
+              <div class="item-box">
+                <div class="item-top">
+                  <div><strong>${ad.title || "Tanpa Judul"}</strong></div>
+                  <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                    <span class="badge ${isActive ? "match-ok" : "pending"}">${statusText}</span>
+                    <span class="badge">Deposit: Rp${Number(ad.budget || 0).toLocaleString("id-ID")}</span>
+                    <span class="badge">${loc}</span>
+                    <span class="badge">${ad.targetGender || "Semua"}</span>
+                    <span class="badge">${age}</span>
+                  </div>
+                </div>
+                <div style="color:var(--muted); font-size:0.84rem;">${ad.description || ""}</div>
+                ${thumbsHtml}
+                <div class="actions-row">
+                  ${!isActive
+                    ? `<button type="button" class="btn-approve" data-ad-activate="${ad.id}">Setujui &amp; Aktifkan</button>`
+                    : `<button type="button" class="btn-pending" data-ad-pending="${ad.id}">Kembalikan ke Menunggu</button>`
+                  }
+                  <button type="button" class="btn-reject" data-ad-delete="${ad.id}">Hapus Iklan</button>
+                </div>
+              </div>
+            `;
+          }).join("");
+
+          adminCampaignsList.querySelectorAll("[data-ad-activate]").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+              await update(ref(db, `campaigns/${btn.dataset.adActivate}`), {
+                status: "Aktif",
+                isActive: true,
+                verifiedAt: Date.now()
+              });
+            });
+          });
+
+          adminCampaignsList.querySelectorAll("[data-ad-pending]").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+              await update(ref(db, `campaigns/${btn.dataset.adPending}`), {
+                status: "Menunggu Verifikasi",
+                isActive: false
+              });
+            });
+          });
+
+          adminCampaignsList.querySelectorAll("[data-ad-delete]").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+              await remove(ref(db, `campaigns/${btn.dataset.adDelete}`));
+            });
+          });
+        })
+      );
+
+      adminListeners.push(
+        onValue(ref(db, "withdrawals"), (snap) => {
+          const raw = snap.val();
+          const items = raw
+            ? Object.entries(raw)
+                .map(([id, data]) => ({ id, ...(data || {}) }))
+                .sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0))
+            : [];
+
+          if (!items.length) {
+            adminWithdrawalsList.innerHTML = `<div style="color:var(--muted); font-size:0.88rem;">Belum ada pengajuan pencairan.</div>`;
+            return;
+          }
+
+          adminWithdrawalsList.innerHTML = items.map((w) => {
+            const isMatched = norm(w.accountHolderName) === norm(w.registeredName);
+            const matchBadge = isMatched
+              ? `<span class="badge match-ok">Nama Cocok</span>`
+              : `<span class="badge match-no">Nama Tidak Sama</span>`;
+
+            const canAct = w.status === "Menunggu Verifikasi";
+
+            return `
+              <div class="item-box">
+                <div class="item-top">
+                  <div>
+                    <strong>Rp${Number(w.amount || 0).toLocaleString("id-ID")}</strong> &bull; ${w.bankName || "-"} (${w.accountNumber || "-"})
+                  </div>
+                  <div style="display:flex; gap:6px; align-items:center;">
+                    ${matchBadge}
+                    <span class="badge">${w.status || "Menunggu"}</span>
+                  </div>
+                </div>
+                <div style="color:var(--muted); font-size:0.82rem;">
+                  ID Publik: <strong>${w.publicId || "-"}</strong> &bull;
+                  Nama Rekening: <strong>${w.accountHolderName || "-"}</strong> &bull;
+                  Nama Akun: <strong>${w.registeredName || "-"}</strong>
+                </div>
+                ${canAct ? `
+                  <div class="actions-row">
+                    <button type="button" class="btn-approve" data-approve="${w.id}">Setujui Pencairan</button>
+                    <button type="button" class="btn-reject" data-reject="${w.id}" data-uid="${w.userId}" data-amt="${w.amount}">Tolak &amp; Kembalikan Saldo</button>
+                  </div>
+                ` : ""}
+              </div>
+            `;
+          }).join("");
+
+          adminWithdrawalsList.querySelectorAll("[data-approve]").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+              const id = btn.dataset.approve;
+              await update(ref(db, `withdrawals/${id}`), {
+                status: "Disetujui",
+                processedAt: Date.now()
+              });
+            });
+          });
+
+          adminWithdrawalsList.querySelectorAll("[data-reject]").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+              const id = btn.dataset.reject;
+              const uid = btn.dataset.uid;
+              const amt = Number(btn.dataset.amt || 0);
+              await update(ref(db, `withdrawals/${id}`), {
+                status: "Ditolak",
+                processedAt: Date.now()
+              });
+              if (uid && amt > 0) {
+                const userSnap = await get(ref(db, `users/${uid}`));
+                const currentBal = Number(userSnap.val()?.balance || 0);
+                await update(ref(db, `users/${uid}`), {
+                  balance: currentBal + amt
+                });
+              }
+            });
+          });
+        })
+      );
+    }
+
+    adminLoginForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      slotSavedMsg.style.display = "none";
+      clearLoginError();
 
-      const slotKey = slotSelect.value;
-      const title = slotTitleInput.value.trim();
-      const description = slotDescInput.value.trim();
-      const targetUrl = slotUrlInput.value.trim();
+      const email = document.getElementById("adminEmail").value.trim();
+      const password = document.getElementById("adminPassword").value;
+
+      adminLoginBtn.disabled = true;
+      adminLoginBtn.textContent = "Memeriksa Akun...";
 
       try {
-        await set(ref(db, `special_slots/${slotKey}`), {
-          title,
-          description,
-          targetUrl,
-          updatedAt: Date.now()
-        });
-
-        slotSavedMsg.textContent = `${slotKey.replace("_", " ").toUpperCase()} berhasil disimpan.`;
-        slotSavedMsg.style.display = "block";
+        await signInWithEmailAndPassword(auth, email, password);
       } catch (err) {
-        alert("Gagal menyimpan slot iklan: " + err.message);
+        showLoginError("Gagal masuk admin: " + err.message);
+      } finally {
+        adminLoginBtn.disabled = false;
+        adminLoginBtn.textContent = "Masuk Panel Admin";
       }
     });
 
-    // 5. Pantau & proses pencairan rekening
-    const adminWithdrawalsList = document.getElementById("adminWithdrawalsList");
+    adminLogoutBtn.addEventListener("click", async () => {
+      cleanupAdminListeners();
+      await signOut(auth);
+    });
 
-    function norm(s) {
-      return (s || "").trim().toLowerCase().replace(/\s+/g, " ");
-    }
+    onAuthStateChanged(auth, async (user) => {
+      cleanupAdminListeners();
 
-    onValue(ref(db, "withdrawals"), (snap) => {
-      const raw = snap.val();
-      const items = raw
-        ? Object.entries(raw)
-            .map(([id, data]) => ({ id, ...(data || {}) }))
-            .sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0))
-        : [];
-
-      if (!items.length) {
-        adminWithdrawalsList.innerHTML = `<div style="color:var(--muted); font-size:0.88rem;">Belum ada pengajuan pencairan.</div>`;
+      if (!user) {
+        adminDashboardView.style.display = "none";
+        adminLoginView.style.display = "block";
         return;
       }
 
-      adminWithdrawalsList.innerHTML = items.map((w) => {
-        const isMatched = norm(w.accountHolderName) === norm(w.registeredName);
-        const matchBadge = isMatched
-          ? `<span class="badge match-ok">Nama Cocok</span>`
-          : `<span class="badge match-no">Nama Tidak Sama</span>`;
-
-        const canAct = w.status === "Menunggu Verifikasi";
-
-        return `
-          <div class="item-box">
-            <div class="item-top">
-              <div>
-                <strong>Rp${Number(w.amount || 0).toLocaleString("id-ID")}</strong> &bull; ${w.bankName || "-"} (${w.accountNumber || "-"})
-              </div>
-              <div style="display:flex; gap:6px; align-items:center;">
-                ${matchBadge}
-                <span class="badge">${w.status || "Menunggu"}</span>
-              </div>
-            </div>
-            <div style="color:var(--muted); font-size:0.82rem;">
-              ID Publik: <strong>${w.publicId || "-"}</strong> &bull;
-              Nama Rekening: <strong>${w.accountHolderName || "-"}</strong> &bull;
-              Nama Akun: <strong>${w.registeredName || "-"}</strong>
-            </div>
-            ${canAct ? `
-              <div class="actions-row">
-                <button type="button" class="btn-approve" data-approve="${w.id}">Setujui Pencairan</button>
-                <button type="button" class="btn-reject" data-reject="${w.id}" data-uid="${w.userId}" data-amt="${w.amount}">Tolak &amp; Kembalikan Saldo</button>
-              </div>
-            ` : ""}
-          </div>
-        `;
-      }).join("");
-
-      document.querySelectorAll("[data-approve]").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          const id = btn.dataset.approve;
-          await update(ref(db, `withdrawals/${id}`), {
-            status: "Disetujui",
-            processedAt: Date.now()
-          });
-        });
-      });
-
-      document.querySelectorAll("[data-reject]").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          const id = btn.dataset.reject;
-          const uid = btn.dataset.uid;
-          const amt = Number(btn.dataset.amt || 0);
-          await update(ref(db, `withdrawals/${id}`), {
-            status: "Ditolak",
-            processedAt: Date.now()
-          });
-          if (uid && amt > 0) {
-            const userSnap = await get(ref(db, `users/${uid}`));
-            const currentBal = Number(userSnap.val()?.balance || 0);
-            await update(ref(db, `users/${uid}`), {
-              balance: currentBal + amt
-            });
-          }
-        });
-      });
+      try {
+        const adminSnap = await get(ref(db, `admins/${user.uid}`));
+        if (adminSnap.exists() && adminSnap.val() === true) {
+          clearLoginError();
+          adminLoginView.style.display = "none";
+          adminDashboardView.style.display = "block";
+          startAdminDashboard();
+        } else {
+          adminDashboardView.style.display = "none";
+          adminLoginView.style.display = "block";
+          await signOut(auth);
+          showLoginError("Akun ini tidak memiliki hak akses admin.");
+        }
+      } catch (err) {
+        adminDashboardView.style.display = "none";
+        adminLoginView.style.display = "block";
+        await signOut(auth);
+        showLoginError("Akses admin ditolak: " + err.message);
+      }
     });
   </script>
 </body>
