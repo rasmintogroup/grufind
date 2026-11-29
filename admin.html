@@ -14,13 +14,13 @@
       --accent-hover: #1d4ed8;
       --success: #059669;
       --danger: #dc2626;
-      --warning-bg: #fffbeb;
-      --warning-border: #fde68a;
-      --warning-text: #92400e;
+      --gold-soft: #fffbeb;
+      --gold-border: #fde68a;
       --text: #1e293b;
       --muted: #64748b;
       --border: #e2e8f0;
       --radius: 14px;
+      --bottom-nav-h: 68px;
     }
 
     * {
@@ -34,77 +34,98 @@
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.6;
+      padding-bottom: calc(var(--bottom-nav-h) + 28px);
     }
 
+    /* Header Ringkas Seragam dengan index.html */
     header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      z-index: 40;
+      z-index: 50;
     }
 
     .nav-container {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 14px 20px;
+      padding: 12px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      flex-wrap: wrap;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .gold-like-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, var(--gold-soft) 0%, #fef3c7 100%);
+      border: 1px solid var(--gold-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(180, 83, 9, 0.14);
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
     }
 
     .brand-title {
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       font-weight: 800;
       color: var(--primary);
-      text-decoration: none;
       letter-spacing: -0.02em;
+      text-decoration: none;
+      line-height: 1.15;
     }
 
     .brand-tagline {
-      display: block;
       font-size: 0.78rem;
       color: var(--muted);
+      font-weight: 500;
     }
 
-    nav {
-      display: flex;
+    .people-counter {
+      display: inline-flex;
       align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    nav a {
-      text-decoration: none;
-      color: var(--text);
-      font-size: 0.9rem;
-      font-weight: 600;
-      padding: 6px 10px;
-      border-radius: 8px;
-    }
-
-    nav a:hover {
+      gap: 6px;
       background: #f1f5f9;
+      border: 1px solid var(--border);
+      color: var(--primary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      flex-shrink: 0;
     }
 
-    nav a.active-link {
+    .people-counter svg {
+      width: 18px;
+      height: 18px;
       color: var(--accent);
-      background: #eff6ff;
     }
 
     .container {
       max-width: 1120px;
-      margin: 24px auto;
-      padding: 0 20px 48px;
+      margin: 22px auto;
+      padding: 0 18px 24px;
     }
 
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 16px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .card {
@@ -136,9 +157,9 @@
     .section-grid {
       display: grid;
       grid-template-columns: 1fr 1.25fr;
-      gap: 22px;
+      gap: 20px;
       align-items: start;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     h1 {
@@ -156,7 +177,7 @@
     .subtitle {
       font-size: 0.9rem;
       color: var(--muted);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .form-group {
@@ -304,6 +325,43 @@
       font-weight: 700;
     }
 
+    /* Navigasi Ikon di Bawah Layar (Gaya Aplikasi HP) */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: var(--bottom-nav-h);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      z-index: 60;
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    .bottom-nav a {
+      text-decoration: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px;
+    }
+
+    .bottom-nav a svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .bottom-nav a.active {
+      color: var(--accent);
+    }
+
     @media (max-width: 880px) {
       .section-grid {
         grid-template-columns: 1fr;
@@ -315,17 +373,36 @@
 
   <header>
     <div class="nav-container">
-      <div>
-        <a href="index.html" class="brand-title">Grufind</a>
-        <span class="brand-tagline">Setiap Detik Terukur, Setiap Like Bernilai.</span>
+      <div class="brand-row">
+        <span class="gold-like-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+            <path d="M14 2L15.3 5.1L18.4 6.4L15.3 7.7L14 10.8L12.7 7.7L9.6 6.4L12.7 5.1L14 2Z" fill="#b45309" />
+            <path d="M8.5 13.5H11.2L13.5 7.8C14.1 6.4 16.2 6.8 16.2 8.4V12.2H20.8C22.2 12.2 23.2 13.5 22.9 14.9L21.6 21.1C21.3 22.4 20.2 23.3 18.8 23.3H8.5V13.5Z" fill="url(#grufindGoldGrad)" stroke="#92400e" stroke-width="1.3" stroke-linejoin="round" />
+            <rect x="4.5" y="12.8" width="4" height="11.2" rx="1.6" fill="#f59e0b" stroke="#92400e" stroke-width="1.2" />
+            <defs>
+              <linearGradient id="grufindGoldGrad" x1="8.5" y1="7" x2="22.5" y2="23.3" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fde047" />
+                <stop offset="55%" stop-color="#f59e0b" />
+                <stop offset="100%" stop-color="#b45309" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <div class="brand">
+          <a href="index.html" class="brand-title">Grufind</a>
+          <span class="brand-tagline">Setiap Detik Terukur, Setiap Like Bernilai.</span>
+        </div>
       </div>
-      <nav>
-        <a href="index.html">Beranda</a>
-        <a href="pasang-iklan.html">Pasang Iklan</a>
-        <a href="dompet.html">Dompet</a>
-        <a href="blog.html">Panduan</a>
-        <a href="admin.html" class="active-link">Admin</a>
-      </nav>
+
+      <div class="people-counter" title="Pengguna Terdaftar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
+        <span id="totalUsersCount">0</span>
+      </div>
     </div>
   </header>
 
@@ -429,22 +506,64 @@
     </section>
   </main>
 
+  <!-- Navigasi Ikon di Bawah Layar (Gaya Aplikasi HP) -->
+  <nav class="bottom-nav" aria-label="Menu Aplikasi">
+    <a href="index.html" title="Beranda">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" />
+      </svg>
+      <span>Beranda</span>
+    </a>
+
+    <a href="pasang-iklan.html" title="Pasang Iklan">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="5" width="18" height="14" rx="2" />
+        <path d="M12 9v6" />
+        <path d="M9 12h6" />
+      </svg>
+      <span>Pasang</span>
+    </a>
+
+    <a href="dompet.html" title="Dompet">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5z" />
+        <path d="M16 12h5v4h-5a2 2 0 0 1 0-4z" />
+      </svg>
+      <span>Dompet</span>
+    </a>
+
+    <a href="blog.html" title="Panduan">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+      </svg>
+      <span>Panduan</span>
+    </a>
+
+    <a href="admin.html" class="active" title="Admin">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3l7 4v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V7l7-4z" />
+        <path d="M9.5 12l1.7 1.7 3.3-3.4" />
+      </svg>
+      <span>Admin</span>
+    </a>
+  </nav>
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import {
-      getFirestore,
-      collection,
-      doc,
-      setDoc,
-      updateDoc,
-      onSnapshot,
-      increment,
-      serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+      getDatabase,
+      ref,
+      get,
+      set,
+      update,
+      onValue
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyD13fEQ4PL5Kj0gs-DjSZHCkVsOvqPG9dA",
       authDomain: "grufind.firebaseapp.com",
+      databaseURL: "https://grufind-default-rtdb.asia-southeast1.firebasedatabase.app",
       projectId: "grufind",
       storageBucket: "grufind.firebasestorage.app",
       messagingSenderId: "132901361475",
@@ -453,38 +572,43 @@
     };
 
     const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
+    const db = getDatabase(app);
 
-    // 1. Pantau jumlah pendaftar & tabel anggota
+    // 1. Pantau jumlah pendaftar (header & KPI) & tabel anggota
+    const totalUsersCount = document.getElementById("totalUsersCount");
     const adminTotalUsers = document.getElementById("adminTotalUsers");
     const adminUsersTableBody = document.getElementById("adminUsersTableBody");
 
-    onSnapshot(collection(db, "users"), (snap) => {
-      adminTotalUsers.textContent = snap.size.toLocaleString("id-ID");
+    onValue(ref(db, "users"), (snap) => {
+      const raw = snap.val();
+      const entries = raw ? Object.entries(raw) : [];
+      const countText = entries.length.toLocaleString("id-ID");
+      totalUsersCount.textContent = countText;
+      adminTotalUsers.textContent = countText;
 
-      if (snap.empty) {
+      if (!entries.length) {
         adminUsersTableBody.innerHTML = `<tr><td colspan="5" style="color:var(--muted);">Belum ada pendaftar.</td></tr>`;
         return;
       }
 
-      adminUsersTableBody.innerHTML = snap.docs.map((d) => {
-        const u = d.data();
+      adminUsersTableBody.innerHTML = entries.map(([, u]) => {
+        const user = u || {};
         return `
           <tr>
-            <td><strong>${u.public_id || "-"}</strong></td>
-            <td>${u.fullName || "-"}</td>
-            <td>${u.gender || "-"}</td>
-            <td>${u.phone || "-"}</td>
-            <td>Rp${Number(u.balance || 0).toLocaleString("id-ID")}</td>
+            <td><strong>${user.public_id || "-"}</strong></td>
+            <td>${user.fullName || "-"}</td>
+            <td>${user.gender || "-"}</td>
+            <td>${user.phone || "-"}</td>
+            <td>Rp${Number(user.balance || 0).toLocaleString("id-ID")}</td>
           </tr>
         `;
       }).join("");
     });
 
     // 2. Pantau saldo admin & total like tervalidasi
-    onSnapshot(doc(db, "admin_stats", "summary"), (snap) => {
-      if (snap.exists()) {
-        const s = snap.data();
+    onValue(ref(db, "admin_stats/summary"), (snap) => {
+      const s = snap.val();
+      if (s) {
         document.getElementById("adminTotalLikes").textContent =
           Number(s.totalValidatedLikes || 0).toLocaleString("id-ID");
         document.getElementById("adminBalance").textContent =
@@ -492,26 +616,54 @@
       }
     });
 
-    // 3. Simpan pengaturan 3 slot iklan spesial di paling atas
+    // 3. Muat & simpan pengaturan 3 slot iklan spesial di paling atas
+    const slotSelect = document.getElementById("slotSelect");
+    const slotTitleInput = document.getElementById("slotTitle");
+    const slotDescInput = document.getElementById("slotDesc");
+    const slotUrlInput = document.getElementById("slotUrl");
     const specialSlotForm = document.getElementById("specialSlotForm");
     const slotSavedMsg = document.getElementById("slotSavedMsg");
+
+    async function loadSlotForm(slotKey) {
+      try {
+        const snap = await get(ref(db, `special_slots/${slotKey}`));
+        if (snap.exists()) {
+          const data = snap.val() || {};
+          slotTitleInput.value = data.title || "";
+          slotDescInput.value = data.description || "";
+          slotUrlInput.value = data.targetUrl || "";
+        } else {
+          slotTitleInput.value = "";
+          slotDescInput.value = "";
+          slotUrlInput.value = "";
+        }
+      } catch (err) {
+        console.warn("Gagal memuat data slot:", err.message);
+      }
+    }
+
+    slotSelect.addEventListener("change", () => {
+      slotSavedMsg.style.display = "none";
+      loadSlotForm(slotSelect.value);
+    });
+    loadSlotForm(slotSelect.value);
 
     specialSlotForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       slotSavedMsg.style.display = "none";
 
-      const slotKey = document.getElementById("slotSelect").value;
-      const title = document.getElementById("slotTitle").value.trim();
-      const description = document.getElementById("slotDesc").value.trim();
-      const targetUrl = document.getElementById("slotUrl").value.trim();
+      const slotKey = slotSelect.value;
+      const title = slotTitleInput.value.trim();
+      const description = slotDescInput.value.trim();
+      const targetUrl = slotUrlInput.value.trim();
 
       try {
-        await setDoc(doc(db, "special_slots", slotKey), {
+        await set(ref(db, `special_slots/${slotKey}`), {
           title,
           description,
           targetUrl,
-          updatedAt: serverTimestamp()
-        }, { merge: true });
+          updatedAt: Date.now()
+        });
 
         slotSavedMsg.textContent = `${slotKey.replace("_", " ").toUpperCase()} berhasil disimpan.`;
         slotSavedMsg.style.display = "block";
@@ -527,13 +679,19 @@
       return (s || "").trim().toLowerCase().replace(/\s+/g, " ");
     }
 
-    onSnapshot(collection(db, "withdrawals"), (snap) => {
-      if (snap.empty) {
+    onValue(ref(db, "withdrawals"), (snap) => {
+      const raw = snap.val();
+      const items = raw
+        ? Object.entries(raw)
+            .map(([id, data]) => ({ id, ...(data || {}) }))
+            .sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0))
+        : [];
+
+      if (!items.length) {
         adminWithdrawalsList.innerHTML = `<div style="color:var(--muted); font-size:0.88rem;">Belum ada pengajuan pencairan.</div>`;
         return;
       }
 
-      const items = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
       adminWithdrawalsList.innerHTML = items.map((w) => {
         const isMatched = norm(w.accountHolderName) === norm(w.registeredName);
         const matchBadge = isMatched
@@ -571,9 +729,9 @@
       document.querySelectorAll("[data-approve]").forEach((btn) => {
         btn.addEventListener("click", async () => {
           const id = btn.dataset.approve;
-          await updateDoc(doc(db, "withdrawals", id), {
+          await update(ref(db, `withdrawals/${id}`), {
             status: "Disetujui",
-            processedAt: serverTimestamp()
+            processedAt: Date.now()
           });
         });
       });
@@ -583,13 +741,15 @@
           const id = btn.dataset.reject;
           const uid = btn.dataset.uid;
           const amt = Number(btn.dataset.amt || 0);
-          await updateDoc(doc(db, "withdrawals", id), {
+          await update(ref(db, `withdrawals/${id}`), {
             status: "Ditolak",
-            processedAt: serverTimestamp()
+            processedAt: Date.now()
           });
           if (uid && amt > 0) {
-            await updateDoc(doc(db, "users", uid), {
-              balance: increment(amt)
+            const userSnap = await get(ref(db, `users/${uid}`));
+            const currentBal = Number(userSnap.val()?.balance || 0);
+            await update(ref(db, `users/${uid}`), {
+              balance: currentBal + amt
             });
           }
         });
