@@ -13,6 +13,8 @@
       --accent: #2563eb;
       --accent-hover: #1d4ed8;
       --success: #059669;
+      --gold-soft: #fffbeb;
+      --gold-border: #fde68a;
       --warning-bg: #fffbeb;
       --warning-border: #fde68a;
       --warning-text: #92400e;
@@ -20,6 +22,7 @@
       --muted: #64748b;
       --border: #e2e8f0;
       --radius: 14px;
+      --bottom-nav-h: 68px;
     }
 
     * {
@@ -33,107 +36,103 @@
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.65;
+      padding-bottom: calc(var(--bottom-nav-h) + 28px);
     }
 
+    /* Header Ringkas Seragam dengan index.html */
     header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      z-index: 40;
+      z-index: 50;
     }
 
     .nav-container {
       max-width: 1080px;
       margin: 0 auto;
-      padding: 14px 20px;
+      padding: 12px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      flex-wrap: wrap;
     }
 
-    .brand-title {
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: var(--primary);
-      text-decoration: none;
-      letter-spacing: -0.02em;
-    }
-
-    .brand-tagline {
-      display: block;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    nav {
+    .brand-row {
       display: flex;
       align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
+      gap: 11px;
     }
 
-    nav a {
-      text-decoration: none;
-      color: var(--text);
-      font-size: 0.9rem;
-      font-weight: 600;
-      padding: 6px 10px;
-      border-radius: 8px;
-    }
-
-    nav a:hover {
-      background: #f1f5f9;
-    }
-
-    nav a.active-link {
-      color: var(--accent);
-      background: #eff6ff;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #ffffff !important;
-      padding: 8px 16px;
-      border-radius: 8px;
-      font-weight: 600;
-      border: none;
-      cursor: pointer;
-      text-decoration: none;
-      font-size: 0.9rem;
+    .gold-like-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, var(--gold-soft) 0%, #fef3c7 100%);
+      border: 1px solid var(--gold-border);
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      box-shadow: 0 3px 10px rgba(180, 83, 9, 0.14);
+      flex-shrink: 0;
     }
 
-    .btn-primary:hover {
-      background: var(--accent-hover);
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      line-height: 1.15;
+    }
+
+    .brand-tagline {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .people-counter {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      color: var(--primary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .people-counter svg {
+      width: 18px;
+      height: 18px;
+      color: var(--accent);
     }
 
     .container {
       max-width: 1080px;
-      margin: 26px auto;
-      padding: 0 20px 44px;
-    }
-
-    .top-banner {
-      display: grid;
-      grid-template-columns: 1.6fr 1fr;
-      gap: 20px;
-      margin-bottom: 24px;
+      margin: 22px auto;
+      padding: 0 18px 20px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 24px;
+      padding: 22px;
+      margin-bottom: 20px;
     }
 
     h1 {
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       color: var(--primary);
       margin-bottom: 6px;
     }
@@ -143,34 +142,11 @@
       color: var(--muted);
     }
 
-    .counter-card {
-      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .counter-label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-    }
-
-    .counter-num {
-      font-size: 2.2rem;
-      font-weight: 800;
-      color: var(--accent);
-      line-height: 1.15;
-      margin: 4px 0;
-    }
-
     .articles-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 18px;
-      margin-bottom: 28px;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
     }
 
     .article-card {
@@ -196,7 +172,7 @@
     }
 
     .article-card h2 {
-      font-size: 1.12rem;
+      font-size: 1.1rem;
       color: var(--primary);
       margin-bottom: 8px;
       line-height: 1.35;
@@ -225,7 +201,7 @@
 
     .reader-card {
       display: none;
-      margin-bottom: 28px;
+      margin-bottom: 22px;
     }
 
     .reader-card.open {
@@ -268,10 +244,41 @@
       font-size: 0.88rem;
     }
 
-    @media (max-width: 820px) {
-      .top-banner {
-        grid-template-columns: 1fr;
-      }
+    /* Navigasi Ikon di Bawah Layar (Seragam dengan index.html) */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: var(--bottom-nav-h);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      z-index: 60;
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    .bottom-nav a {
+      text-decoration: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px;
+    }
+
+    .bottom-nav a svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .bottom-nav a.active {
+      color: var(--accent);
     }
   </style>
 </head>
@@ -279,35 +286,46 @@
 
   <header>
     <div class="nav-container">
-      <div>
-        <a href="index.html" class="brand-title">Grufind</a>
-        <span class="brand-tagline">Setiap Detik Terukur, Setiap Like Bernilai.</span>
+      <div class="brand-row">
+        <span class="gold-like-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+            <path d="M14 2L15.3 5.1L18.4 6.4L15.3 7.7L14 10.8L12.7 7.7L9.6 6.4L12.7 5.1L14 2Z" fill="#b45309" />
+            <path d="M8.5 13.5H11.2L13.5 7.8C14.1 6.4 16.2 6.8 16.2 8.4V12.2H20.8C22.2 12.2 23.2 13.5 22.9 14.9L21.6 21.1C21.3 22.4 20.2 23.3 18.8 23.3H8.5V13.5Z" fill="url(#grufindGoldGrad)" stroke="#92400e" stroke-width="1.3" stroke-linejoin="round" />
+            <rect x="4.5" y="12.8" width="4" height="11.2" rx="1.6" fill="#f59e0b" stroke="#92400e" stroke-width="1.2" />
+            <defs>
+              <linearGradient id="grufindGoldGrad" x1="8.5" y1="7" x2="22.5" y2="23.3" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fde047" />
+                <stop offset="55%" stop-color="#f59e0b" />
+                <stop offset="100%" stop-color="#b45309" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <div class="brand">
+          <a href="index.html" class="brand-title">Grufind</a>
+          <span class="brand-tagline">Setiap Detik Terukur, Setiap Like Bernilai.</span>
+        </div>
       </div>
-      <nav>
-        <a href="index.html">Beranda</a>
-        <a href="pasang-iklan.html">Pasang Iklan</a>
-        <a href="dompet.html">Dompet</a>
-        <a href="blog.html" class="active-link">Panduan</a>
-        <a href="daftar.html" class="btn-primary">Daftar / Masuk</a>
-      </nav>
+
+      <div class="people-counter" title="Pengguna Terdaftar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
+        <span id="totalUsersCount">0</span>
+      </div>
     </div>
   </header>
 
   <main class="container">
 
-    <section class="top-banner">
-      <div class="card">
-        <h1>Panduan & Artikel Grufind</h1>
-        <p class="subtitle">
-          Pelajari cara kerja pembukaan postingan iklan, timer 5 detik sebelum like, laporan jumlah like dan total waktu bagi Iklaner, serta aturan kecocokan nama rekening saat pencairan saldo.
-        </p>
-      </div>
-
-      <div class="card counter-card">
-        <span class="counter-label">Total Pendaftar Otomatis</span>
-        <div class="counter-num" id="totalUsersCount">0</div>
-        <span class="subtitle" style="font-size:0.82rem;">Ter-update langsung dari database Grufind.</span>
-      </div>
+    <section class="card">
+      <h1>Panduan & Artikel Grufind</h1>
+      <p class="subtitle">
+        Pelajari cara kerja pembukaan postingan iklan, timer 5 detik sebelum like, laporan jumlah like dan total waktu bagi Iklaner, serta aturan kecocokan nama rekening saat pencairan saldo.
+      </p>
     </section>
 
     <!-- Pembaca Artikel Lengkap -->
@@ -326,24 +344,70 @@
     <section class="articles-grid" id="articlesGrid"></section>
 
     <div class="notice-box">
-      <strong>Ringkasan Aturan Utama:</strong> Di halaman publik hanya tampil <strong>ID Otomatis</strong> sistem (bukan nama asli). Nama pendaftaran harus sama persis dengan <strong>nama pemilik rekening pencairan</strong>, jeda iklan yang sama berlaku selama <strong>30 hari</strong>, dan setiap like valid otomatis menambah saldo <strong>Rp120</strong> ke akun serta <strong>Rp80</strong> ke pencatatan admin.
+      <strong>Ringkasan Aturan Utama:</strong> Di halaman publik hanya tampil <strong>ID Otomatis</strong> sistem (bukan nama asli). Nama pendaftaran harus sama persis dengan <strong>nama pemilik rekening pencairan</strong>, dan jeda iklan yang sama berlaku selama <strong>30 hari</strong>.
     </div>
 
   </main>
 
+  <!-- Navigasi Ikon di Bawah Layar (Seperti Aplikasi HP) -->
+  <nav class="bottom-nav" aria-label="Menu Aplikasi">
+    <a href="index.html" title="Beranda">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" />
+      </svg>
+      <span>Beranda</span>
+    </a>
+
+    <a href="pasang-iklan.html" title="Pasang Iklan">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="5" width="18" height="14" rx="2" />
+        <path d="M12 9v6" />
+        <path d="M9 12h6" />
+      </svg>
+      <span>Pasang</span>
+    </a>
+
+    <a href="dompet.html" title="Dompet">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5z" />
+        <path d="M16 12h5v4h-5a2 2 0 0 1 0-4z" />
+      </svg>
+      <span>Dompet</span>
+    </a>
+
+    <a href="blog.html" class="active" title="Panduan">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+      </svg>
+      <span>Panduan</span>
+    </a>
+
+    <a href="daftar.html" id="navAuthBtn" title="Daftar / Masuk">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+        <circle cx="12" cy="7" r="4" />
+      </svg>
+      <span id="navAuthLabel">Masuk</span>
+    </a>
+  </nav>
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import {
-      getFirestore,
-      collection,
-      onSnapshot,
-      query,
-      orderBy
-    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+      getDatabase,
+      ref,
+      onValue
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js";
+    import {
+      getAuth,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyD13fEQ4PL5Kj0gs-DjSZHCkVsOvqPG9dA",
       authDomain: "grufind.firebaseapp.com",
+      databaseURL: "https://grufind-default-rtdb.asia-southeast1.firebasedatabase.app",
       projectId: "grufind",
       storageBucket: "grufind.firebasestorage.app",
       messagingSenderId: "132901361475",
@@ -352,12 +416,20 @@
     };
 
     const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
+    const db = getDatabase(app);
+    const auth = getAuth(app);
 
-    // Hitung pendaftar otomatis dari Firestore
+    onAuthStateChanged(auth, (user) => {
+      const authLabel = document.getElementById("navAuthLabel");
+      if (authLabel) authLabel.textContent = user ? "Akun" : "Masuk";
+    });
+
+    // Hitung pendaftar otomatis dari Realtime Database
     const totalUsersEl = document.getElementById("totalUsersCount");
-    onSnapshot(collection(db, "users"), (snap) => {
-      totalUsersEl.textContent = snap.size.toLocaleString("id-ID");
+    onValue(ref(db, "users"), (snap) => {
+      const val = snap.val();
+      const count = val ? Object.keys(val).length : 0;
+      totalUsersEl.textContent = count.toLocaleString("id-ID");
     });
 
     const defaultArticles = [
@@ -365,11 +437,11 @@
         id: "alur-timer-like",
         category: "Cara Kerja",
         title: "Buka Postingan, Lewati Timer 5 Detik, Lalu Beri Like",
-        excerpt: "Pahami mengapa setiap postingan iklan harus ditekan dahulu untuk menampilkan deskripsi dan mengaktifkan timer 5 detik sebelum like tercatat.",
+        excerpt: "Pahami mengapa setiap postingan iklan perlu dibuka dahulu untuk menampilkan deskripsi dan mengaktifkan timer 5 detik sebelum like tercatat.",
         paragraphs: [
-          "Di Grufind, pengguna tidak langsung menekan tombol like dari daftar luar. Postingan iklan perlu ditekan atau dibuka terlebih dahulu agar deskripsi lengkap tampil dan timer 5 detik mulai berjalan.",
-          "Setelah waktu 5 detik terpenuhi, tombol like aktif dan interaksi tercatat secara terukur. Setiap like yang sah otomatis menambah saldo Rp120 ke akun pengguna dan Rp80 ke pencatatan admin.",
-          "Bagi Iklaner, sistem mencatat dua metrik utama pada setiap postingan: jumlah like yang masuk dan total waktu yang dihabiskan selama pengguna membuka serta membaca detail iklan."
+          "Di Grufind, pengguna membuka postingan iklan terlebih dahulu agar detail informasi tampil dan timer 5 detik mulai berjalan.",
+          "Setelah waktu 5 detik terpenuhi, tombol like aktif dan interaksi tercatat secara terukur pada postingan terkait.",
+          "Bagi Iklaner, sistem mencatat jumlah like yang masuk serta total waktu yang dihabiskan selama pengguna membuka dan membaca detail iklan."
         ]
       },
       {
@@ -386,11 +458,11 @@
       {
         id: "strategi-iklaner-target",
         category: "Untuk Iklaner",
-        title: "Menargetkan Kebutuhan, Jenis Kelamin, dan Memantau Basis Pendaftar",
-        excerpt: "Cara Iklaner menyesuaikan target kampanye, memanfaatkan jumlah pendaftar otomatis di halaman awal, dan mengatur anggaran sesuai kemampuan.",
+        title: "Menargetkan Lokasi, Jenis Kelamin, dan Memantau Basis Pendaftar",
+        excerpt: "Cara Iklaner menyesuaikan target kampanye, memantau jumlah pendaftar, dan mengatur deposit sesuai kebutuhan.",
         paragraphs: [
-          "Iklaner dapat memilih kebutuhan atau wilayah sasaran serta target jenis kelamin saat menerbitkan postingan di Grufind. Jumlah pendaftar di halaman awal juga diperbarui otomatis agar Iklaner dapat melihat skala basis audiens yang tersedia.",
-          "Anggaran kampanye dapat disesuaikan secara fleksibel sesuai kemampuan Iklaner, lengkap dengan pemantauan langsung terhadap jumlah like dan akumulasi detik perhatian pada tiap postingan."
+          "Iklaner dapat memilih target provinsi atau kota spesifik serta target jenis kelamin saat menerbitkan iklan di Grufind.",
+          "Setiap postingan iklan juga menampilkan catatan jumlah like dan akumulasi waktu yang dihabiskan audiens."
         ]
       }
     ];
@@ -438,15 +510,21 @@
 
     renderArticles(currentArticles);
 
-    // Jika ada artikel tambahan di koleksi Firestore "articles", gabungkan ke daftar
-    onSnapshot(query(collection(db, "articles"), orderBy("createdAt", "desc")), (snap) => {
-      if (!snap.empty) {
-        const remote = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-        currentArticles = [...remote, ...defaultArticles];
+    // Jika ada artikel tambahan di Realtime Database "articles", gabungkan ke daftar
+    onValue(ref(db, "articles"), (snap) => {
+      const raw = snap.val();
+      if (!raw) {
+        currentArticles = [...defaultArticles];
         renderArticles(currentArticles);
+        return;
       }
+      const remote = Object.entries(raw)
+        .map(([id, data]) => ({ id, ...(data || {}) }))
+        .sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
+      currentArticles = [...remote, ...defaultArticles];
+      renderArticles(currentArticles);
     }, () => {
-      // Tetap gunakan panduan bawaan bila koleksi belum dibuat
+      // Tetap gunakan panduan bawaan bila path belum tersedia
     });
   </script>
 </body>
