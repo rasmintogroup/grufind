@@ -702,7 +702,6 @@
       collection,
       doc,
       getDoc,
-      getDocs,
       setDoc,
       updateDoc,
       onSnapshot,
@@ -716,20 +715,19 @@
       onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 
-    // GANTI DENGAN KONFIGURASI FIREBASE PROJECT KHUSUS GRUFIND
-   const firebaseConfig = {
-  apiKey: "AIzaSyD13fEQ4PL5Kj0gs-DjSZHCkVsOvqPG9dA",
-  authDomain: "grufind.firebaseapp.com",
-  projectId: "grufind",
-  storageBucket: "grufind.firebasestorage.app",
-  messagingSenderId: "132901361475",
-  appId: "1:132901361475:web:64920853ce136fec2dc1f6",
-  measurementId: "G-XCXR1SJB62"
-};
+    const firebaseConfig = {
+      apiKey: "AIzaSyD13fEQ4PL5Kj0gs-DjSZHCkVsOvqPG9dA",
+      authDomain: "grufind.firebaseapp.com",
+      projectId: "grufind",
+      storageBucket: "grufind.firebasestorage.app",
+      messagingSenderId: "132901361475",
+      appId: "1:132901361475:web:64920853ce136fec2dc1f6",
+      measurementId: "G-XCXR1SJB62"
+    };
 
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
 
     /* =========================================================
        1. SLIDER 3 SLOT IKLAN SPESIAL PALING ATAS
@@ -796,7 +794,7 @@ const analytics = getAnalytics(app);
         const userSnap = await getDoc(doc(db, "users", user.uid));
         if (userSnap.exists()) {
           currentUserData = userSnap.data();
-          document.getElementById("currentPublicId").textContent = currentUserData.public_id || "RV-USER";
+          document.getElementById("currentPublicId").textContent = currentUserData.public_id || "GF-USER";
           document.getElementById("currentBalance").textContent =
             "Rp" + (currentUserData.balance || 0).toLocaleString("id-ID");
         }
@@ -860,7 +858,7 @@ const analytics = getAnalytics(app);
     onSnapshot(query(collection(db, "campaigns"), orderBy("createdAt", "desc")), (snapshot) => {
       allCampaigns = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
       renderCampaigns();
-    }, (err) => {
+    }, () => {
       adsContainer.innerHTML = `<div class="card">Hubungkan konfigurasi Firebase Grufind untuk memuat postingan Iklaner.</div>`;
     });
 
