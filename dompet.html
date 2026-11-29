@@ -21,9 +21,6 @@
       --danger-bg: #fef2f2;
       --danger-border: #fecaca;
       --danger-text: #991b1b;
-      --success-bg: #ecfdf5;
-      --success-border: #a7f3d0;
-      --success-text: #065f46;
       --text: #1e293b;
       --muted: #64748b;
       --border: #e2e8f0;
@@ -45,6 +42,7 @@
       padding-bottom: calc(var(--bottom-nav-h) + 28px);
     }
 
+    /* Header Ringkas Seragam dengan index.html */
     header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -125,14 +123,13 @@
     .container {
       max-width: 1080px;
       margin: 22px auto;
-      padding: 0 18px 24px;
+      padding: 0 18px 20px;
     }
 
-    .top-grid {
+    .wallet-summary {
       display: grid;
-      grid-template-columns: 1fr 1.35fr;
-      gap: 20px;
-      align-items: start;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
       margin-bottom: 20px;
     }
 
@@ -143,71 +140,69 @@
       padding: 22px;
     }
 
-    .balance-label {
+    .label-muted {
       font-size: 0.78rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       color: var(--muted);
     }
 
-    .balance-amount {
-      font-size: 2.1rem;
+    .balance-big {
+      font-size: 2rem;
       font-weight: 800;
       color: var(--success);
-      margin: 6px 0;
+      margin-top: 4px;
     }
 
-    .id-chip {
-      display: inline-block;
-      background: #eff6ff;
-      color: var(--accent);
+    .id-big {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-top: 4px;
+    }
+
+    .name-match-info {
+      font-size: 1rem;
       font-weight: 700;
-      font-size: 0.82rem;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-top: 6px;
+      color: var(--primary);
+      margin-top: 4px;
     }
 
-    .bank-rule-box {
+    .rule-banner {
       background: var(--warning-bg);
       border: 1px solid var(--warning-border);
       border-left: 5px solid #d97706;
       color: var(--warning-text);
-      padding: 13px 15px;
+      padding: 14px 16px;
       border-radius: 10px;
-      font-size: 0.86rem;
-      margin-top: 14px;
-    }
-
-    h2 {
-      font-size: 1.2rem;
-      color: var(--primary);
-      margin-bottom: 6px;
-    }
-
-    .subtitle {
       font-size: 0.88rem;
-      color: var(--muted);
-      margin-bottom: 14px;
+      margin-bottom: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 20px;
+      align-items: start;
     }
 
     .form-group {
       display: flex;
       flex-direction: column;
       gap: 6px;
-      margin-bottom: 13px;
+      margin-bottom: 14px;
     }
 
     label {
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       font-weight: 600;
       color: var(--primary);
     }
 
-    input {
+    input, select {
       width: 100%;
-      padding: 10px 12px;
+      padding: 11px 13px;
       border: 1px solid var(--border);
       border-radius: 9px;
       font-size: 0.92rem;
@@ -215,7 +210,7 @@
       background: #ffffff;
     }
 
-    input:focus {
+    input:focus, select:focus {
       outline: none;
       border-color: var(--accent);
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
@@ -223,12 +218,12 @@
 
     .btn-submit {
       width: 100%;
-      padding: 12px 16px;
+      padding: 12px 18px;
       border: none;
       border-radius: 10px;
       background: var(--accent);
       color: #ffffff;
-      font-size: 0.94rem;
+      font-size: 0.95rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -257,8 +252,8 @@
     .alert-box {
       padding: 12px 14px;
       border-radius: 10px;
-      font-size: 0.86rem;
-      margin-top: 12px;
+      font-size: 0.88rem;
+      margin-top: 14px;
       display: none;
     }
 
@@ -269,49 +264,47 @@
     }
 
     .alert-success {
-      background: var(--success-bg);
-      border: 1px solid var(--success-border);
-      color: var(--success-text);
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
     }
 
-    .history-list {
+    .list-stack {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
+      margin-top: 12px;
     }
 
     .history-item {
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 12px 14px;
+      background: #ffffff;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
+      gap: 10px;
+      font-size: 0.86rem;
     }
 
     .status-pill {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
       background: #eff6ff;
       color: var(--accent);
+      white-space: nowrap;
     }
 
-    .status-pill.approved {
-      background: #dcfce7;
-      color: #166534;
+    .empty-msg {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 10px;
     }
 
-    .status-pill.rejected {
-      background: #fee2e2;
-      color: #991b1b;
-    }
-
-    /* Navigasi Ikon di Bawah Layar (Seperti Aplikasi HP) */
+    /* Navigasi Ikon di Bawah Layar (Seragam dengan index.html) */
     .bottom-nav {
       position: fixed;
       left: 0;
@@ -349,7 +342,7 @@
     }
 
     @media (max-width: 820px) {
-      .top-grid {
+      .grid-2 {
         grid-template-columns: 1fr;
       }
     }
@@ -394,66 +387,90 @@
 
   <main class="container">
 
-    <div class="top-grid">
-
-      <!-- Ringkasan Saldo -->
-      <section class="card">
-        <span class="balance-label">Saldo Tersedia</span>
-        <div class="balance-amount" id="userBalance">Rp0</div>
-        <div style="font-size:0.86rem; color:var(--muted);">
-          Nama terdaftar: <strong id="registeredAccountName">Belum masuk</strong>
+    <section class="wallet-summary">
+      <div class="card">
+        <span class="label-muted">Saldo Akun</span>
+        <div class="balance-big" id="walletBalance">Rp0</div>
+        <div style="font-size:0.8rem; color:var(--muted); margin-top:4px;">
+          Bertambah otomatis Rp120 setiap like valid (Rp80 ke admin).
         </div>
-        <div class="id-chip" id="publicIdChip">ID Publik: -</div>
+      </div>
 
-        <div class="bank-rule-box">
-          <strong>Ketentuan Pencairan Saldo:</strong>
-          Minimal pencairan saldo adalah <strong>Rp20.000</strong>. Selain itu, nama pemilik rekening tujuan pencairan <strong>wajib sama persis</strong> dengan nama lengkap saat pendaftaran. Jika nama tidak sama, pencairan tidak bisa diproses.
+      <div class="card">
+        <span class="label-muted">ID Otomatis Publik</span>
+        <div class="id-big" id="walletPublicId">Belum Masuk</div>
+        <div style="font-size:0.8rem; color:var(--muted); margin-top:4px;">
+          Ditampilkan di situs sebagai pengganti nama asli.
         </div>
-      </section>
+      </div>
 
-      <!-- Form Pencairan Saldo -->
+      <div class="card">
+        <span class="label-muted">Nama Terdaftar Pencairan</span>
+        <div class="name-match-info" id="walletRegisteredName">-</div>
+        <div style="font-size:0.8rem; color:var(--muted); margin-top:4px;">
+          Nama pemilik rekening harus sama persis dengan nama ini.
+        </div>
+      </div>
+    </section>
+
+    <div class="rule-banner">
+      <strong>Syarat Mutlak Pencairan Dana:</strong> Minimal pencairan adalah <strong>Rp20.000</strong>, dan nama pemilik rekening tujuan pencairan <strong>harus sama persis</strong> dengan nama pendaftaran akun Anda. Jika berbeda atau saldo di bawah Rp20.000, pencairan tidak dapat diproses.
+    </div>
+
+    <div class="grid-2">
+
+      <!-- Form Pengajuan Pencairan -->
       <section class="card">
-        <h2>Ajukan Pencairan Saldo</h2>
-        <p class="subtitle">Isi data rekening tujuan pencairan dengan nama pemilik yang sama persis dengan nama pendaftaran (minimal Rp20.000).</p>
+        <h1 style="font-size:1.25rem; margin-bottom:6px;">Ajukan Pencairan Saldo</h1>
+        <p style="font-size:0.88rem; color:var(--muted); margin-bottom:16px;">
+          Minimal pencairan Rp20.000 dan nama pemilik rekening harus sama persis dengan nama akun pendaftaran.
+        </p>
 
         <form id="withdrawForm">
           <div class="form-group">
             <label for="bankName">Nama Bank / E-Wallet *</label>
-            <input type="text" id="bankName" placeholder="Contoh: BCA, Mandiri, BRI, BNI, DANA" required />
+            <input type="text" id="bankName" placeholder="Contoh: BCA, BRI, Mandiri, DANA" required />
           </div>
 
           <div class="form-group">
-            <label for="accountNumber">Nomor Rekening / Akun *</label>
-            <input type="text" id="accountNumber" placeholder="Masukkan nomor rekening tujuan" required />
+            <label for="accountNumber">Nomor Rekening / Tujuan *</label>
+            <input type="text" id="accountNumber" placeholder="Masukkan nomor rekening" required />
           </div>
 
           <div class="form-group">
-            <label for="accountHolderName">Nama Pemilik Rekening (Wajib Sama dengan Nama Pendaftaran) *</label>
-            <input type="text" id="accountHolderName" placeholder="Harus sama persis dengan nama akun" required />
+            <label for="accountHolderName">Nama Pemilik Rekening (Wajib Sama dengan Nama Akun) *</label>
+            <input type="text" id="accountHolderName" placeholder="Samakan persis dengan nama pendaftaran" required />
           </div>
 
           <div class="form-group">
             <label for="withdrawAmount">Nominal Pencairan (Minimal Rp20.000) *</label>
-            <input type="number" id="withdrawAmount" min="20000" step="100" value="20000" required />
+            <input type="number" id="withdrawAmount" min="20000" step="100" value="20000" placeholder="Minimal 20000" required />
           </div>
 
-          <button type="submit" class="btn-submit" id="withdrawBtn" disabled>Ajukan Pencairan</button>
+          <button type="submit" class="btn-submit" id="withdrawSubmitBtn" disabled>Kirim Pengajuan Pencairan</button>
           <div class="min-note blocked" id="withdrawMinNote">Saldo minimal Rp20.000 diperlukan untuk mengajukan pencairan.</div>
         </form>
 
-        <div class="alert-box alert-error" id="withdrawError"></div>
-        <div class="alert-box alert-success" id="withdrawSuccess"></div>
+        <div class="alert-box alert-error" id="errorAlert"></div>
+        <div class="alert-box alert-success" id="successAlert"></div>
+      </section>
+
+      <!-- Riwayat Pencairan & Interaksi -->
+      <section class="card">
+        <h2 style="font-size:1.2rem; color:var(--primary);">Riwayat Pengajuan Pencairan</h2>
+        <div class="list-stack" id="withdrawalsList">
+          <div class="empty-msg">Masuk ke akun Anda untuk melihat riwayat pencairan.</div>
+        </div>
+
+        <hr style="border:none; border-top:1px solid var(--border); margin:20px 0;" />
+
+        <h2 style="font-size:1.2rem; color:var(--primary);">Riwayat Like & Durasi (Jeda 30 Hari)</h2>
+        <div class="list-stack" id="interactionsList">
+          <div class="empty-msg">Belum ada riwayat interaksi like tercatat.</div>
+        </div>
       </section>
 
     </div>
-
-    <!-- Riwayat Pencairan -->
-    <section class="card">
-      <h2>Riwayat Pengajuan Pencairan</h2>
-      <div class="history-list" id="withdrawHistory">
-        <div style="color:var(--muted); font-size:0.88rem;">Belum ada riwayat pencairan.</div>
-      </div>
-    </section>
 
   </main>
 
@@ -503,18 +520,18 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import {
-      getDatabase,
-      ref,
-      get,
-      push,
-      set,
-      update,
-      onValue
-    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js";
-    import {
       getAuth,
       onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+    import {
+      getDatabase,
+      ref,
+      get,
+      set,
+      push,
+      update,
+      onValue
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyD13fEQ4PL5Kj0gs-DjSZHCkVsOvqPG9dA",
@@ -528,35 +545,36 @@
     };
 
     const app = initializeApp(firebaseConfig);
-    const db = getDatabase(app);
     const auth = getAuth(app);
+    const db = getDatabase(app);
 
     const MIN_WITHDRAW_AMOUNT = 20000;
     let currentUser = null;
-    let currentUserBalance = 0;
-    let currentUserData = null;
-    let isSubmittingWithdraw = false;
+    let currentUserProfile = null;
+    let currentBalance = 0;
+    let isSubmitting = false;
+    let unsubscribeUser = null;
+    let unsubscribeWithdrawals = null;
+    let unsubscribeInteractions = null;
 
-    const balanceEl = document.getElementById("userBalance");
-    const regNameEl = document.getElementById("registeredAccountName");
-    const publicIdChip = document.getElementById("publicIdChip");
-    const withdrawBtn = document.getElementById("withdrawBtn");
-    const withdrawMinNote = document.getElementById("withdrawMinNote");
-    const withdrawAmountInput = document.getElementById("withdrawAmount");
-    const errorBox = document.getElementById("withdrawError");
-    const successBox = document.getElementById("withdrawSuccess");
-    const historyEl = document.getElementById("withdrawHistory");
     const totalUsersEl = document.getElementById("totalUsersCount");
+    const walletBalanceEl = document.getElementById("walletBalance");
+    const walletPublicIdEl = document.getElementById("walletPublicId");
+    const walletRegisteredNameEl = document.getElementById("walletRegisteredName");
+    const withdrawSubmitBtn = document.getElementById("withdrawSubmitBtn");
+    const withdrawMinNote = document.getElementById("withdrawMinNote");
+    const errorAlert = document.getElementById("errorAlert");
+    const successAlert = document.getElementById("successAlert");
 
-    function syncWithdrawButtonState() {
-      const canWithdraw = Boolean(currentUser) && currentUserBalance >= MIN_WITHDRAW_AMOUNT && !isSubmittingWithdraw;
-      withdrawBtn.disabled = !canWithdraw;
+    function syncWithdrawState() {
+      const allowed = Boolean(currentUser) && currentBalance >= MIN_WITHDRAW_AMOUNT && !isSubmitting;
+      withdrawSubmitBtn.disabled = !allowed;
 
       if (!currentUser) {
         withdrawMinNote.textContent = "Masuk ke akun Anda terlebih dahulu dan pastikan saldo minimal Rp20.000.";
         withdrawMinNote.className = "min-note blocked";
-      } else if (currentUserBalance < MIN_WITHDRAW_AMOUNT) {
-        withdrawMinNote.textContent = `Saldo Anda saat ini Rp${currentUserBalance.toLocaleString("id-ID")}. Minimal pencairan adalah Rp20.000 sehingga tombol pencairan belum aktif.`;
+      } else if (currentBalance < MIN_WITHDRAW_AMOUNT) {
+        withdrawMinNote.textContent = `Saldo Anda saat ini Rp${currentBalance.toLocaleString("id-ID")}. Minimal pencairan Rp20.000 sehingga tombol pencairan belum aktif.`;
         withdrawMinNote.className = "min-note blocked";
       } else {
         withdrawMinNote.textContent = "Saldo memenuhi syarat minimal Rp20.000. Anda dapat mengajukan pencairan.";
@@ -564,7 +582,7 @@
       }
     }
 
-    // Penghitung pendaftar otomatis
+    // Hitung jumlah pendaftar otomatis
     onValue(ref(db, "users"), (snap) => {
       const val = snap.val();
       const count = val ? Object.keys(val).length : 0;
@@ -572,163 +590,195 @@
     });
 
     function showError(msg) {
-      successBox.style.display = "none";
-      errorBox.textContent = msg;
-      errorBox.style.display = "block";
+      successAlert.style.display = "none";
+      errorAlert.textContent = msg;
+      errorAlert.style.display = "block";
     }
 
     function showSuccess(msg) {
-      errorBox.style.display = "none";
-      successBox.textContent = msg;
-      successBox.style.display = "block";
+      errorAlert.style.display = "none";
+      successAlert.textContent = msg;
+      successAlert.style.display = "block";
     }
 
     function normalizeName(str) {
       return (str || "").trim().toLowerCase().replace(/\s+/g, " ");
     }
 
-    function loadWithdrawHistory(uid) {
-      onValue(ref(db, "withdrawals"), (snap) => {
-        const raw = snap.val();
-        const mine = raw
-          ? Object.entries(raw)
-              .map(([id, data]) => ({ id, ...(data || {}) }))
-              .filter((w) => w.userId === uid)
-              .sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0))
-          : [];
-
-        if (!mine.length) {
-          historyEl.innerHTML = `<div style="color:var(--muted); font-size:0.88rem;">Belum ada riwayat pencairan.</div>`;
-          return;
-        }
-
-        historyEl.innerHTML = mine.map((w) => {
-          const st = w.status || "Menunggu Verifikasi";
-          let pillClass = "status-pill";
-          if (st === "Disetujui") pillClass += " approved";
-          if (st === "Ditolak") pillClass += " rejected";
-
-          return `
-            <div class="history-item">
-              <div>
-                <strong>Rp${Number(w.amount || 0).toLocaleString("id-ID")}</strong> &bull; ${w.bankName || "-"} (${w.accountNumber || "-"})
-                <div style="font-size:0.8rem; color:var(--muted);">Atas nama: ${w.accountHolderName || "-"}</div>
-              </div>
-              <span class="${pillClass}">${st}</span>
-            </div>
-          `;
-        }).join("");
-      });
+    function cleanupUserListeners() {
+      if (typeof unsubscribeUser === "function") unsubscribeUser();
+      if (typeof unsubscribeWithdrawals === "function") unsubscribeWithdrawals();
+      if (typeof unsubscribeInteractions === "function") unsubscribeInteractions();
+      unsubscribeUser = null;
+      unsubscribeWithdrawals = null;
+      unsubscribeInteractions = null;
     }
 
     onAuthStateChanged(auth, (user) => {
+      cleanupUserListeners();
       currentUser = user;
       const authLabel = document.getElementById("navAuthLabel");
 
       if (!user) {
         if (authLabel) authLabel.textContent = "Masuk";
-        currentUserBalance = 0;
-        currentUserData = null;
-        balanceEl.textContent = "Rp0";
-        regNameEl.textContent = "Belum masuk";
-        publicIdChip.textContent = "ID Publik: -";
-        historyEl.innerHTML = `<div style="color:var(--muted); font-size:0.88rem;">Masuk terlebih dahulu untuk melihat riwayat pencairan.</div>`;
-        syncWithdrawButtonState();
+        currentUserProfile = null;
+        currentBalance = 0;
+        walletBalanceEl.textContent = "Rp0";
+        walletPublicIdEl.textContent = "Belum Masuk";
+        walletRegisteredNameEl.textContent = "-";
+        document.getElementById("withdrawalsList").innerHTML = `<div class="empty-msg">Masuk ke akun Anda untuk melihat riwayat pencairan.</div>`;
+        document.getElementById("interactionsList").innerHTML = `<div class="empty-msg">Belum ada riwayat interaksi like tercatat.</div>`;
+        syncWithdrawState();
         return;
       }
 
       if (authLabel) authLabel.textContent = "Akun";
-      onValue(ref(db, `users/${user.uid}`), (snap) => {
-        currentUserData = snap.val() || {};
-        currentUserBalance = Number(currentUserData.balance || 0);
-        balanceEl.textContent = "Rp" + currentUserBalance.toLocaleString("id-ID");
-        regNameEl.textContent = currentUserData.fullName || user.email;
-        publicIdChip.textContent = `ID Publik: ${currentUserData.public_id || "-"}`;
-        syncWithdrawButtonState();
+
+      unsubscribeUser = onValue(ref(db, `users/${user.uid}`), (snap) => {
+        if (snap.exists()) {
+          currentUserProfile = snap.val();
+          currentBalance = Number(currentUserProfile.balance || 0);
+          walletBalanceEl.textContent = "Rp" + currentBalance.toLocaleString("id-ID");
+          walletPublicIdEl.textContent = currentUserProfile.public_id || "GF-USER";
+          walletRegisteredNameEl.textContent = currentUserProfile.fullName || "-";
+        } else {
+          currentUserProfile = null;
+          currentBalance = 0;
+          walletBalanceEl.textContent = "Rp0";
+          walletPublicIdEl.textContent = "GF-USER";
+          walletRegisteredNameEl.textContent = "-";
+        }
+        syncWithdrawState();
       });
 
-      loadWithdrawHistory(user.uid);
+      unsubscribeWithdrawals = onValue(ref(db, "withdrawals"), (snap) => {
+        const listEl = document.getElementById("withdrawalsList");
+        const raw = snap.val();
+        const rows = raw
+          ? Object.entries(raw)
+              .map(([id, data]) => ({ id, ...(data || {}) }))
+              .filter((item) => item.userId === user.uid)
+              .sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0))
+          : [];
+
+        if (!rows.length) {
+          listEl.innerHTML = `<div class="empty-msg">Belum ada pengajuan pencairan.</div>`;
+          return;
+        }
+
+        listEl.innerHTML = rows.map((item) => `
+          <div class="history-item">
+            <div>
+              <strong>Rp${Number(item.amount || 0).toLocaleString("id-ID")}</strong> &bull; ${item.bankName || "-"} (${item.accountNumber || "-"})
+              <div style="font-size:0.78rem; color:var(--muted);">A/N: ${item.accountHolderName || "-"}</div>
+            </div>
+            <span class="status-pill">${item.status || "Menunggu"}</span>
+          </div>
+        `).join("");
+      });
+
+      unsubscribeInteractions = onValue(ref(db, "interactions"), (snap) => {
+        const interEl = document.getElementById("interactionsList");
+        const raw = snap.val();
+        const items = raw
+          ? Object.entries(raw)
+              .map(([id, data]) => ({ id, ...(data || {}) }))
+              .filter((item) => item.userId === user.uid)
+              .sort((a, b) => Number(b.lastLikedAt || 0) - Number(a.lastLikedAt || 0))
+          : [];
+
+        if (!items.length) {
+          interEl.innerHTML = `<div class="empty-msg">Belum ada riwayat interaksi like tercatat.</div>`;
+          return;
+        }
+
+        interEl.innerHTML = items.map((it) => `
+          <div class="history-item">
+            <div>
+              Postingan: <strong>${it.campaignId || "-"}</strong>
+              <div style="font-size:0.78rem; color:var(--muted);">Durasi tercatat: ${it.spentSeconds || it.lastSecondsSpent || 5} detik &bull; Jeda 30 hari aktif</div>
+            </div>
+            <span class="status-pill">+Rp120</span>
+          </div>
+        `).join("");
+      });
     });
 
     document.getElementById("withdrawForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      errorBox.style.display = "none";
-      successBox.style.display = "none";
+      errorAlert.style.display = "none";
+      successAlert.style.display = "none";
 
-      if (!currentUser || !currentUserData) {
-        showError("Silakan masuk terlebih dahulu sebelum mengajukan pencairan.");
+      if (!currentUser || !currentUserProfile) {
+        showError("Silakan daftar atau masuk terlebih dahulu sebelum mengajukan pencairan.");
         return;
       }
 
-      if (currentUserBalance < MIN_WITHDRAW_AMOUNT) {
+      if (currentBalance < MIN_WITHDRAW_AMOUNT) {
         showError("Saldo minimal untuk mengajukan pencairan adalah Rp20.000.");
-        syncWithdrawButtonState();
+        syncWithdrawState();
         return;
       }
 
       const bankName = document.getElementById("bankName").value.trim();
       const accountNumber = document.getElementById("accountNumber").value.trim();
       const accountHolderName = document.getElementById("accountHolderName").value.trim();
-      const amount = Number(withdrawAmountInput.value) || 0;
-      const registeredName = currentUserData.fullName || "";
+      const amount = Number(document.getElementById("withdrawAmount").value) || 0;
 
-      if (amount < MIN_WITHDRAW_AMOUNT) {
-        showError("Nominal pencairan minimal Rp20.000.");
+      const userSnap = await get(ref(db, `users/${currentUser.uid}`));
+      const latestProfile = userSnap.exists() ? userSnap.val() : currentUserProfile;
+      const latestBalance = Number(latestProfile.balance || 0);
+
+      if (latestBalance < MIN_WITHDRAW_AMOUNT) {
+        showError("Saldo minimal untuk mengajukan pencairan adalah Rp20.000.");
+        currentBalance = latestBalance;
+        syncWithdrawState();
         return;
       }
 
-      if (normalizeName(accountHolderName) !== normalizeName(registeredName)) {
+      if (normalizeName(accountHolderName) !== normalizeName(latestProfile.fullName)) {
         showError(
-          `Pencairan ditolak otomatis: Nama pemilik rekening ("${accountHolderName}") harus sama persis dengan nama pendaftaran ("${registeredName}").`
+          `Pencairan ditolak: Nama pemilik rekening (${accountHolderName}) tidak sama persis dengan nama pendaftaran akun (${latestProfile.fullName}).`
         );
         return;
       }
 
-      if (amount > currentUserBalance) {
-        showError("Saldo tidak mencukupi untuk nominal pencairan tersebut.");
+      if (amount < MIN_WITHDRAW_AMOUNT || amount > latestBalance) {
+        showError("Nominal pencairan minimal Rp20.000 dan tidak boleh melebihi saldo akun Anda.");
         return;
       }
 
-      isSubmittingWithdraw = true;
-      syncWithdrawButtonState();
-      withdrawBtn.textContent = "Mengajukan...";
+      isSubmitting = true;
+      syncWithdrawState();
+      withdrawSubmitBtn.textContent = "Memproses...";
 
       try {
-        const freshSnap = await get(ref(db, `users/${currentUser.uid}`));
-        const latestBal = Number(freshSnap.val()?.balance || 0);
-
-        if (latestBal < MIN_WITHDRAW_AMOUNT || amount > latestBal) {
-          showError("Saldo tidak mencukupi atau di bawah minimal Rp20.000.");
-          currentUserBalance = latestBal;
-          return;
-        }
-
         const newWithdrawRef = push(ref(db, "withdrawals"));
         await set(newWithdrawRef, {
           userId: currentUser.uid,
-          publicId: currentUserData.public_id || "-",
-          registeredName: registeredName,
-          bankName,
-          accountNumber,
-          accountHolderName,
-          amount,
+          publicId: latestProfile.public_id || "",
+          registeredName: latestProfile.fullName,
+          accountHolderName: accountHolderName,
+          bankName: bankName,
+          accountNumber: accountNumber,
+          amount: amount,
           status: "Menunggu Verifikasi",
           createdAt: Date.now()
         });
 
         await update(ref(db, `users/${currentUser.uid}`), {
-          balance: latestBal - amount
+          balance: latestBalance - amount
         });
 
         document.getElementById("withdrawForm").reset();
-        withdrawAmountInput.value = "20000";
-        showSuccess("Pengajuan pencairan berhasil dikirim dan sedang menunggu verifikasi admin.");
+        document.getElementById("withdrawAmount").value = "20000";
+        showSuccess(`Pengajuan pencairan sebesar Rp${amount.toLocaleString("id-ID")} berhasil dikirim.`);
       } catch (err) {
         showError("Gagal mengajukan pencairan: " + err.message);
       } finally {
-        isSubmittingWithdraw = false;
-        withdrawBtn.textContent = "Ajukan Pencairan";
-        syncWithdrawButtonState();
+        isSubmitting = false;
+        withdrawSubmitBtn.textContent = "Kirim Pengajuan Pencairan";
+        syncWithdrawState();
       }
     });
   </script>
