@@ -13,9 +13,9 @@
       --accent: #2563eb;
       --accent-hover: #1d4ed8;
       --success: #059669;
+      --danger: #dc2626;
       --gold-soft: #fffbeb;
       --gold-border: #fde68a;
-      --danger: #dc2626;
       --text: #1e293b;
       --muted: #64748b;
       --border: #e2e8f0;
@@ -37,6 +37,7 @@
       padding-bottom: calc(var(--bottom-nav-h) + 28px);
     }
 
+    /* Header Ringkas Seragam dengan index.html */
     header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -120,143 +121,168 @@
       padding: 0 18px 24px;
     }
 
-    .stats-grid {
+    .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
       margin-bottom: 20px;
-    }
-
-    .stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-    }
-
-    .stat-label {
-      font-size: 0.76rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .stat-value {
-      font-size: 1.45rem;
-      font-weight: 800;
-      color: var(--primary);
-      margin-top: 4px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 22px;
       margin-bottom: 20px;
+    }
+
+    .kpi-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .kpi-value {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-top: 4px;
+    }
+
+    .kpi-value.green {
+      color: var(--success);
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 20px;
+      align-items: start;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin-bottom: 4px;
     }
 
     h2 {
       font-size: 1.18rem;
       color: var(--primary);
-      margin-bottom: 6px;
+      margin-bottom: 12px;
     }
 
     .subtitle {
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       color: var(--muted);
-      margin-bottom: 14px;
-    }
-
-    .slots-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-
-    .slot-box {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      background: #f8fafc;
-    }
-
-    .slot-box h3 {
-      font-size: 0.96rem;
-      color: var(--primary);
-      margin-bottom: 10px;
+      margin-bottom: 16px;
     }
 
     .form-group {
       display: flex;
       flex-direction: column;
-      gap: 5px;
-      margin-bottom: 10px;
+      gap: 6px;
+      margin-bottom: 12px;
     }
 
     label {
-      font-size: 0.8rem;
+      font-size: 0.85rem;
       font-weight: 600;
       color: var(--primary);
     }
 
-    input, textarea {
+    input, select, textarea {
       width: 100%;
-      padding: 8px 10px;
+      padding: 10px 12px;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.86rem;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      color: var(--text);
       background: #ffffff;
     }
 
     textarea {
-      min-height: 68px;
+      min-height: 76px;
       resize: vertical;
     }
 
-    .btn-save-slot {
-      width: 100%;
-      padding: 9px 12px;
-      border: none;
-      border-radius: 8px;
+    .btn-primary {
       background: var(--accent);
       color: #ffffff;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 9px;
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.9rem;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-approve {
+      background: var(--success);
+      color: #ffffff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 700;
       cursor: pointer;
     }
 
-    .item-list {
+    .btn-pending {
+      background: #d97706;
+      color: #ffffff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-reject {
+      background: var(--danger);
+      color: #ffffff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .stack {
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
 
-    .item-row {
+    .item-box {
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
+      border-radius: 11px;
+      padding: 14px;
+      background: #ffffff;
+      font-size: 0.86rem;
+    }
+
+    .item-top {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 14px;
+      align-items: center;
+      gap: 10px;
       flex-wrap: wrap;
-      background: #ffffff;
-    }
-
-    .item-body {
-      flex: 1 1 380px;
-    }
-
-    .badges {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin: 6px 0 8px;
+      margin-bottom: 6px;
     }
 
     .badge {
-      font-size: 0.72rem;
+      font-size: 0.73rem;
       font-weight: 700;
       padding: 3px 9px;
       border-radius: 999px;
@@ -264,26 +290,31 @@
       color: var(--accent);
     }
 
+    .badge.match-ok {
+      background: #ecfdf5;
+      color: #065f46;
+    }
+
+    .badge.match-no {
+      background: #fef2f2;
+      color: #991b1b;
+    }
+
     .badge.pending {
       background: #fef3c7;
       color: #92400e;
     }
 
-    .badge.active {
-      background: #dcfce7;
-      color: #166534;
-    }
-
-    .ad-admin-photos {
+    .ad-thumbs {
       display: flex;
       gap: 8px;
       overflow-x: auto;
       margin-top: 8px;
-      padding: 2px 0;
+      padding-bottom: 2px;
     }
 
-    .ad-admin-photos img {
-      height: 70px;
+    .ad-thumbs img {
+      height: 68px;
       width: auto;
       max-width: 110px;
       object-fit: contain;
@@ -294,53 +325,45 @@
       flex-shrink: 0;
     }
 
-    .action-group {
+    .actions-row {
       display: flex;
       gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .btn-approve {
-      background: var(--success);
-      color: #ffffff;
-      border: none;
-      padding: 7px 12px;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-pending {
-      background: #f59e0b;
-      color: #ffffff;
-      border: none;
-      padding: 7px 12px;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-reject {
-      background: var(--danger);
-      color: #ffffff;
-      border: none;
-      padding: 7px 12px;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .notice {
       margin-top: 10px;
-      font-size: 0.84rem;
+      flex-wrap: wrap;
+    }
+
+    .status-note {
+      margin-top: 10px;
+      font-size: 0.85rem;
       font-weight: 600;
       color: var(--success);
+      display: none;
     }
 
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    th {
+      background: #f8fafc;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Navigasi Ikon di Bawah Layar (Gaya Aplikasi HP) */
     .bottom-nav {
       position: fixed;
       left: 0;
@@ -377,9 +400,8 @@
       color: var(--accent);
     }
 
-    @media (max-width: 900px) {
-      .stats-grid,
-      .slots-grid {
+    @media (max-width: 880px) {
+      .section-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -423,107 +445,124 @@
   </header>
 
   <main class="container">
+    <div style="margin-bottom:18px;">
+      <h1>Panel Admin Grufind</h1>
+      <p class="subtitle">
+        Verifikasi iklan masuk, atur 3 slot iklan spesial di paling atas beranda, pantau identitas pendaftar, verifikasi pencairan rekening, dan awasi akumulasi like serta saldo admin.
+      </p>
+    </div>
 
-    <section class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-label">Saldo Admin Terkumpul</div>
-        <div class="stat-value" id="adminBalanceStat">Rp0</div>
+    <!-- Ringkasan Metrik -->
+    <section class="kpi-grid">
+      <div class="card" style="margin-bottom:0;">
+        <span class="kpi-label">Total Pendaftar Terverifikasi</span>
+        <div class="kpi-value" id="adminTotalUsers">0</div>
       </div>
-      <div class="stat-card">
-        <div class="stat-label">Total Like Tervalidasi</div>
-        <div class="stat-value" id="adminLikesStat">0</div>
+
+      <div class="card" style="margin-bottom:0;">
+        <span class="kpi-label">Iklan Menunggu Verifikasi</span>
+        <div class="kpi-value" id="adminPendingAds">0</div>
       </div>
-      <div class="stat-card">
-        <div class="stat-label">Iklan Menunggu Verifikasi</div>
-        <div class="stat-value" id="pendingAdsStat">0</div>
+
+      <div class="card" style="margin-bottom:0;">
+        <span class="kpi-label">Total Like Tervalidasi</span>
+        <div class="kpi-value" id="adminTotalLikes">0</div>
       </div>
-      <div class="stat-card">
-        <div class="stat-label">Total Pengguna Terdaftar</div>
-        <div class="stat-value" id="totalUsersStat">0</div>
+
+      <div class="card" style="margin-bottom:0;">
+        <span class="kpi-label">Akumulasi Saldo Admin</span>
+        <div class="kpi-value green" id="adminBalance">Rp0</div>
+        <div style="font-size:0.78rem; color:var(--muted); margin-top:2px;">
+          Otomatis bertambah Rp80 per like valid (Rp120 ke pengguna).
+        </div>
       </div>
     </section>
 
     <!-- Verifikasi Iklan Masuk -->
     <section class="card">
-      <h2>Verifikasi &amp; Kelola Iklan Masuk</h2>
-      <p class="subtitle">Pastikan pembayaran deposit iklan sudah masuk sebelum menekan <strong>Aktifkan Iklan</strong> agar iklan tampil di halaman Beranda.</p>
-      <div class="item-list" id="adminCampaignsList">
-        <div style="color:var(--muted); font-size:0.88rem;">Memuat data iklan...</div>
+      <h2>Verifikasi &amp; Aktivasi Iklan Masuk</h2>
+      <p class="subtitle" style="margin-bottom:12px;">
+        Iklan baru masuk dengan status <strong>Menunggu Verifikasi</strong>. Aktifkan setelah pembayaran/deposit dipastikan masuk agar tampil di beranda.
+      </p>
+      <div class="stack" id="adminCampaignsList">
+        <div style="color:var(--muted); font-size:0.88rem;">Memuat data iklan masuk...</div>
       </div>
     </section>
 
-    <!-- Kelola 3 Slot Iklan Spesial -->
+    <div class="section-grid">
+
+      <!-- Pengaturan 3 Slot Iklan Spesial Paling Atas -->
+      <section class="card" style="margin-bottom:0;">
+        <h2>Atur 3 Slot Iklan Spesial (Slider Atas)</h2>
+        <form id="specialSlotForm">
+          <div class="form-group">
+            <label for="slotSelect">Pilih Slot Iklan Spesial</label>
+            <select id="slotSelect">
+              <option value="slot_1">Slot Spesial #1</option>
+              <option value="slot_2">Slot Spesial #2</option>
+              <option value="slot_3">Slot Spesial #3</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="slotTitle">Judul Iklan Spesial *</label>
+            <input type="text" id="slotTitle" placeholder="Judul yang tampil di slider paling atas" required />
+          </div>
+
+          <div class="form-group">
+            <label for="slotDesc">Deskripsi Singkat *</label>
+            <textarea id="slotDesc" placeholder="Ringkasan penawaran atau kampanye spesial..." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="slotUrl">Tautan Tujuan (URL) *</label>
+            <input type="url" id="slotUrl" placeholder="https://contoh-tujuan.com" required />
+          </div>
+
+          <button type="submit" class="btn-primary" id="saveSlotBtn">Simpan Slot Iklan Spesial</button>
+          <div class="status-note" id="slotSavedMsg">Slot iklan spesial berhasil diperbarui.</div>
+        </form>
+      </section>
+
+      <!-- Verifikasi Pencairan Rekening -->
+      <section class="card" style="margin-bottom:0;">
+        <h2>Verifikasi Pencairan Rekening</h2>
+        <p class="subtitle" style="margin-bottom:12px;">
+          Pastikan <strong>Nama Rekening</strong> sama persis dengan <strong>Nama Pendaftaran</strong> sebelum menyetujui pencairan.
+        </p>
+
+        <div class="stack" id="adminWithdrawalsList">
+          <div style="color:var(--muted); font-size:0.88rem;">Memuat data pengajuan pencairan...</div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Daftar Anggota & Identitas Publik -->
     <section class="card">
-      <h2>Kelola 3 Slot Iklan Spesial</h2>
-      <p class="subtitle">Atur konten 3 slot iklan spesial yang tampil paling atas di halaman utama Grufind.</p>
-
-      <div class="slots-grid">
-        <div class="slot-box">
-          <h3>Slot Spesial #1</h3>
-          <div class="form-group">
-            <label for="slot1Title">Judul</label>
-            <input type="text" id="slot1Title" placeholder="Judul slot 1" />
-          </div>
-          <div class="form-group">
-            <label for="slot1Desc">Deskripsi</label>
-            <textarea id="slot1Desc" placeholder="Deskripsi singkat slot 1"></textarea>
-          </div>
-          <div class="form-group">
-            <label for="slot1Url">Tautan Tujuan</label>
-            <input type="url" id="slot1Url" placeholder="https://..." />
-          </div>
-          <button type="button" class="btn-save-slot" data-slot="slot_1">Simpan Slot #1</button>
-        </div>
-
-        <div class="slot-box">
-          <h3>Slot Spesial #2</h3>
-          <div class="form-group">
-            <label for="slot2Title">Judul</label>
-            <input type="text" id="slot2Title" placeholder="Judul slot 2" />
-          </div>
-          <div class="form-group">
-            <label for="slot2Desc">Deskripsi</label>
-            <textarea id="slot2Desc" placeholder="Deskripsi singkat slot 2"></textarea>
-          </div>
-          <div class="form-group">
-            <label for="slot2Url">Tautan Tujuan</label>
-            <input type="url" id="slot2Url" placeholder="https://..." />
-          </div>
-          <button type="button" class="btn-save-slot" data-slot="slot_2">Simpan Slot #2</button>
-        </div>
-
-        <div class="slot-box">
-          <h3>Slot Spesial #3</h3>
-          <div class="form-group">
-            <label for="slot3Title">Judul</label>
-            <input type="text" id="slot3Title" placeholder="Judul slot 3" />
-          </div>
-          <div class="form-group">
-            <label for="slot3Desc">Deskripsi</label>
-            <textarea id="slot3Desc" placeholder="Deskripsi singkat slot 3"></textarea>
-          </div>
-          <div class="form-group">
-            <label for="slot3Url">Tautan Tujuan</label>
-            <input type="url" id="slot3Url" placeholder="https://..." />
-          </div>
-          <button type="button" class="btn-save-slot" data-slot="slot_3">Simpan Slot #3</button>
-        </div>
-      </div>
-
-      <div class="notice" id="slotNotice"></div>
-    </section>
-
-    <!-- Permintaan Pencairan Saldo -->
-    <section class="card">
-      <h2>Permintaan Pencairan Saldo</h2>
-      <p class="subtitle">Periksa kecocokan nama pemilik rekening dengan nama pendaftaran sebelum menyetujui pencairan.</p>
-      <div class="item-list" id="withdrawalsList">
-        <div style="color:var(--muted); font-size:0.88rem;">Memuat permintaan pencairan...</div>
+      <h2>Daftar Anggota &amp; Identitas Publik</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID Publik</th>
+              <th>Nama Pendaftaran (Rekening)</th>
+              <th>Tanggal Lahir</th>
+              <th>Lokasi Pendaftaran</th>
+              <th>Jenis Kelamin</th>
+              <th>No. HP</th>
+              <th>Saldo (Rp)</th>
+            </tr>
+          </thead>
+          <tbody id="adminUsersTableBody">
+            <tr><td colspan="7" style="color:var(--muted);">Memuat data anggota...</td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
-
   </main>
 
+  <!-- Navigasi Ikon di Bawah Layar (Gaya Aplikasi HP) -->
   <nav class="bottom-nav" aria-label="Menu Aplikasi">
     <a href="index.html" title="Beranda">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -557,12 +596,12 @@
       <span>Panduan</span>
     </a>
 
-    <a href="daftar.html" title="Daftar / Masuk">
+    <a href="admin.html" class="active" title="Admin">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-        <circle cx="12" cy="7" r="4" />
+        <path d="M12 3l7 4v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V7l7-4z" />
+        <path d="M9.5 12l1.7 1.7 3.3-3.4" />
       </svg>
-      <span>Akun</span>
+      <span>Admin</span>
     </a>
   </nav>
 
@@ -592,67 +631,80 @@
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
 
-    const totalUsersHeaderEl = document.getElementById("totalUsersCount");
-    const totalUsersStatEl = document.getElementById("totalUsersStat");
-    const adminBalanceStatEl = document.getElementById("adminBalanceStat");
-    const adminLikesStatEl = document.getElementById("adminLikesStat");
-    const pendingAdsStatEl = document.getElementById("pendingAdsStat");
+    function formatBirthDate(user) {
+      const raw = user.birthDate || user.dob || user.tanggalLahir || user.birth_date || "";
+      if (!raw) return "-";
+      const d = new Date(raw);
+      if (Number.isNaN(d.getTime())) return String(raw);
+      return d.toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" });
+    }
+
+    function formatRegistrationLocation(user) {
+      const city = user.city || user.kota || user.kabupaten || "";
+      const prov = user.province || user.provinsi || user.region || user.location || "";
+      if (city && prov && city !== prov) return `${city}, ${prov}`;
+      return city || prov || "-";
+    }
+
+    // 1. Pantau jumlah pendaftar (header & KPI) & tabel identitas anggota
+    const totalUsersCount = document.getElementById("totalUsersCount");
+    const adminTotalUsers = document.getElementById("adminTotalUsers");
+    const adminUsersTableBody = document.getElementById("adminUsersTableBody");
 
     onValue(ref(db, "users"), (snap) => {
-      const val = snap.val();
-      const count = val ? Object.keys(val).length : 0;
-      const formatted = count.toLocaleString("id-ID");
-      totalUsersHeaderEl.textContent = formatted;
-      totalUsersStatEl.textContent = formatted;
+      const raw = snap.val();
+      const entries = raw ? Object.entries(raw) : [];
+      const countText = entries.length.toLocaleString("id-ID");
+      totalUsersCount.textContent = countText;
+      adminTotalUsers.textContent = countText;
+
+      if (!entries.length) {
+        adminUsersTableBody.innerHTML = `<tr><td colspan="7" style="color:var(--muted);">Belum ada pendaftar.</td></tr>`;
+        return;
+      }
+
+      adminUsersTableBody.innerHTML = entries.map(([, u]) => {
+        const user = u || {};
+        return `
+          <tr>
+            <td><strong>${user.public_id || "-"}</strong></td>
+            <td>${user.fullName || "-"}</td>
+            <td>${formatBirthDate(user)}</td>
+            <td>${formatRegistrationLocation(user)}</td>
+            <td>${user.gender || "-"}</td>
+            <td>${user.phone || "-"}</td>
+            <td>Rp${Number(user.balance || 0).toLocaleString("id-ID")}</td>
+          </tr>
+        `;
+      }).join("");
     });
 
+    // 2. Pantau saldo admin & total like tervalidasi
     onValue(ref(db, "admin_stats/summary"), (snap) => {
-      const d = snap.val() || {};
-      adminBalanceStatEl.textContent = "Rp" + Number(d.totalAdminBalance || 0).toLocaleString("id-ID");
-      adminLikesStatEl.textContent = Number(d.totalValidatedLikes || 0).toLocaleString("id-ID");
+      const s = snap.val();
+      if (s) {
+        document.getElementById("adminTotalLikes").textContent =
+          Number(s.totalValidatedLikes || 0).toLocaleString("id-ID");
+        document.getElementById("adminBalance").textContent =
+          "Rp" + Number(s.totalAdminBalance || 0).toLocaleString("id-ID");
+      }
     });
 
-    // Kelola 3 Slot Iklan Spesial
-    const slotNotice = document.getElementById("slotNotice");
-    onValue(ref(db, "special_slots"), (snap) => {
-      const raw = snap.val() || {};
-      [1, 2, 3].forEach((num) => {
-        const s = raw[`slot_${num}`];
-        if (!s) return;
-        const tEl = document.getElementById(`slot${num}Title`);
-        const dEl = document.getElementById(`slot${num}Desc`);
-        const uEl = document.getElementById(`slot${num}Url`);
-        if (tEl && !tEl.value) tEl.value = s.title || "";
-        if (dEl && !dEl.value) dEl.value = s.description || "";
-        if (uEl && !uEl.value) uEl.value = s.targetUrl || "";
-      });
-    });
-
-    document.querySelectorAll(".btn-save-slot").forEach((btn) => {
-      btn.addEventListener("click", async () => {
-        const slotKey = btn.dataset.slot;
-        const idx = slotKey.replace("slot_", "");
-        const title = document.getElementById(`slot${idx}Title`).value.trim();
-        const description = document.getElementById(`slot${idx}Desc`).value.trim();
-        const targetUrl = document.getElementById(`slot${idx}Url`).value.trim();
-
-        await set(ref(db, `special_slots/${slotKey}`), {
-          title,
-          description,
-          targetUrl,
-          updatedAt: Date.now()
-        });
-        slotNotice.textContent = `Slot Spesial #${idx} berhasil disimpan.`;
-      });
-    });
-
-    // Verifikasi & Kelola Iklan Masuk
+    // 3. Verifikasi & Aktivasi Iklan Masuk
     const adminCampaignsList = document.getElementById("adminCampaignsList");
+    const adminPendingAds = document.getElementById("adminPendingAds");
+
+    function getAdPhotos(ad) {
+      const raw = Array.isArray(ad.photos)
+        ? ad.photos
+        : (ad.photos && typeof ad.photos === "object" ? Object.values(ad.photos) : []);
+      return raw.filter((src) => typeof src === "string" && (src.startsWith("data:image/") || src.startsWith("http")));
+    }
 
     onValue(ref(db, "campaigns"), (snap) => {
       const raw = snap.val();
       if (!raw) {
-        pendingAdsStatEl.textContent = "0";
+        adminPendingAds.textContent = "0";
         adminCampaignsList.innerHTML = `<div style="color:var(--muted); font-size:0.88rem;">Belum ada iklan yang masuk.</div>`;
         return;
       }
@@ -662,52 +714,47 @@
         .sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
 
       const pendingCount = list.filter((ad) => !(ad.isActive === true || ad.status === "Aktif")).length;
-      pendingAdsStatEl.textContent = pendingCount.toLocaleString("id-ID");
+      adminPendingAds.textContent = pendingCount.toLocaleString("id-ID");
 
       adminCampaignsList.innerHTML = list.map((ad) => {
         const isActive = ad.isActive === true || ad.status === "Aktif";
-        const statusLabel = isActive ? "Aktif" : (ad.status || "Menunggu Verifikasi");
-        const statusClass = isActive ? "badge active" : "badge pending";
+        const statusText = isActive ? "Aktif" : (ad.status || "Menunggu Verifikasi");
         const prov = ad.targetProvince || ad.targetRegion || "Nasional";
         const loc = ad.targetCity ? `${prov} — ${ad.targetCity}` : prov;
         const age = ad.targetAge || "Semua Usia";
-
-        const photoList = Array.isArray(ad.photos)
-          ? ad.photos
-          : (ad.photos && typeof ad.photos === "object" ? Object.values(ad.photos) : []);
-        const validPhotos = photoList.filter((src) => typeof src === "string" && src.startsWith("data:image/"));
-        const photosHtml = validPhotos.length
-          ? `<div class="ad-admin-photos">${validPhotos.map((src) => `<img src="${src}" alt="Foto iklan" />`).join("")}</div>`
+        const photos = getAdPhotos(ad);
+        const thumbsHtml = photos.length
+          ? `<div class="ad-thumbs">${photos.map((src) => `<img src="${src}" alt="Foto iklan" />`).join("")}</div>`
           : "";
 
         return `
-          <div class="item-row">
-            <div class="item-body">
-              <strong>${ad.title || "Tanpa Judul"}</strong>
-              <div class="badges">
-                <span class="${statusClass}">${statusLabel}</span>
+          <div class="item-box">
+            <div class="item-top">
+              <div><strong>${ad.title || "Tanpa Judul"}</strong></div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                <span class="badge ${isActive ? "match-ok" : "pending"}">${statusText}</span>
                 <span class="badge">Deposit: Rp${Number(ad.budget || 0).toLocaleString("id-ID")}</span>
                 <span class="badge">${loc}</span>
                 <span class="badge">${ad.targetGender || "Semua"}</span>
                 <span class="badge">${age}</span>
               </div>
-              <div style="font-size:0.86rem; color:var(--text);">${ad.description || ""}</div>
-              ${photosHtml}
             </div>
-            <div class="action-group">
+            <div style="color:var(--muted); font-size:0.84rem;">${ad.description || ""}</div>
+            ${thumbsHtml}
+            <div class="actions-row">
               ${!isActive
-                ? `<button type="button" class="btn-approve" data-activate-id="${ad.id}">Setujui &amp; Aktifkan</button>`
-                : `<button type="button" class="btn-pending" data-pending-id="${ad.id}">Tahan (Menunggu)</button>`
+                ? `<button type="button" class="btn-approve" data-ad-activate="${ad.id}">Setujui &amp; Aktifkan</button>`
+                : `<button type="button" class="btn-pending" data-ad-pending="${ad.id}">Kembalikan ke Menunggu</button>`
               }
-              <button type="button" class="btn-reject" data-delete-ad="${ad.id}">Hapus</button>
+              <button type="button" class="btn-reject" data-ad-delete="${ad.id}">Hapus Iklan</button>
             </div>
           </div>
         `;
       }).join("");
 
-      adminCampaignsList.querySelectorAll("[data-activate-id]").forEach((btn) => {
+      adminCampaignsList.querySelectorAll("[data-ad-activate]").forEach((btn) => {
         btn.addEventListener("click", async () => {
-          await update(ref(db, `campaigns/${btn.dataset.activateId}`), {
+          await update(ref(db, `campaigns/${btn.dataset.adActivate}`), {
             status: "Aktif",
             isActive: true,
             verifiedAt: Date.now()
@@ -715,90 +762,158 @@
         });
       });
 
-      adminCampaignsList.querySelectorAll("[data-pending-id]").forEach((btn) => {
+      adminCampaignsList.querySelectorAll("[data-ad-pending]").forEach((btn) => {
         btn.addEventListener("click", async () => {
-          await update(ref(db, `campaigns/${btn.dataset.pendingId}`), {
+          await update(ref(db, `campaigns/${btn.dataset.adPending}`), {
             status: "Menunggu Verifikasi",
             isActive: false
           });
         });
       });
 
-      adminCampaignsList.querySelectorAll("[data-delete-ad]").forEach((btn) => {
+      adminCampaignsList.querySelectorAll("[data-ad-delete]").forEach((btn) => {
         btn.addEventListener("click", async () => {
-          await remove(ref(db, `campaigns/${btn.dataset.deleteAd}`));
+          await remove(ref(db, `campaigns/${btn.dataset.adDelete}`));
         });
       });
     });
 
-    // Kelola Permintaan Pencairan Saldo
-    const withdrawalsList = document.getElementById("withdrawalsList");
+    // 4. Muat & simpan pengaturan 3 slot iklan spesial di paling atas
+    const slotSelect = document.getElementById("slotSelect");
+    const slotTitleInput = document.getElementById("slotTitle");
+    const slotDescInput = document.getElementById("slotDesc");
+    const slotUrlInput = document.getElementById("slotUrl");
+    const specialSlotForm = document.getElementById("specialSlotForm");
+    const slotSavedMsg = document.getElementById("slotSavedMsg");
 
-    function normalizeName(str) {
-      return (str || "").trim().toLowerCase().replace(/\s+/g, " ");
+    async function loadSlotForm(slotKey) {
+      try {
+        const snap = await get(ref(db, `special_slots/${slotKey}`));
+        if (snap.exists()) {
+          const data = snap.val() || {};
+          slotTitleInput.value = data.title || "";
+          slotDescInput.value = data.description || "";
+          slotUrlInput.value = data.targetUrl || "";
+        } else {
+          slotTitleInput.value = "";
+          slotDescInput.value = "";
+          slotUrlInput.value = "";
+        }
+      } catch (err) {
+        console.warn("Gagal memuat data slot:", err.message);
+      }
+    }
+
+    slotSelect.addEventListener("change", () => {
+      slotSavedMsg.style.display = "none";
+      loadSlotForm(slotSelect.value);
+    });
+    loadSlotForm(slotSelect.value);
+
+    specialSlotForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      slotSavedMsg.style.display = "none";
+
+      const slotKey = slotSelect.value;
+      const title = slotTitleInput.value.trim();
+      const description = slotDescInput.value.trim();
+      const targetUrl = slotUrlInput.value.trim();
+
+      try {
+        await set(ref(db, `special_slots/${slotKey}`), {
+          title,
+          description,
+          targetUrl,
+          updatedAt: Date.now()
+        });
+
+        slotSavedMsg.textContent = `${slotKey.replace("_", " ").toUpperCase()} berhasil disimpan.`;
+        slotSavedMsg.style.display = "block";
+      } catch (err) {
+        alert("Gagal menyimpan slot iklan: " + err.message);
+      }
+    });
+
+    // 5. Pantau & proses pencairan rekening
+    const adminWithdrawalsList = document.getElementById("adminWithdrawalsList");
+
+    function norm(s) {
+      return (s || "").trim().toLowerCase().replace(/\s+/g, " ");
     }
 
     onValue(ref(db, "withdrawals"), (snap) => {
       const raw = snap.val();
-      if (!raw) {
-        withdrawalsList.innerHTML = `<div style="color:var(--muted); font-size:0.88rem;">Belum ada permintaan pencairan.</div>`;
+      const items = raw
+        ? Object.entries(raw)
+            .map(([id, data]) => ({ id, ...(data || {}) }))
+            .sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0))
+        : [];
+
+      if (!items.length) {
+        adminWithdrawalsList.innerHTML = `<div style="color:var(--muted); font-size:0.88rem;">Belum ada pengajuan pencairan.</div>`;
         return;
       }
 
-      const list = Object.entries(raw)
-        .map(([id, data]) => ({ id, ...(data || {}) }))
-        .sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
+      adminWithdrawalsList.innerHTML = items.map((w) => {
+        const isMatched = norm(w.accountHolderName) === norm(w.registeredName);
+        const matchBadge = isMatched
+          ? `<span class="badge match-ok">Nama Cocok</span>`
+          : `<span class="badge match-no">Nama Tidak Sama</span>`;
 
-      withdrawalsList.innerHTML = list.map((w) => {
-        const nameMatch = normalizeName(w.accountHolderName) === normalizeName(w.registeredName);
+        const canAct = w.status === "Menunggu Verifikasi";
+
         return `
-          <div class="item-row">
-            <div class="item-body">
-              <strong>Rp${Number(w.amount || 0).toLocaleString("id-ID")}</strong> &bull; ${w.bankName || "-"} (${w.accountNumber || "-"})
-              <div style="font-size:0.84rem; color:var(--muted);">
-                ID Publik: ${w.publicId || "-"} &bull; Nama Rekening: <strong>${w.accountHolderName || "-"}</strong> &bull; Nama Daftar: <strong>${w.registeredName || "-"}</strong>
+          <div class="item-box">
+            <div class="item-top">
+              <div>
+                <strong>Rp${Number(w.amount || 0).toLocaleString("id-ID")}</strong> &bull; ${w.bankName || "-"} (${w.accountNumber || "-"})
               </div>
-              <div style="font-size:0.8rem; margin-top:4px; color:${nameMatch ? "var(--success)" : "var(--danger)"}; font-weight:600;">
-                ${nameMatch ? "Nama rekening cocok dengan nama pendaftaran" : "PERINGATAN: Nama rekening tidak sama persis dengan nama pendaftaran"}
+              <div style="display:flex; gap:6px; align-items:center;">
+                ${matchBadge}
+                <span class="badge">${w.status || "Menunggu"}</span>
               </div>
             </div>
-            <div class="action-group">
-              <span class="badge">${w.status || "Menunggu Verifikasi"}</span>
-              ${(w.status || "Menunggu Verifikasi") === "Menunggu Verifikasi" ? `
-                <button type="button" class="btn-approve" data-approve-wd="${w.id}">Setujui</button>
-                <button type="button" class="btn-reject" data-reject-wd="${w.id}">Tolak &amp; Kembalikan Saldo</button>
-              ` : ""}
+            <div style="color:var(--muted); font-size:0.82rem;">
+              ID Publik: <strong>${w.publicId || "-"}</strong> &bull;
+              Nama Rekening: <strong>${w.accountHolderName || "-"}</strong> &bull;
+              Nama Akun: <strong>${w.registeredName || "-"}</strong>
             </div>
+            ${canAct ? `
+              <div class="actions-row">
+                <button type="button" class="btn-approve" data-approve="${w.id}">Setujui Pencairan</button>
+                <button type="button" class="btn-reject" data-reject="${w.id}" data-uid="${w.userId}" data-amt="${w.amount}">Tolak &amp; Kembalikan Saldo</button>
+              </div>
+            ` : ""}
           </div>
         `;
       }).join("");
 
-      withdrawalsList.querySelectorAll("[data-approve-wd]").forEach((btn) => {
+      document.querySelectorAll("[data-approve]").forEach((btn) => {
         btn.addEventListener("click", async () => {
-          await update(ref(db, `withdrawals/${btn.dataset.approveWd}`), {
+          const id = btn.dataset.approve;
+          await update(ref(db, `withdrawals/${id}`), {
             status: "Disetujui",
             processedAt: Date.now()
           });
         });
       });
 
-      withdrawalsList.querySelectorAll("[data-reject-wd]").forEach((btn) => {
+      document.querySelectorAll("[data-reject]").forEach((btn) => {
         btn.addEventListener("click", async () => {
-          const wdId = btn.dataset.rejectWd;
-          const wdSnap = await get(ref(db, `withdrawals/${wdId}`));
-          if (!wdSnap.exists()) return;
-          const wd = wdSnap.val();
-          if ((wd.status || "Menunggu Verifikasi") !== "Menunggu Verifikasi") return;
-
-          const userSnap = await get(ref(db, `users/${wd.userId}`));
-          const currentBal = Number(userSnap.val()?.balance || 0);
-          await update(ref(db, `users/${wd.userId}`), {
-            balance: currentBal + Number(wd.amount || 0)
-          });
-          await update(ref(db, `withdrawals/${wdId}`), {
+          const id = btn.dataset.reject;
+          const uid = btn.dataset.uid;
+          const amt = Number(btn.dataset.amt || 0);
+          await update(ref(db, `withdrawals/${id}`), {
             status: "Ditolak",
             processedAt: Date.now()
           });
+          if (uid && amt > 0) {
+            const userSnap = await get(ref(db, `users/${uid}`));
+            const currentBal = Number(userSnap.val()?.balance || 0);
+            await update(ref(db, `users/${uid}`), {
+              balance: currentBal + amt
+            });
+          }
         });
       });
     });
