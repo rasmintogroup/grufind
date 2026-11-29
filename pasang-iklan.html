@@ -13,16 +13,19 @@
       --accent: #2563eb;
       --accent-hover: #1d4ed8;
       --success: #059669;
-      --warning-bg: #fffbeb;
-      --warning-border: #fde68a;
-      --warning-text: #92400e;
+      --gold-soft: #fffbeb;
+      --gold-border: #fde68a;
       --danger-bg: #fef2f2;
       --danger-border: #fecaca;
       --danger-text: #991b1b;
+      --success-bg: #ecfdf5;
+      --success-border: #a7f3d0;
+      --success-text: #065f46;
       --text: #1e293b;
       --muted: #64748b;
       --border: #e2e8f0;
       --radius: 14px;
+      --bottom-nav-h: 68px;
     }
 
     * {
@@ -36,107 +39,103 @@
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.6;
+      padding-bottom: calc(var(--bottom-nav-h) + 28px);
     }
 
+    /* Header Ringkas Seragam dengan index.html */
     header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      z-index: 40;
+      z-index: 50;
     }
 
     .nav-container {
       max-width: 1080px;
       margin: 0 auto;
-      padding: 14px 20px;
+      padding: 12px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      flex-wrap: wrap;
     }
 
-    .brand-title {
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: var(--primary);
-      text-decoration: none;
-      letter-spacing: -0.02em;
-    }
-
-    .brand-tagline {
-      display: block;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    nav {
+    .brand-row {
       display: flex;
       align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
+      gap: 11px;
     }
 
-    nav a {
-      text-decoration: none;
-      color: var(--text);
-      font-size: 0.9rem;
-      font-weight: 600;
-      padding: 6px 10px;
-      border-radius: 8px;
-    }
-
-    nav a:hover {
-      background: #f1f5f9;
-    }
-
-    nav a.active-link {
-      color: var(--accent);
-      background: #eff6ff;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #ffffff !important;
-      padding: 8px 16px;
-      border-radius: 8px;
-      font-weight: 600;
-      border: none;
-      cursor: pointer;
-      text-decoration: none;
-      font-size: 0.9rem;
+    .gold-like-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, var(--gold-soft) 0%, #fef3c7 100%);
+      border: 1px solid var(--gold-border);
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      box-shadow: 0 3px 10px rgba(180, 83, 9, 0.14);
+      flex-shrink: 0;
     }
 
-    .btn-primary:hover {
-      background: var(--accent-hover);
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      line-height: 1.15;
+    }
+
+    .brand-tagline {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .people-counter {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      color: var(--primary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .people-counter svg {
+      width: 18px;
+      height: 18px;
+      color: var(--accent);
     }
 
     .container {
       max-width: 1080px;
       margin: 0 auto;
-      padding: 24px 20px 44px;
-    }
-
-    .page-top {
-      display: grid;
-      grid-template-columns: 1.6fr 1fr;
-      gap: 20px;
-      margin-bottom: 24px;
+      padding: 20px 18px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 24px;
+      padding: 22px;
+      margin-bottom: 18px;
     }
 
     h1 {
-      font-size: 1.55rem;
+      font-size: 1.45rem;
       color: var(--primary);
       margin-bottom: 6px;
     }
@@ -146,33 +145,10 @@
       color: var(--muted);
     }
 
-    .audience-box {
-      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .audience-label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-    }
-
-    .audience-count {
-      font-size: 2.2rem;
-      font-weight: 800;
-      color: var(--accent);
-      line-height: 1.15;
-      margin: 4px 0;
-    }
-
     .main-grid {
       display: grid;
       grid-template-columns: 1.15fr 1fr;
-      gap: 22px;
+      gap: 20px;
       align-items: start;
     }
 
@@ -193,6 +169,11 @@
       font-size: 0.86rem;
       font-weight: 600;
       color: var(--primary);
+    }
+
+    .field-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
     }
 
     input, select, textarea {
@@ -216,27 +197,62 @@
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
     }
 
+    .photo-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .photo-thumb-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .photo-thumb-card img {
+      width: 100%;
+      max-height: 140px;
+      object-fit: contain;
+      border-radius: 6px;
+      background: #ffffff;
+    }
+
+    .photo-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .btn-remove-photo {
+      background: #fee2e2;
+      color: #991b1b;
+      border: none;
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .budget-preview {
       background: #f8fafc;
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 12px 14px;
       margin-bottom: 16px;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
     }
 
     .budget-preview strong {
       color: var(--primary);
-    }
-
-    .notice-box {
-      background: var(--warning-bg);
-      border: 1px solid var(--warning-border);
-      color: var(--warning-text);
-      padding: 12px 14px;
-      border-radius: 10px;
-      font-size: 0.84rem;
-      margin-bottom: 16px;
     }
 
     .btn-submit {
@@ -275,9 +291,9 @@
     }
 
     .alert-success {
-      background: #ecfdf5;
-      border: 1px solid #a7f3d0;
-      color: #065f46;
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
     }
 
     .campaign-list {
@@ -293,18 +309,11 @@
       background: #ffffff;
     }
 
-    .campaign-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      margin-bottom: 8px;
-    }
-
     .campaign-title {
       font-size: 1rem;
       font-weight: 700;
       color: var(--primary);
+      margin-bottom: 6px;
     }
 
     .tags {
@@ -321,6 +330,24 @@
       border-radius: 999px;
       background: #eff6ff;
       color: var(--accent);
+    }
+
+    .campaign-thumbs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      margin-bottom: 10px;
+    }
+
+    .campaign-thumbs img {
+      height: 64px;
+      width: auto;
+      max-width: 110px;
+      object-fit: contain;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+      padding: 2px;
     }
 
     .metrics-grid {
@@ -346,8 +373,44 @@
       padding: 12px 0;
     }
 
+    /* Navigasi Ikon di Bawah Layar (Seragam dengan index.html) */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: var(--bottom-nav-h);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      z-index: 60;
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    .bottom-nav a {
+      text-decoration: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px;
+    }
+
+    .bottom-nav a svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .bottom-nav a.active {
+      color: var(--accent);
+    }
+
     @media (max-width: 860px) {
-      .page-top,
       .main-grid,
       .form-row {
         grid-template-columns: 1fr;
@@ -359,66 +422,119 @@
 
   <header>
     <div class="nav-container">
-      <div>
-        <a href="index.html" class="brand-title">Grufind</a>
-        <span class="brand-tagline">Setiap Detik Terukur, Setiap Like Bernilai.</span>
+      <div class="brand-row">
+        <span class="gold-like-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+            <path d="M14 2L15.3 5.1L18.4 6.4L15.3 7.7L14 10.8L12.7 7.7L9.6 6.4L12.7 5.1L14 2Z" fill="#b45309" />
+            <path d="M8.5 13.5H11.2L13.5 7.8C14.1 6.4 16.2 6.8 16.2 8.4V12.2H20.8C22.2 12.2 23.2 13.5 22.9 14.9L21.6 21.1C21.3 22.4 20.2 23.3 18.8 23.3H8.5V13.5Z" fill="url(#grufindGoldGrad)" stroke="#92400e" stroke-width="1.3" stroke-linejoin="round" />
+            <rect x="4.5" y="12.8" width="4" height="11.2" rx="1.6" fill="#f59e0b" stroke="#92400e" stroke-width="1.2" />
+            <defs>
+              <linearGradient id="grufindGoldGrad" x1="8.5" y1="7" x2="22.5" y2="23.3" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fde047" />
+                <stop offset="55%" stop-color="#f59e0b" />
+                <stop offset="100%" stop-color="#b45309" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <div class="brand">
+          <a href="index.html" class="brand-title">Grufind</a>
+          <span class="brand-tagline">Setiap Detik Terukur, Setiap Like Bernilai.</span>
+        </div>
       </div>
-      <nav>
-        <a href="index.html">Beranda</a>
-        <a href="pasang-iklan.html" class="active-link">Pasang Iklan</a>
-        <a href="dompet.html">Dompet</a>
-        <a href="blog.html">Panduan</a>
-        <a href="daftar.html" class="btn-primary">Daftar / Masuk</a>
-      </nav>
+
+      <div class="people-counter" title="Pengguna Terdaftar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
+        <span id="totalUsersCount">0</span>
+      </div>
     </div>
   </header>
 
   <main class="container">
-
-    <section class="page-top">
-      <div class="card">
-        <h1>Pusat Pemasangan Iklan Grufind</h1>
-        <p class="subtitle">
-          Atur target kebutuhan dan jenis kelamin sesuai sasaran Anda. Pengguna harus membuka postingan terlebih dahulu untuk membaca deskripsi dan melewati timer 5 detik sebelum like tercatat, sehingga Anda memperoleh informasi <strong>jumlah like</strong> dan <strong>total waktu yang dihabiskan</strong>.
-        </p>
-      </div>
-
-      <div class="card audience-box">
-        <span class="audience-label">Basis Pendaftar Aktif</span>
-        <div class="audience-count" id="totalUsersCount">0</div>
-        <span class="subtitle" style="font-size:0.82rem;">Ter-update otomatis dari database Grufind.</span>
-      </div>
+    <section class="card">
+      <h1>Pasang Iklan</h1>
+      <p class="subtitle">
+        Buat postingan promosi dengan maksimal 4 foto, target provinsi atau kota spesifik, target jenis kelamin, dan deposit kampanye sesuai kebutuhan Anda.
+      </p>
     </section>
 
     <div class="main-grid">
 
       <!-- Form Buat Postingan Iklaner -->
       <section class="card">
-        <h2 style="font-size:1.2rem; color:var(--primary); margin-bottom:14px;">Buat Postingan Iklan Baru</h2>
+        <h2 style="font-size:1.18rem; color:var(--primary); margin-bottom:14px;">Form Iklan Baru</h2>
 
         <form id="campaignForm">
           <div class="form-group">
-            <label for="adTitle">Judul Postingan Iklan *</label>
+            <label for="adTitle">Judul Iklan *</label>
             <input type="text" id="adTitle" placeholder="Contoh: Promo Kuliner Khas Tanjung Pinang" required />
           </div>
 
           <div class="form-group">
-            <label for="adDescription">Deskripsi Lengkap (Muncul Setelah Postingan Ditekan & Timer 5 Detik Aktif) *</label>
-            <textarea id="adDescription" placeholder="Tuliskan detail penawaran, keunggulan produk/jasa, atau informasi penting yang ingin dibaca audiens..." required></textarea>
+            <label for="adDescription">Deskripsi *</label>
+            <textarea id="adDescription" placeholder="Tuliskan informasi penawaran atau promosi Anda..." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="adPhotos">Foto Promosi (Maksimal 4 Foto)</label>
+            <input type="file" id="adPhotos" accept="image/*" multiple />
+            <span class="field-hint">Otomatis dikompres di perangkat Anda tanpa memotong bagian gambar.</span>
+            <div class="photo-preview-grid" id="photoPreviewGrid"></div>
           </div>
 
           <div class="form-row">
             <div class="form-group">
-              <label for="targetRegion">Target Kebutuhan / Wilayah *</label>
-              <select id="targetRegion" required>
-                <option value="Nasional">Nasional (Seluruh Indonesia)</option>
+              <label for="targetProvince">Target Lokasi (Provinsi) *</label>
+              <select id="targetProvince" required>
+                <option value="Nasional">Nasional (Seluruh Provinsi)</option>
+                <option value="Aceh">Aceh</option>
+                <option value="Sumatera Utara">Sumatera Utara</option>
+                <option value="Sumatera Barat">Sumatera Barat</option>
+                <option value="Riau">Riau</option>
                 <option value="Kepulauan Riau">Kepulauan Riau</option>
-                <option value="Jasa & Produk">Jasa & Produk</option>
+                <option value="Jambi">Jambi</option>
+                <option value="Sumatera Selatan">Sumatera Selatan</option>
+                <option value="Bangka Belitung">Kepulauan Bangka Belitung</option>
+                <option value="Bengkulu">Bengkulu</option>
+                <option value="Lampung">Lampung</option>
+                <option value="DKI Jakarta">DKI Jakarta</option>
+                <option value="Jawa Barat">Jawa Barat</option>
+                <option value="Jawa Tengah">Jawa Tengah</option>
+                <option value="DI Yogyakarta">DI Yogyakarta</option>
+                <option value="Jawa Timur">Jawa Timur</option>
+                <option value="Banten">Banten</option>
+                <option value="Bali">Bali</option>
+                <option value="Nusa Tenggara Barat">Nusa Tenggara Barat</option>
+                <option value="Nusa Tenggara Timur">Nusa Tenggara Timur</option>
+                <option value="Kalimantan Barat">Kalimantan Barat</option>
+                <option value="Kalimantan Tengah">Kalimantan Tengah</option>
+                <option value="Kalimantan Selatan">Kalimantan Selatan</option>
+                <option value="Kalimantan Timur">Kalimantan Timur</option>
+                <option value="Kalimantan Utara">Kalimantan Utara</option>
+                <option value="Sulawesi Utara">Sulawesi Utara</option>
+                <option value="Sulawesi Tengah">Sulawesi Tengah</option>
+                <option value="Sulawesi Selatan">Sulawesi Selatan</option>
+                <option value="Sulawesi Tenggara">Sulawesi Tenggara</option>
+                <option value="Gorontalo">Gorontalo</option>
+                <option value="Sulawesi Barat">Sulawesi Barat</option>
+                <option value="Maluku">Maluku</option>
+                <option value="Maluku Utara">Maluku Utara</option>
+                <option value="Papua">Papua</option>
+                <option value="Papua Barat">Papua Barat</option>
+                <option value="Papua Selatan">Papua Selatan</option>
+                <option value="Papua Tengah">Papua Tengah</option>
+                <option value="Papua Pegunungan">Papua Pegunungan</option>
+                <option value="Papua Barat Daya">Papua Barat Daya</option>
               </select>
             </div>
 
             <div class="form-group">
-              <label for="targetGender">Target Jenis Kelamin *</label>
+              <label for="targetGender">Jenis Kelamin *</label>
               <select id="targetGender" required>
                 <option value="Semua">Semua Jenis Kelamin</option>
                 <option value="Laki-laki">Laki-laki</option>
@@ -428,55 +544,94 @@
           </div>
 
           <div class="form-group">
-            <label for="budgetAmount">Anggaran Kampanye (Sesuai Kemampuan, Minimal Rp200) *</label>
-            <input type="number" id="budgetAmount" min="200" step="200" value="2000" required />
+            <label for="targetCity">Kota / Kabupaten Target Spesifik (Opsional)</label>
+            <input type="text" id="targetCity" placeholder="Contoh: Tanjung Pinang, Batam, Medan, Surabaya..." />
+          </div>
+
+          <div class="form-group">
+            <label for="budgetAmount">Deposit Kampanye (Minimal Rp20.000) *</label>
+            <input type="number" id="budgetAmount" min="20000" step="1000" value="20000" required />
           </div>
 
           <div class="budget-preview">
-            <div>Anggaran dipilih: <strong id="previewBudget">Rp2.000</strong></div>
-            <div>Perkiraan kuota interaksi terukur: <strong id="previewInteractions">10 like</strong></div>
-            <div style="color:var(--muted); font-size:0.8rem; margin-top:4px;">
-              Setiap like valid otomatis menambah saldo Rp120 ke akun pengulas dan Rp80 ke pencatatan admin.
-            </div>
+            <div>Deposit dipilih: <strong id="previewBudget">Rp20.000</strong></div>
+            <div>Perkiraan like: <strong id="previewInteractions">100 like</strong></div>
           </div>
 
-          <div class="notice-box">
-            <strong>Aturan Interaksi:</strong> Pengguna hanya dapat memberi like pada iklan yang sama kembali setelah melewati jeda <strong>30 hari</strong>, dan identitas publik tampil memakai <strong>ID Otomatis</strong>.
-          </div>
-
-          <button type="submit" class="btn-submit" id="publishAdBtn">Terbitkan Postingan Iklan</button>
+          <button type="submit" class="btn-submit" id="publishAdBtn">Terbitkan Iklan</button>
         </form>
 
         <div class="alert-box alert-error" id="errorBox"></div>
         <div class="alert-box alert-success" id="successBox"></div>
       </section>
 
-      <!-- Laporan Like & Total Waktu untuk Iklaner -->
+      <!-- Laporan Performa Iklan -->
       <section class="card">
-        <h2 style="font-size:1.2rem; color:var(--primary); margin-bottom:6px;">Laporan Like & Total Waktu</h2>
+        <h2 style="font-size:1.18rem; color:var(--primary); margin-bottom:6px;">Laporan Iklan</h2>
         <p class="subtitle" style="margin-bottom:16px;">
-          Pantau jumlah like dan total durasi waktu yang dihabiskan pengguna pada setiap postingan iklan.
+          Pantau jumlah like dan total waktu yang dihabiskan pada setiap postingan iklan.
         </p>
 
         <div class="campaign-list" id="reportsContainer">
-          <div class="empty-state">Memuat data performa iklan...</div>
+          <div class="empty-state">Memuat data iklan...</div>
         </div>
       </section>
 
     </div>
   </main>
 
+  <!-- Navigasi Ikon di Bawah Layar (Seperti Aplikasi HP) -->
+  <nav class="bottom-nav" aria-label="Menu Aplikasi">
+    <a href="index.html" title="Beranda">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" />
+      </svg>
+      <span>Beranda</span>
+    </a>
+
+    <a href="pasang-iklan.html" class="active" title="Pasang Iklan">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="5" width="18" height="14" rx="2" />
+        <path d="M12 9v6" />
+        <path d="M9 12h6" />
+      </svg>
+      <span>Pasang</span>
+    </a>
+
+    <a href="dompet.html" title="Dompet">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5z" />
+        <path d="M16 12h5v4h-5a2 2 0 0 1 0-4z" />
+      </svg>
+      <span>Dompet</span>
+    </a>
+
+    <a href="blog.html" title="Panduan">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+      </svg>
+      <span>Panduan</span>
+    </a>
+
+    <a href="daftar.html" id="navAuthBtn" title="Daftar / Masuk">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+        <circle cx="12" cy="7" r="4" />
+      </svg>
+      <span id="navAuthLabel">Masuk</span>
+    </a>
+  </nav>
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import {
-      getFirestore,
-      collection,
-      addDoc,
-      onSnapshot,
-      query,
-      orderBy,
-      serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+      getDatabase,
+      ref,
+      push,
+      set,
+      onValue
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js";
     import {
       getAuth,
       onAuthStateChanged
@@ -485,6 +640,7 @@
     const firebaseConfig = {
       apiKey: "AIzaSyD13fEQ4PL5Kj0gs-DjSZHCkVsOvqPG9dA",
       authDomain: "grufind.firebaseapp.com",
+      databaseURL: "https://grufind-default-rtdb.asia-southeast1.firebasedatabase.app",
       projectId: "grufind",
       storageBucket: "grufind.firebasestorage.app",
       messagingSenderId: "132901361475",
@@ -493,21 +649,25 @@
     };
 
     const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
+    const db = getDatabase(app);
     const auth = getAuth(app);
 
     let currentUser = null;
     onAuthStateChanged(auth, (user) => {
       currentUser = user;
+      const authLabel = document.getElementById("navAuthLabel");
+      if (authLabel) authLabel.textContent = user ? "Akun" : "Masuk";
     });
 
-    // Hitung pendaftar otomatis
+    // Hitung jumlah pendaftar otomatis
     const totalUsersEl = document.getElementById("totalUsersCount");
-    onSnapshot(collection(db, "users"), (snap) => {
-      totalUsersEl.textContent = snap.size.toLocaleString("id-ID");
+    onValue(ref(db, "users"), (snap) => {
+      const val = snap.val();
+      const count = val ? Object.keys(val).length : 0;
+      totalUsersEl.textContent = count.toLocaleString("id-ID");
     });
 
-    // Pratinjau anggaran fleksibel
+    // Pratinjau deposit minimal Rp20.000 & perkiraan like otomatis
     const budgetInput = document.getElementById("budgetAmount");
     const previewBudget = document.getElementById("previewBudget");
     const previewInteractions = document.getElementById("previewInteractions");
@@ -522,11 +682,74 @@
     budgetInput.addEventListener("input", updateBudgetPreview);
     updateBudgetPreview();
 
-    // Terbitkan postingan iklan ke Firestore
-    const campaignForm = document.getElementById("campaignForm");
+    // Kompresi gambar otomatis di sisi pengguna tanpa memotong gambar (proporsi tetap terjaga)
+    const adPhotosInput = document.getElementById("adPhotos");
+    const photoPreviewGrid = document.getElementById("photoPreviewGrid");
+    let compressedPhotos = [];
+
+    function compressImageNoCrop(file, maxDimension = 1200, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          const img = new Image();
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxDimension || height > maxDimension) {
+              if (width >= height) {
+                height = Math.round((height * maxDimension) / width);
+                width = maxDimension;
+              } else {
+                width = Math.round((width * maxDimension) / height);
+                height = maxDimension;
+              }
+            }
+
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, width);
+            canvas.height = Math.max(1, height);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+            const dataUrl = canvas.toDataURL("image/jpeg", quality);
+            const approxKb = Math.max(1, Math.round((dataUrl.length * 3) / 4 / 1024));
+            resolve({
+              name: file.name,
+              dataUrl,
+              approxKb
+            });
+          };
+          img.onerror = () => reject(new Error(`Gagal membaca gambar ${file.name}`));
+          img.src = event.target.result;
+        };
+        reader.onerror = () => reject(new Error(`Gagal membuka file ${file.name}`));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderPhotoPreviews() {
+      if (!compressedPhotos.length) {
+        photoPreviewGrid.innerHTML = "";
+        return;
+      }
+
+      photoPreviewGrid.innerHTML = compressedPhotos.map((item, idx) => `
+        <div class="photo-thumb-card">
+          <img src="${item.dataUrl}" alt="${item.name}" />
+          <div class="photo-meta-row">
+            <span>~${item.approxKb} KB</span>
+            <button type="button" class="btn-remove-photo" onclick="window.removePhoto(${idx})">Hapus</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.removePhoto = function(index) {
+      compressedPhotos.splice(index, 1);
+      renderPhotoPreviews();
+    };
+
     const errorBox = document.getElementById("errorBox");
     const successBox = document.getElementById("successBox");
-    const publishAdBtn = document.getElementById("publishAdBtn");
 
     function showError(msg) {
       successBox.style.display = "none";
@@ -540,24 +763,65 @@
       successBox.style.display = "block";
     }
 
+    adPhotosInput.addEventListener("change", async (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+
+      const availableSlots = 4 - compressedPhotos.length;
+      if (availableSlots <= 0) {
+        showError("Maksimal 4 foto per iklan.");
+        adPhotosInput.value = "";
+        return;
+      }
+
+      const selected = files.slice(0, availableSlots);
+      if (files.length > availableSlots) {
+        showError("Hanya maksimal 4 foto yang dapat digunakan. Kelebihan foto tidak dimasukkan.");
+      } else {
+        errorBox.style.display = "none";
+      }
+
+      try {
+        for (const file of selected) {
+          const compressed = await compressImageNoCrop(file);
+          compressedPhotos.push(compressed);
+        }
+        renderPhotoPreviews();
+      } catch (err) {
+        showError(err.message);
+      } finally {
+        adPhotosInput.value = "";
+      }
+    });
+
+    // Terbitkan iklan ke Realtime Database
+    const campaignForm = document.getElementById("campaignForm");
+    const publishAdBtn = document.getElementById("publishAdBtn");
+
     campaignForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       errorBox.style.display = "none";
       successBox.style.display = "none";
 
       if (!currentUser) {
-        showError("Silakan daftar atau masuk terlebih dahulu untuk menerbitkan postingan iklan.");
+        showError("Silakan daftar atau masuk terlebih dahulu untuk menerbitkan iklan.");
         return;
       }
 
       const title = document.getElementById("adTitle").value.trim();
       const description = document.getElementById("adDescription").value.trim();
-      const targetRegion = document.getElementById("targetRegion").value;
+      const targetProvince = document.getElementById("targetProvince").value;
+      const targetCity = document.getElementById("targetCity").value.trim();
       const targetGender = document.getElementById("targetGender").value;
       const budget = Number(budgetInput.value) || 0;
 
-      if (budget < 200) {
-        showError("Anggaran minimal Rp200 sesuai kemampuan kampanye Anda.");
+      if (budget < 20000) {
+        showError("Minimal deposit kampanye adalah Rp20.000.");
+        return;
+      }
+
+      if (compressedPhotos.length > 4) {
+        showError("Maksimal 4 foto per iklan.");
         return;
       }
 
@@ -565,54 +829,69 @@
       publishAdBtn.textContent = "Menerbitkan...";
 
       try {
-        await addDoc(collection(db, "campaigns"), {
+        const newRef = push(ref(db, "campaigns"));
+        await set(newRef, {
           advertiserId: currentUser.uid,
-          title: title,
-          description: description,
-          targetRegion: targetRegion,
-          targetGender: targetGender,
-          budget: budget,
+          title,
+          description,
+          photos: compressedPhotos.map((p) => p.dataUrl),
+          targetProvince,
+          targetRegion: targetProvince,
+          targetCity,
+          targetGender,
+          budget,
           totalLikes: 0,
           totalSecondsSpent: 0,
-          createdAt: serverTimestamp()
+          createdAt: Date.now()
         });
 
         campaignForm.reset();
-        budgetInput.value = "2000";
+        compressedPhotos = [];
+        renderPhotoPreviews();
+        budgetInput.value = "20000";
         updateBudgetPreview();
-        showSuccess("Postingan iklan berhasil diterbitkan dan sudah tampil di beranda.");
+        showSuccess("Iklan berhasil diterbitkan.");
       } catch (err) {
         showError("Gagal menerbitkan iklan: " + err.message);
       } finally {
         publishAdBtn.disabled = false;
-        publishAdBtn.textContent = "Terbitkan Postingan Iklan";
+        publishAdBtn.textContent = "Terbitkan Iklan";
       }
     });
 
-    // Tampilkan laporan jumlah like & total waktu yang dihabiskan
+    // Tampilkan laporan iklan
     const reportsContainer = document.getElementById("reportsContainer");
 
-    onSnapshot(query(collection(db, "campaigns"), orderBy("createdAt", "desc")), (snap) => {
-      if (snap.empty) {
-        reportsContainer.innerHTML = `<div class="empty-state">Belum ada postingan iklan yang tercatat.</div>`;
+    onValue(ref(db, "campaigns"), (snap) => {
+      const raw = snap.val();
+      if (!raw) {
+        reportsContainer.innerHTML = `<div class="empty-state">Belum ada iklan yang tercatat.</div>`;
         return;
       }
 
-      reportsContainer.innerHTML = snap.docs.map((docSnap) => {
-        const d = docSnap.data();
+      const list = Object.entries(raw)
+        .map(([id, data]) => ({ id, ...(data || {}) }))
+        .sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
+
+      reportsContainer.innerHTML = list.map((d) => {
         const likes = Number(d.totalLikes || 0);
         const seconds = Number(d.totalSecondsSpent || 0);
         const minutesText = (seconds / 60).toFixed(1);
+        const locationLabel = d.targetCity
+          ? `${d.targetProvince || d.targetRegion || "Nasional"} — ${d.targetCity}`
+          : (d.targetProvince || d.targetRegion || "Nasional");
+        const photoThumbs = Array.isArray(d.photos) && d.photos.length
+          ? `<div class="campaign-thumbs">${d.photos.map((src) => `<img src="${src}" alt="Foto iklan" />`).join("")}</div>`
+          : "";
 
         return `
           <div class="campaign-item">
-            <div class="campaign-top">
-              <div class="campaign-title">${d.title || "Tanpa Judul"}</div>
-            </div>
+            <div class="campaign-title">${d.title || "Tanpa Judul"}</div>
             <div class="tags">
-              <span class="tag">${d.targetRegion || "Nasional"}</span>
+              <span class="tag">${locationLabel}</span>
               <span class="tag">${d.targetGender || "Semua"}</span>
             </div>
+            ${photoThumbs}
             <div class="metrics-grid">
               <div>
                 <span style="color:var(--muted); font-size:0.78rem;">Jumlah Like</span>
@@ -627,7 +906,7 @@
         `;
       }).join("");
     }, () => {
-      reportsContainer.innerHTML = `<div class="empty-state">Hubungkan konfigurasi Firebase Grufind untuk melihat laporan iklan.</div>`;
+      reportsContainer.innerHTML = `<div class="empty-state">Belum dapat memuat laporan iklan.</div>`;
     });
   </script>
 </body>
