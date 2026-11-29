@@ -121,7 +121,7 @@
     }
 
     .container {
-      max-width: 680px;
+      max-width: 720px;
       margin: 24px auto;
       padding: 0 18px 20px;
     }
@@ -214,7 +214,7 @@
       color: var(--primary);
     }
 
-    input, select {
+    input, select, textarea {
       width: 100%;
       padding: 11px 13px;
       border: 1px solid var(--border);
@@ -224,7 +224,12 @@
       background: #ffffff;
     }
 
-    input:focus, select:focus {
+    textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: var(--accent);
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
@@ -257,12 +262,13 @@
       transition: background 0.2s;
     }
 
-    .btn-submit:hover {
+    .btn-submit:hover:not(:disabled) {
       background: var(--accent-hover);
     }
 
     .btn-submit:disabled {
-      opacity: 0.65;
+      background: #94a3b8;
+      opacity: 0.7;
       cursor: not-allowed;
     }
 
@@ -286,31 +292,183 @@
       color: #065f46;
     }
 
+    /* Gaya Profil Media Sosial */
     .logged-box {
       display: none;
-      text-align: center;
-      padding: 10px 0;
     }
 
-    .id-badge {
-      display: inline-block;
-      margin: 12px 0;
-      padding: 10px 18px;
-      border-radius: 10px;
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      color: var(--accent);
-      font-size: 1.25rem;
+    .profile-banner {
+      background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+      border: 1px solid #dbeafe;
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .profile-identity {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .profile-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: var(--primary);
+      color: #ffffff;
       font-weight: 800;
-      letter-spacing: 0.04em;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .profile-name {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.25;
+    }
+
+    .profile-meta-sub {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .id-chip {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+
+    .balance-chip {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #065f46;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .profile-bio-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .cooldown-note {
+      font-size: 0.82rem;
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      background: #f1f5f9;
+      color: var(--muted);
+    }
+
+    .cooldown-note.locked {
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      color: var(--warning-text);
+      font-weight: 600;
+    }
+
+    .profile-details-list {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: #ffffff;
+      font-size: 0.88rem;
+    }
+
+    .detail-row:last-child {
+      border-bottom: none;
+    }
+
+    .detail-label {
+      color: var(--muted);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .detail-val {
+      color: var(--primary);
+      font-weight: 700;
+      text-align: right;
+      word-break: break-word;
+    }
+
+    .edit-panel {
+      display: none;
+      border: 1px solid #bfdbfe;
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .edit-panel h3 {
+      font-size: 1.05rem;
+      color: var(--primary);
+      margin-bottom: 12px;
     }
 
     .action-links {
       display: flex;
       gap: 10px;
-      justify-content: center;
+      justify-content: flex-start;
       flex-wrap: wrap;
-      margin-top: 16px;
+      margin-top: 14px;
+    }
+
+    .btn-edit {
+      padding: 10px 16px;
+      border-radius: 9px;
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .btn-edit:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .btn-edit:disabled {
+      background: #94a3b8;
+      opacity: 0.75;
+      cursor: not-allowed;
     }
 
     .btn-secondary {
@@ -366,6 +524,15 @@
       .form-grid {
         grid-template-columns: 1fr;
       }
+
+      .detail-row {
+        flex-direction: column;
+        gap: 3px;
+      }
+
+      .detail-val {
+        text-align: left;
+      }
     }
   </style>
 </head>
@@ -409,23 +576,191 @@
   <main class="container">
     <div class="card">
 
-      <!-- Tampilan Jika Sudah Masuk -->
+      <!-- Tampilan Profil Bergaya Media Sosial Jika Sudah Masuk -->
       <div class="logged-box" id="loggedInView">
-        <h2>Akun Grufind Aktif</h2>
-        <p class="subtitle" style="margin-bottom:6px;">Di halaman publik situs, identitas Anda tampil sebagai ID unik berikut:</p>
-        <div class="id-badge" id="activePublicId">GF-000000</div>
-        <p style="font-size:0.88rem; color:var(--muted);">
-          Nama terdaftar untuk pencairan rekening: <strong id="activeFullName">-</strong>
-        </p>
-        <p style="font-size:0.86rem; color:var(--muted); margin-top:4px;">
-          Lokasi pendaftaran: <strong id="activeLocation">-</strong> &bull; Tanggal lahir: <strong id="activeBirthDate">-</strong>
-        </p>
+        <div class="profile-banner">
+          <div class="profile-identity">
+            <div class="profile-avatar" id="profileAvatar">GF</div>
+            <div>
+              <div class="profile-name" id="activeFullName">-</div>
+              <div class="profile-meta-sub">
+                <span class="id-chip" id="activePublicId">GF-000000</span>
+                <span class="balance-chip" id="activeBalance">Rp0</span>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="btn-edit" id="openEditProfileBtn">Edit Profil</button>
+        </div>
+
+        <div class="profile-bio-box">
+          <strong>Bio / Keterangan Singkat:</strong>
+          <div id="activeBio" style="margin-top:4px; color:var(--muted);">Anggota aktif Grufind.</div>
+        </div>
+
+        <div class="cooldown-note" id="editCooldownNote">
+          Profil dapat diedit kapan saja; setelah disimpan, edit berikutnya baru bisa dilakukan setelah 7 hari.
+        </div>
+
+        <div class="profile-details-list">
+          <div class="detail-row">
+            <span class="detail-label">ID Otomatis Publik</span>
+            <span class="detail-val" id="detailPublicId">-</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Nama Lengkap (Rekening)</span>
+            <span class="detail-val" id="detailFullName">-</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Lokasi Pendaftaran</span>
+            <span class="detail-val" id="activeLocation">-</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Alamat Lengkap</span>
+            <span class="detail-val" id="activeAddress">-</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Tempat &amp; Tanggal Lahir</span>
+            <span class="detail-val" id="activeBirthInfo">-</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Jenis Kelamin</span>
+            <span class="detail-val" id="activeGender">-</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Nomor HP</span>
+            <span class="detail-val" id="activePhone">-</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Email</span>
+            <span class="detail-val" id="activeEmail">-</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Pekerjaan / Minat</span>
+            <span class="detail-val" id="activeOccupation">-</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Terakhir Diedit</span>
+            <span class="detail-val" id="activeLastEdited">-</span>
+          </div>
+        </div>
+
+        <!-- Form Edit Profil (Jeda 7 Hari Setelah Disimpan) -->
+        <form class="edit-panel" id="editProfileForm">
+          <h3>Edit Data Profil</h3>
+          <p class="subtitle" style="margin-bottom:14px;">
+            Setelah menyimpan perubahan, fitur edit akan dikunci selama <strong>7 hari</strong>. Pastikan nama tetap sesuai rekening pencairan.
+          </p>
+
+          <div class="form-grid">
+            <div class="form-group full">
+              <label for="editFullName">Nama Lengkap (Sesuai Rekening Pencairan) *</label>
+              <input type="text" id="editFullName" required />
+            </div>
+
+            <div class="form-group">
+              <label for="editProvince">Provinsi Pendaftaran *</label>
+              <select id="editProvince" required>
+                <option value="">-- Pilih Provinsi --</option>
+                <option value="Aceh">Aceh</option>
+                <option value="Sumatera Utara">Sumatera Utara</option>
+                <option value="Sumatera Barat">Sumatera Barat</option>
+                <option value="Riau">Riau</option>
+                <option value="Kepulauan Riau">Kepulauan Riau</option>
+                <option value="Jambi">Jambi</option>
+                <option value="Sumatera Selatan">Sumatera Selatan</option>
+                <option value="Bangka Belitung">Kepulauan Bangka Belitung</option>
+                <option value="Bengkulu">Bengkulu</option>
+                <option value="Lampung">Lampung</option>
+                <option value="DKI Jakarta">DKI Jakarta</option>
+                <option value="Jawa Barat">Jawa Barat</option>
+                <option value="Jawa Tengah">Jawa Tengah</option>
+                <option value="DI Yogyakarta">DI Yogyakarta</option>
+                <option value="Jawa Timur">Jawa Timur</option>
+                <option value="Banten">Banten</option>
+                <option value="Bali">Bali</option>
+                <option value="Nusa Tenggara Barat">Nusa Tenggara Barat</option>
+                <option value="Nusa Tenggara Timur">Nusa Tenggara Timur</option>
+                <option value="Kalimantan Barat">Kalimantan Barat</option>
+                <option value="Kalimantan Tengah">Kalimantan Tengah</option>
+                <option value="Kalimantan Selatan">Kalimantan Selatan</option>
+                <option value="Kalimantan Timur">Kalimantan Timur</option>
+                <option value="Kalimantan Utara">Kalimantan Utara</option>
+                <option value="Sulawesi Utara">Sulawesi Utara</option>
+                <option value="Sulawesi Tengah">Sulawesi Tengah</option>
+                <option value="Sulawesi Selatan">Sulawesi Selatan</option>
+                <option value="Sulawesi Tenggara">Sulawesi Tenggara</option>
+                <option value="Gorontalo">Gorontalo</option>
+                <option value="Sulawesi Barat">Sulawesi Barat</option>
+                <option value="Maluku">Maluku</option>
+                <option value="Maluku Utara">Maluku Utara</option>
+                <option value="Papua">Papua</option>
+                <option value="Papua Barat">Papua Barat</option>
+                <option value="Papua Selatan">Papua Selatan</option>
+                <option value="Papua Tengah">Papua Tengah</option>
+                <option value="Papua Pegunungan">Papua Pegunungan</option>
+                <option value="Papua Barat Daya">Papua Barat Daya</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="editCity">Kota / Kabupaten Pendaftaran *</label>
+              <input type="text" id="editCity" required />
+            </div>
+
+            <div class="form-group full">
+              <label for="editAddress">Alamat Domisili / Jalan</label>
+              <input type="text" id="editAddress" placeholder="Contoh: Jl. Hang Tuah No. 12" />
+            </div>
+
+            <div class="form-group">
+              <label for="editBirthPlace">Tempat Lahir *</label>
+              <input type="text" id="editBirthPlace" required />
+            </div>
+
+            <div class="form-group">
+              <label for="editBirthDate">Tanggal Lahir *</label>
+              <input type="date" id="editBirthDate" required />
+            </div>
+
+            <div class="form-group">
+              <label for="editGender">Jenis Kelamin *</label>
+              <select id="editGender" required>
+                <option value="">-- Pilih Jenis Kelamin --</option>
+                <option value="Laki-laki">Laki-laki</option>
+                <option value="Perempuan">Perempuan</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="editPhone">Nomor HP Aktif *</label>
+              <input type="tel" id="editPhone" required />
+            </div>
+
+            <div class="form-group full">
+              <label for="editOccupation">Pekerjaan / Minat</label>
+              <input type="text" id="editOccupation" placeholder="Contoh: Wirausaha, Karyawan, Mahasiswa" />
+            </div>
+
+            <div class="form-group full">
+              <label for="editBio">Bio / Keterangan Singkat</label>
+              <textarea id="editBio" placeholder="Tulis bio singkat profil Anda..."></textarea>
+            </div>
+          </div>
+
+          <div class="action-links" style="margin-top:6px;">
+            <button type="submit" class="btn-edit" id="saveEditProfileBtn">Simpan Perubahan (Kunci 7 Hari)</button>
+            <button type="button" class="btn-secondary" id="cancelEditProfileBtn">Batal</button>
+          </div>
+        </form>
 
         <div class="action-links">
           <a href="index.html" class="btn-submit" style="width:auto;">Ke Beranda Iklan</a>
           <a href="dompet.html" class="btn-secondary">Buka Dompet</a>
           <button type="button" class="btn-secondary" id="logoutBtn">Keluar</button>
         </div>
+
+        <div class="alert-box alert-error" id="profileErrorAlert"></div>
+        <div class="alert-box alert-success" id="profileSuccessAlert"></div>
       </div>
 
       <!-- Form Daftar / Masuk -->
@@ -536,16 +871,21 @@
               <label for="password">Kata Sandi (Minimal 6 Karakter) *</label>
               <input type="password" id="password" name="password" minlength="6" placeholder="Buat kata sandi" required />
             </div>
+
+            <div class="form-group full">
+              <label for="bio">Bio / Keterangan Singkat (Opsional)</label>
+              <textarea id="bio" name="bio" placeholder="Contoh: Suka review produk lokal & kampanye menarik"></textarea>
+            </div>
           </div>
 
           <label class="checkbox-row">
             <input type="checkbox" id="agreeBankRule" required />
             <span>
-              Saya memahami dan menyetujui bahwa nama pendaftaran harus sama persis dengan nama pemilik rekening pencairan (jika berbeda maka tidak bisa dicairkan), identitas publik memakai ID otomatis, serta setiap iklan yang sama memiliki jeda 30 hari.
+              Saya memahami dan menyetujui bahwa nama pendaftaran harus sama persis dengan nama pemilik rekening pencairan (jika berbeda maka tidak bisa dicairkan), identitas publik memakai ID otomatis, edit profil memiliki jeda 7 hari setelah disimpan, serta setiap iklan yang sama memiliki jeda 30 hari.
             </span>
           </label>
 
-          <button type="submit" class="btn-submit" id="registerSubmitBtn">Daftar & Terbitkan ID Otomatis</button>
+          <button type="submit" class="btn-submit" id="registerSubmitBtn">Daftar &amp; Terbitkan ID Otomatis</button>
         </form>
 
         <!-- FORM MASUK AKUN -->
@@ -630,6 +970,7 @@
       ref,
       set,
       get,
+      update,
       onValue
     } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js";
 
@@ -648,15 +989,29 @@
     const auth = getAuth(app);
     const db = getDatabase(app);
 
+    const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
+
     const tabRegister = document.getElementById("tabRegister");
     const tabLogin = document.getElementById("tabLogin");
     const registerForm = document.getElementById("registerForm");
     const loginForm = document.getElementById("loginForm");
     const errorAlert = document.getElementById("errorAlert");
     const successAlert = document.getElementById("successAlert");
+    const profileErrorAlert = document.getElementById("profileErrorAlert");
+    const profileSuccessAlert = document.getElementById("profileSuccessAlert");
     const loggedInView = document.getElementById("loggedInView");
     const authFormsView = document.getElementById("authFormsView");
     const totalUsersEl = document.getElementById("totalUsersCount");
+
+    const openEditProfileBtn = document.getElementById("openEditProfileBtn");
+    const editProfileForm = document.getElementById("editProfileForm");
+    const cancelEditProfileBtn = document.getElementById("cancelEditProfileBtn");
+    const saveEditProfileBtn = document.getElementById("saveEditProfileBtn");
+    const editCooldownNote = document.getElementById("editCooldownNote");
+
+    let currentAuthUser = null;
+    let currentProfileData = {};
+    let unsubscribeProfile = null;
 
     // Hitung jumlah pendaftar otomatis di Realtime Database
     onValue(ref(db, "users"), (snap) => {
@@ -680,6 +1035,20 @@
     function clearAlerts() {
       errorAlert.style.display = "none";
       successAlert.style.display = "none";
+      profileErrorAlert.style.display = "none";
+      profileSuccessAlert.style.display = "none";
+    }
+
+    function showProfileError(msg) {
+      profileSuccessAlert.style.display = "none";
+      profileErrorAlert.textContent = msg;
+      profileErrorAlert.style.display = "block";
+    }
+
+    function showProfileSuccess(msg) {
+      profileErrorAlert.style.display = "none";
+      profileSuccessAlert.textContent = msg;
+      profileSuccessAlert.style.display = "block";
     }
 
     tabRegister.addEventListener("click", () => {
@@ -703,27 +1072,208 @@
       return `GF-${randomNum}`;
     }
 
+    function getInitials(name) {
+      const parts = (name || "GF").trim().split(/\s+/).filter(Boolean);
+      if (!parts.length) return "GF";
+      return parts.slice(0, 2).map((p) => p[0].toUpperCase()).join("");
+    }
+
     function formatLocationDisplay(data) {
       const city = data.city || "";
       const prov = data.province || data.region || "";
-      if (city && prov) return `${city}, ${prov}`;
+      if (city && prov && city !== prov) return `${city}, ${prov}`;
       return city || prov || "-";
     }
 
-    onAuthStateChanged(auth, async (user) => {
+    function formatBirthInfo(data) {
+      const place = data.birthPlace || "";
+      const date = data.birthDate || "";
+      let formattedDate = date;
+      if (date) {
+        const d = new Date(date);
+        if (!Number.isNaN(d.getTime())) {
+          formattedDate = d.toLocaleDateString("id-ID", { day: "2-digit", month: "long", year: "numeric" });
+        }
+      }
+      if (place && formattedDate) return `${place}, ${formattedDate}`;
+      return place || formattedDate || "-";
+    }
+
+    function formatTimestamp(ts) {
+      if (!ts) return "Belum pernah diedit";
+      const d = new Date(Number(ts));
+      if (Number.isNaN(d.getTime())) return "-";
+      return d.toLocaleString("id-ID", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    function getRemainingCooldownMs(data) {
+      const lastEdited = Number(data.lastProfileEditedAt || 0);
+      if (!lastEdited) return 0;
+      const elapsed = Date.now() - lastEdited;
+      return elapsed < SEVEN_DAYS_MS ? (SEVEN_DAYS_MS - elapsed) : 0;
+    }
+
+    function formatRemainingDuration(ms) {
+      const totalHours = Math.ceil(ms / (1000 * 60 * 60));
+      const days = Math.floor(totalHours / 24);
+      const hours = totalHours % 24;
+      if (days > 0 && hours > 0) return `${days} hari ${hours} jam`;
+      if (days > 0) return `${days} hari`;
+      return `${Math.max(1, totalHours)} jam`;
+    }
+
+    function renderProfileUI(data, emailFallback = "") {
+      currentProfileData = data || {};
+      const publicId = currentProfileData.public_id || "GF-AKTIF";
+      const fullName = currentProfileData.fullName || emailFallback || "-";
+      const balance = Number(currentProfileData.balance || 0);
+
+      document.getElementById("profileAvatar").textContent = getInitials(fullName);
+      document.getElementById("activePublicId").textContent = publicId;
+      document.getElementById("detailPublicId").textContent = publicId;
+      document.getElementById("activeFullName").textContent = fullName;
+      document.getElementById("detailFullName").textContent = fullName;
+      document.getElementById("activeBalance").textContent = "Rp" + balance.toLocaleString("id-ID");
+      document.getElementById("activeBio").textContent = currentProfileData.bio || "Anggota aktif Grufind.";
+      document.getElementById("activeLocation").textContent = formatLocationDisplay(currentProfileData);
+      document.getElementById("activeAddress").textContent = currentProfileData.address || "-";
+      document.getElementById("activeBirthInfo").textContent = formatBirthInfo(currentProfileData);
+      document.getElementById("activeGender").textContent = currentProfileData.gender || "-";
+      document.getElementById("activePhone").textContent = currentProfileData.phone || "-";
+      document.getElementById("activeEmail").textContent = currentProfileData.email || emailFallback || "-";
+      document.getElementById("activeOccupation").textContent = currentProfileData.occupation || "-";
+      document.getElementById("activeLastEdited").textContent = formatTimestamp(currentProfileData.lastProfileEditedAt);
+
+      const remMs = getRemainingCooldownMs(currentProfileData);
+      if (remMs > 0) {
+        const waitText = formatRemainingDuration(remMs);
+        openEditProfileBtn.disabled = true;
+        editProfileForm.style.display = "none";
+        editCooldownNote.className = "cooldown-note locked";
+        editCooldownNote.textContent = `Edit profil sedang terkunci: baru bisa diedit kembali setelah 7 hari (sisa waktu sekitar ${waitText}).`;
+      } else {
+        openEditProfileBtn.disabled = false;
+        editCooldownNote.className = "cooldown-note";
+        editCooldownNote.textContent = "Profil dapat diedit saat ini. Setelah disimpan, edit berikutnya baru bisa dilakukan setelah 7 hari.";
+      }
+    }
+
+    openEditProfileBtn.addEventListener("click", () => {
+      profileErrorAlert.style.display = "none";
+      profileSuccessAlert.style.display = "none";
+
+      const remMs = getRemainingCooldownMs(currentProfileData);
+      if (remMs > 0) {
+        showProfileError(`Profil baru bisa diedit kembali setelah 7 hari (sisa waktu sekitar ${formatRemainingDuration(remMs)}).`);
+        return;
+      }
+
+      document.getElementById("editFullName").value = currentProfileData.fullName || "";
+      document.getElementById("editProvince").value = currentProfileData.province || currentProfileData.region || "";
+      document.getElementById("editCity").value = currentProfileData.city || "";
+      document.getElementById("editAddress").value = currentProfileData.address || "";
+      document.getElementById("editBirthPlace").value = currentProfileData.birthPlace || "";
+      document.getElementById("editBirthDate").value = currentProfileData.birthDate || "";
+      document.getElementById("editGender").value = currentProfileData.gender || "";
+      document.getElementById("editPhone").value = currentProfileData.phone || "";
+      document.getElementById("editOccupation").value = currentProfileData.occupation || "";
+      document.getElementById("editBio").value = currentProfileData.bio || "";
+
+      editProfileForm.style.display = "block";
+    });
+
+    cancelEditProfileBtn.addEventListener("click", () => {
+      editProfileForm.style.display = "none";
+    });
+
+    editProfileForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      profileErrorAlert.style.display = "none";
+      profileSuccessAlert.style.display = "none";
+
+      if (!currentAuthUser) {
+        showProfileError("Sesi akun tidak ditemukan. Silakan masuk kembali.");
+        return;
+      }
+
+      const freshSnap = await get(ref(db, `users/${currentAuthUser.uid}`));
+      const freshData = freshSnap.exists() ? freshSnap.val() : currentProfileData;
+      const remMs = getRemainingCooldownMs(freshData);
+      if (remMs > 0) {
+        showProfileError(`Profil baru bisa diedit kembali setelah 7 hari (sisa waktu sekitar ${formatRemainingDuration(remMs)}).`);
+        editProfileForm.style.display = "none";
+        return;
+      }
+
+      const fullName = document.getElementById("editFullName").value.trim();
+      const province = document.getElementById("editProvince").value;
+      const city = document.getElementById("editCity").value.trim();
+      const address = document.getElementById("editAddress").value.trim();
+      const birthPlace = document.getElementById("editBirthPlace").value.trim();
+      const birthDate = document.getElementById("editBirthDate").value;
+      const gender = document.getElementById("editGender").value;
+      const phone = document.getElementById("editPhone").value.trim();
+      const occupation = document.getElementById("editOccupation").value.trim();
+      const bio = document.getElementById("editBio").value.trim();
+      const locationLabel = city && province ? `${city}, ${province}` : (city || province);
+
+      saveEditProfileBtn.disabled = true;
+      saveEditProfileBtn.textContent = "Menyimpan...";
+
+      try {
+        const now = Date.now();
+        await update(ref(db, `users/${currentAuthUser.uid}`), {
+          fullName,
+          province,
+          city,
+          region: province,
+          location: locationLabel,
+          address,
+          birthPlace,
+          birthDate,
+          gender,
+          phone,
+          occupation,
+          bio,
+          lastProfileEditedAt: now
+        });
+
+        editProfileForm.style.display = "none";
+        showProfileSuccess("Profil berhasil diperbarui. Edit berikutnya baru dapat dilakukan setelah 7 hari.");
+      } catch (err) {
+        showProfileError("Gagal menyimpan profil: " + err.message);
+      } finally {
+        saveEditProfileBtn.disabled = false;
+        saveEditProfileBtn.textContent = "Simpan Perubahan (Kunci 7 Hari)";
+      }
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      if (typeof unsubscribeProfile === "function") {
+        unsubscribeProfile();
+        unsubscribeProfile = null;
+      }
+      currentAuthUser = user;
       const authLabel = document.getElementById("navAuthLabel");
+
       if (user) {
         if (authLabel) authLabel.textContent = "Akun";
-        const snap = await get(ref(db, `users/${user.uid}`));
-        const data = snap.exists() ? snap.val() : {};
-        document.getElementById("activePublicId").textContent = data.public_id || "GF-AKTIF";
-        document.getElementById("activeFullName").textContent = data.fullName || user.email;
-        document.getElementById("activeLocation").textContent = formatLocationDisplay(data);
-        document.getElementById("activeBirthDate").textContent = data.birthDate || "-";
         authFormsView.style.display = "none";
         loggedInView.style.display = "block";
+
+        unsubscribeProfile = onValue(ref(db, `users/${user.uid}`), (snap) => {
+          renderProfileUI(snap.exists() ? snap.val() : {}, user.email);
+        });
       } else {
         if (authLabel) authLabel.textContent = "Masuk";
+        currentProfileData = {};
+        editProfileForm.style.display = "none";
         loggedInView.style.display = "none";
         authFormsView.style.display = "block";
       }
@@ -746,6 +1296,7 @@
       const phone = document.getElementById("phone").value.trim();
       const email = document.getElementById("email").value.trim();
       const password = document.getElementById("password").value;
+      const bio = document.getElementById("bio").value.trim();
       const locationLabel = city && province ? `${city}, ${province}` : (city || province);
 
       try {
@@ -762,17 +1313,16 @@
           city: city,
           region: province,
           location: locationLabel,
+          address: "",
           gender: gender,
           phone: phone,
           email: email,
+          occupation: "",
+          bio: bio,
           balance: 0,
           createdAt: Date.now()
         });
 
-        document.getElementById("activePublicId").textContent = publicId;
-        document.getElementById("activeFullName").textContent = fullName;
-        document.getElementById("activeLocation").textContent = locationLabel;
-        document.getElementById("activeBirthDate").textContent = birthDate;
         authFormsView.style.display = "none";
         loggedInView.style.display = "block";
         showSuccess(`Pendaftaran berhasil. ID Otomatis Anda adalah ${publicId}.`);
