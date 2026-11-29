@@ -717,18 +717,19 @@
     } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 
     // GANTI DENGAN KONFIGURASI FIREBASE PROJECT KHUSUS GRUFIND
-    const firebaseConfig = {
-      apiKey: "ISI_API_KEY_GRUFIND",
-      authDomain: "ISI_AUTH_DOMAIN_GRUFIND.firebaseapp.com",
-      projectId: "ISI_PROJECT_ID_GRUFIND",
-      storageBucket: "ISI_STORAGE_BUCKET_GRUFIND.firebasestorage.app",
-      messagingSenderId: "ISI_MESSAGING_SENDER_ID",
-      appId: "ISI_APP_ID_GRUFIND"
-    };
+   const firebaseConfig = {
+  apiKey: "AIzaSyD13fEQ4PL5Kj0gs-DjSZHCkVsOvqPG9dA",
+  authDomain: "grufind.firebaseapp.com",
+  projectId: "grufind",
+  storageBucket: "grufind.firebasestorage.app",
+  messagingSenderId: "132901361475",
+  appId: "1:132901361475:web:64920853ce136fec2dc1f6",
+  measurementId: "G-XCXR1SJB62"
+};
 
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-    const auth = getAuth(app);
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
 
     /* =========================================================
        1. SLIDER 3 SLOT IKLAN SPESIAL PALING ATAS
