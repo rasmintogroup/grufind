@@ -417,6 +417,9 @@
         <p style="font-size:0.88rem; color:var(--muted);">
           Nama terdaftar untuk pencairan rekening: <strong id="activeFullName">-</strong>
         </p>
+        <p style="font-size:0.86rem; color:var(--muted); margin-top:4px;">
+          Lokasi pendaftaran: <strong id="activeLocation">-</strong> &bull; Tanggal lahir: <strong id="activeBirthDate">-</strong>
+        </p>
 
         <div class="action-links">
           <a href="index.html" class="btn-submit" style="width:auto;">Ke Beranda Iklan</a>
@@ -458,6 +461,56 @@
             <div class="form-group">
               <label for="birthDate">Tanggal Lahir *</label>
               <input type="date" id="birthDate" name="birthDate" required />
+            </div>
+
+            <div class="form-group">
+              <label for="regProvince">Provinsi Pendaftaran *</label>
+              <select id="regProvince" name="regProvince" required>
+                <option value="">-- Pilih Provinsi --</option>
+                <option value="Aceh">Aceh</option>
+                <option value="Sumatera Utara">Sumatera Utara</option>
+                <option value="Sumatera Barat">Sumatera Barat</option>
+                <option value="Riau">Riau</option>
+                <option value="Kepulauan Riau">Kepulauan Riau</option>
+                <option value="Jambi">Jambi</option>
+                <option value="Sumatera Selatan">Sumatera Selatan</option>
+                <option value="Bangka Belitung">Kepulauan Bangka Belitung</option>
+                <option value="Bengkulu">Bengkulu</option>
+                <option value="Lampung">Lampung</option>
+                <option value="DKI Jakarta">DKI Jakarta</option>
+                <option value="Jawa Barat">Jawa Barat</option>
+                <option value="Jawa Tengah">Jawa Tengah</option>
+                <option value="DI Yogyakarta">DI Yogyakarta</option>
+                <option value="Jawa Timur">Jawa Timur</option>
+                <option value="Banten">Banten</option>
+                <option value="Bali">Bali</option>
+                <option value="Nusa Tenggara Barat">Nusa Tenggara Barat</option>
+                <option value="Nusa Tenggara Timur">Nusa Tenggara Timur</option>
+                <option value="Kalimantan Barat">Kalimantan Barat</option>
+                <option value="Kalimantan Tengah">Kalimantan Tengah</option>
+                <option value="Kalimantan Selatan">Kalimantan Selatan</option>
+                <option value="Kalimantan Timur">Kalimantan Timur</option>
+                <option value="Kalimantan Utara">Kalimantan Utara</option>
+                <option value="Sulawesi Utara">Sulawesi Utara</option>
+                <option value="Sulawesi Tengah">Sulawesi Tengah</option>
+                <option value="Sulawesi Selatan">Sulawesi Selatan</option>
+                <option value="Sulawesi Tenggara">Sulawesi Tenggara</option>
+                <option value="Gorontalo">Gorontalo</option>
+                <option value="Sulawesi Barat">Sulawesi Barat</option>
+                <option value="Maluku">Maluku</option>
+                <option value="Maluku Utara">Maluku Utara</option>
+                <option value="Papua">Papua</option>
+                <option value="Papua Barat">Papua Barat</option>
+                <option value="Papua Selatan">Papua Selatan</option>
+                <option value="Papua Tengah">Papua Tengah</option>
+                <option value="Papua Pegunungan">Papua Pegunungan</option>
+                <option value="Papua Barat Daya">Papua Barat Daya</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="regCity">Kota / Kabupaten Pendaftaran *</label>
+              <input type="text" id="regCity" name="regCity" placeholder="Contoh: Tanjung Pinang" required />
             </div>
 
             <div class="form-group">
@@ -650,6 +703,13 @@
       return `GF-${randomNum}`;
     }
 
+    function formatLocationDisplay(data) {
+      const city = data.city || "";
+      const prov = data.province || data.region || "";
+      if (city && prov) return `${city}, ${prov}`;
+      return city || prov || "-";
+    }
+
     onAuthStateChanged(auth, async (user) => {
       const authLabel = document.getElementById("navAuthLabel");
       if (user) {
@@ -658,6 +718,8 @@
         const data = snap.exists() ? snap.val() : {};
         document.getElementById("activePublicId").textContent = data.public_id || "GF-AKTIF";
         document.getElementById("activeFullName").textContent = data.fullName || user.email;
+        document.getElementById("activeLocation").textContent = formatLocationDisplay(data);
+        document.getElementById("activeBirthDate").textContent = data.birthDate || "-";
         authFormsView.style.display = "none";
         loggedInView.style.display = "block";
       } else {
@@ -678,10 +740,13 @@
       const fullName = document.getElementById("fullName").value.trim();
       const birthPlace = document.getElementById("birthPlace").value.trim();
       const birthDate = document.getElementById("birthDate").value;
+      const province = document.getElementById("regProvince").value;
+      const city = document.getElementById("regCity").value.trim();
       const gender = document.getElementById("gender").value;
       const phone = document.getElementById("phone").value.trim();
       const email = document.getElementById("email").value.trim();
       const password = document.getElementById("password").value;
+      const locationLabel = city && province ? `${city}, ${province}` : (city || province);
 
       try {
         const cred = await createUserWithEmailAndPassword(auth, email, password);
@@ -693,6 +758,10 @@
           fullName: fullName,
           birthPlace: birthPlace,
           birthDate: birthDate,
+          province: province,
+          city: city,
+          region: province,
+          location: locationLabel,
           gender: gender,
           phone: phone,
           email: email,
@@ -702,6 +771,8 @@
 
         document.getElementById("activePublicId").textContent = publicId;
         document.getElementById("activeFullName").textContent = fullName;
+        document.getElementById("activeLocation").textContent = locationLabel;
+        document.getElementById("activeBirthDate").textContent = birthDate;
         authFormsView.style.display = "none";
         loggedInView.style.display = "block";
         showSuccess(`Pendaftaran berhasil. ID Otomatis Anda adalah ${publicId}.`);
