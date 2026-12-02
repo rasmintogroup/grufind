@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dompet & Pencairan — Grufind</title>
+  <title>Dompet &amp; Pencairan — Grufind</title>
   <meta name="description" content="Dompet dan pencairan saldo Grufind — Setiap Detik Terukur, Setiap Like Bernilai." />
+  <link rel="icon" type="image/png" href="logo-grufind.png" />
+  <link rel="apple-touch-icon" href="logo-grufind.png" />
   <style>
     :root {
       --bg: #f8fafc;
@@ -13,8 +15,6 @@
       --accent: #2563eb;
       --accent-hover: #1d4ed8;
       --success: #059669;
-      --gold-soft: #fffbeb;
-      --gold-border: #fde68a;
       --warning-bg: #fffbeb;
       --warning-border: #fde68a;
       --warning-text: #92400e;
@@ -67,16 +67,13 @@
       gap: 11px;
     }
 
-    .gold-like-icon {
+    .brand-logo {
       width: 44px;
       height: 44px;
-      border-radius: 12px;
-      background: linear-gradient(145deg, var(--gold-soft) 0%, #fef3c7 100%);
-      border: 1px solid var(--gold-border);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 3px 10px rgba(180, 83, 9, 0.14);
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: #ffffff;
       flex-shrink: 0;
     }
 
@@ -298,13 +295,18 @@
       white-space: nowrap;
     }
 
+    .status-pill.valid {
+      background: #ecfdf5;
+      color: var(--success);
+    }
+
     .empty-msg {
       font-size: 0.88rem;
       color: var(--muted);
       margin-top: 10px;
     }
 
-    /* Navigasi Ikon di Bawah Layar (Seragam dengan index.html) */
+    /* Navigasi Ikon di Bawah Layar */
     .bottom-nav {
       position: fixed;
       left: 0;
@@ -353,20 +355,7 @@
   <header>
     <div class="nav-container">
       <div class="brand-row">
-        <span class="gold-like-icon" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
-            <path d="M14 2L15.3 5.1L18.4 6.4L15.3 7.7L14 10.8L12.7 7.7L9.6 6.4L12.7 5.1L14 2Z" fill="#b45309" />
-            <path d="M8.5 13.5H11.2L13.5 7.8C14.1 6.4 16.2 6.8 16.2 8.4V12.2H20.8C22.2 12.2 23.2 13.5 22.9 14.9L21.6 21.1C21.3 22.4 20.2 23.3 18.8 23.3H8.5V13.5Z" fill="url(#grufindGoldGrad)" stroke="#92400e" stroke-width="1.3" stroke-linejoin="round" />
-            <rect x="4.5" y="12.8" width="4" height="11.2" rx="1.6" fill="#f59e0b" stroke="#92400e" stroke-width="1.2" />
-            <defs>
-              <linearGradient id="grufindGoldGrad" x1="8.5" y1="7" x2="22.5" y2="23.3" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#fde047" />
-                <stop offset="55%" stop-color="#f59e0b" />
-                <stop offset="100%" stop-color="#b45309" />
-              </linearGradient>
-            </defs>
-          </svg>
-        </span>
+        <img src="logo-grufind.png" alt="Logo Grufind" class="brand-logo" />
         <div class="brand">
           <a href="index.html" class="brand-title">Grufind</a>
           <span class="brand-tagline">Setiap Detik Terukur, Setiap Like Bernilai.</span>
@@ -392,7 +381,7 @@
         <span class="label-muted">Saldo Akun</span>
         <div class="balance-big" id="walletBalance">Rp0</div>
         <div style="font-size:0.8rem; color:var(--muted); margin-top:4px;">
-          Bertambah otomatis Rp120 setiap like valid (Rp80 ke admin).
+          Terakumulasi otomatis dari interaksi Like yang tervalidasi.
         </div>
       </div>
 
@@ -464,7 +453,7 @@
 
         <hr style="border:none; border-top:1px solid var(--border); margin:20px 0;" />
 
-        <h2 style="font-size:1.2rem; color:var(--primary);">Riwayat Like & Durasi (Jeda 30 Hari)</h2>
+        <h2 style="font-size:1.2rem; color:var(--primary);">Riwayat Like &amp; Durasi (Jeda 3 Bulan)</h2>
         <div class="list-stack" id="interactionsList">
           <div class="empty-msg">Belum ada riwayat interaksi like tercatat.</div>
         </div>
@@ -474,7 +463,7 @@
 
   </main>
 
-  <!-- Navigasi Ikon di Bawah Layar (Seperti Aplikasi HP) -->
+  <!-- Navigasi Ikon di Bawah Layar -->
   <nav class="bottom-nav" aria-label="Menu Aplikasi">
     <a href="index.html" title="Beranda">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -582,7 +571,6 @@
       }
     }
 
-    // Hitung jumlah pendaftar otomatis
     onValue(ref(db, "users"), (snap) => {
       const val = snap.val();
       const count = val ? Object.keys(val).length : 0;
@@ -696,9 +684,9 @@
           <div class="history-item">
             <div>
               Postingan: <strong>${it.campaignId || "-"}</strong>
-              <div style="font-size:0.78rem; color:var(--muted);">Durasi tercatat: ${it.spentSeconds || it.lastSecondsSpent || 5} detik &bull; Jeda 30 hari aktif</div>
+              <div style="font-size:0.78rem; color:var(--muted);">Durasi tercatat: ${it.spentSeconds || it.lastSecondsSpent || 5} detik &bull; Jeda 3 bulan aktif</div>
             </div>
-            <span class="status-pill">+Rp120</span>
+            <span class="status-pill valid">Tercatat</span>
           </div>
         `).join("");
       });
