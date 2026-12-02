@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pasang Iklan — Grufind</title>
   <meta name="description" content="Pasang iklan di Grufind — Setiap Detik Terukur, Setiap Like Bernilai." />
+  <link rel="icon" type="image/png" href="logo-grufind.png" />
+  <link rel="apple-touch-icon" href="logo-grufind.png" />
   <style>
     :root {
       --bg: #f8fafc;
@@ -13,8 +15,6 @@
       --accent: #2563eb;
       --accent-hover: #1d4ed8;
       --success: #059669;
-      --gold-soft: #fffbeb;
-      --gold-border: #fde68a;
       --warning-bg: #fffbeb;
       --warning-border: #fde68a;
       --warning-text: #92400e;
@@ -70,16 +70,13 @@
       gap: 11px;
     }
 
-    .gold-like-icon {
+    .brand-logo {
       width: 44px;
       height: 44px;
-      border-radius: 12px;
-      background: linear-gradient(145deg, var(--gold-soft) 0%, #fef3c7 100%);
-      border: 1px solid var(--gold-border);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 3px 10px rgba(180, 83, 9, 0.14);
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: #ffffff;
       flex-shrink: 0;
     }
 
@@ -153,6 +150,26 @@
       grid-template-columns: 1.15fr 1fr;
       gap: 20px;
       align-items: start;
+    }
+
+    .form-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .btn-cancel-edit {
+      background: #f1f5f9;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
     }
 
     .form-group {
@@ -355,6 +372,11 @@
       color: #166534;
     }
 
+    .tag.finished {
+      background: #e2e8f0;
+      color: #334155;
+    }
+
     .campaign-thumbs {
       display: flex;
       gap: 8px;
@@ -392,13 +414,46 @@
       color: var(--primary);
     }
 
+    .campaign-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .btn-action {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-edit {
+      background: #eff6ff;
+      color: var(--accent);
+      border: 1px solid #bfdbfe;
+    }
+
+    .btn-delete {
+      background: #fef2f2;
+      color: var(--danger-text);
+      border: 1px solid #fecaca;
+    }
+
+    .btn-continue {
+      background: var(--success);
+      color: #ffffff;
+    }
+
     .empty-state {
       font-size: 0.88rem;
       color: var(--muted);
       padding: 12px 0;
     }
 
-    /* Navigasi Ikon di Bawah Layar (Seragam dengan index.html) */
+    /* Navigasi Ikon di Bawah Layar */
     .bottom-nav {
       position: fixed;
       left: 0;
@@ -448,20 +503,7 @@
   <header>
     <div class="nav-container">
       <div class="brand-row">
-        <span class="gold-like-icon" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
-            <path d="M14 2L15.3 5.1L18.4 6.4L15.3 7.7L14 10.8L12.7 7.7L9.6 6.4L12.7 5.1L14 2Z" fill="#b45309" />
-            <path d="M8.5 13.5H11.2L13.5 7.8C14.1 6.4 16.2 6.8 16.2 8.4V12.2H20.8C22.2 12.2 23.2 13.5 22.9 14.9L21.6 21.1C21.3 22.4 20.2 23.3 18.8 23.3H8.5V13.5Z" fill="url(#grufindGoldGrad)" stroke="#92400e" stroke-width="1.3" stroke-linejoin="round" />
-            <rect x="4.5" y="12.8" width="4" height="11.2" rx="1.6" fill="#f59e0b" stroke="#92400e" stroke-width="1.2" />
-            <defs>
-              <linearGradient id="grufindGoldGrad" x1="8.5" y1="7" x2="22.5" y2="23.3" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#fde047" />
-                <stop offset="55%" stop-color="#f59e0b" />
-                <stop offset="100%" stop-color="#b45309" />
-              </linearGradient>
-            </defs>
-          </svg>
-        </span>
+        <img src="logo-grufind.png" alt="Logo Grufind" class="brand-logo" />
         <div class="brand">
           <a href="index.html" class="brand-title">Grufind</a>
           <span class="brand-tagline">Setiap Detik Terukur, Setiap Like Bernilai.</span>
@@ -490,9 +532,12 @@
 
     <div class="main-grid">
 
-      <!-- Form Buat Postingan Iklaner -->
-      <section class="card">
-        <h2 style="font-size:1.18rem; color:var(--primary); margin-bottom:14px;">Form Iklan Baru</h2>
+      <!-- Form Buat / Edit / Lanjutkan Iklan -->
+      <section class="card" id="formSection">
+        <div class="form-header-bar">
+          <h2 id="formHeading" style="font-size:1.18rem; color:var(--primary); margin:0;">Form Iklan Baru</h2>
+          <button type="button" class="btn-cancel-edit" id="cancelEditBtn">Batal Edit</button>
+        </div>
 
         <form id="campaignForm">
           <div class="form-group">
@@ -512,7 +557,6 @@
             <div class="photo-preview-grid" id="photoPreviewGrid"></div>
           </div>
 
-          <!-- Provinsi lalu tepat di bawahnya Kota Spesifik -->
           <div class="form-group">
             <label for="targetProvince">Target Lokasi (Provinsi) *</label>
             <select id="targetProvince" required>
@@ -596,7 +640,7 @@
           </div>
 
           <div class="verify-notice">
-            <strong>Menunggu Verifikasi Admin:</strong> Iklan tidak langsung aktif saat dikirim; akan aktif setelah pembayaran deposit diverifikasi oleh admin.
+            <strong>Aturan Verifikasi &amp; Kampanye:</strong> Iklan dapat diedit/dihapus sebelum diverifikasi. Setelah diverifikasi aktif, iklan tidak bisa diedit atau dihapus. Jika kampanye selesai dan habis kuotanya, Anda dapat melanjutkan kampanye dan mengeditnya untuk promosi berikutnya.
           </div>
 
           <button type="submit" class="btn-submit" id="publishAdBtn">Kirim Iklan (Menunggu Verifikasi)</button>
@@ -621,7 +665,7 @@
     </div>
   </main>
 
-  <!-- Navigasi Ikon di Bawah Layar (Seperti Aplikasi HP) -->
+  <!-- Navigasi Ikon di Bawah Layar -->
   <nav class="bottom-nav" aria-label="Menu Aplikasi">
     <a href="index.html" title="Beranda">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -671,6 +715,8 @@
       ref,
       push,
       set,
+      update,
+      remove,
       onValue
     } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js";
     import {
@@ -694,10 +740,15 @@
     const auth = getAuth(app);
 
     let currentUser = null;
+    let latestCampaigns = [];
+    let editingCampaignId = null;
+    let continuingCampaignId = null;
+
     onAuthStateChanged(auth, (user) => {
       currentUser = user;
       const authLabel = document.getElementById("navAuthLabel");
       if (authLabel) authLabel.textContent = user ? "Akun" : "Masuk";
+      renderCampaignsList(latestCampaigns);
     });
 
     // Hitung jumlah pendaftar otomatis
@@ -723,7 +774,7 @@
     budgetInput.addEventListener("input", updateBudgetPreview);
     updateBudgetPreview();
 
-    // Kompresi gambar otomatis di sisi pengguna tanpa memotong gambar (proporsi tetap terjaga)
+    // Kompresi gambar otomatis tanpa memotong gambar
     const adPhotosInput = document.getElementById("adPhotos");
     const photoPreviewGrid = document.getElementById("photoPreviewGrid");
     let compressedPhotos = [];
@@ -783,9 +834,9 @@
 
       photoPreviewGrid.innerHTML = compressedPhotos.map((item, idx) => `
         <div class="photo-thumb-card">
-          <img src="${item.dataUrl}" alt="${item.name}" />
+          <img src="${item.dataUrl}" alt="${item.name || "Foto iklan"}" />
           <div class="photo-meta-row">
-            <span>~${item.approxKb} KB</span>
+            <span>~${item.approxKb || 50} KB</span>
             <button type="button" class="btn-remove-photo" onclick="window.removePhoto(${idx})">Hapus</button>
           </div>
         </div>
@@ -799,6 +850,10 @@
 
     const errorBox = document.getElementById("errorBox");
     const successBox = document.getElementById("successBox");
+    const formHeading = document.getElementById("formHeading");
+    const cancelEditBtn = document.getElementById("cancelEditBtn");
+    const publishAdBtn = document.getElementById("publishAdBtn");
+    const campaignForm = document.getElementById("campaignForm");
 
     function showError(msg) {
       successBox.style.display = "none";
@@ -810,6 +865,95 @@
       errorBox.style.display = "none";
       successBox.textContent = msg;
       successBox.style.display = "block";
+    }
+
+    function resetFormMode() {
+      editingCampaignId = null;
+      continuingCampaignId = null;
+      campaignForm.reset();
+      compressedPhotos = [];
+      renderPhotoPreviews();
+      budgetInput.value = "20000";
+      updateBudgetPreview();
+      formHeading.textContent = "Form Iklan Baru";
+      cancelEditBtn.style.display = "none";
+      publishAdBtn.textContent = "Kirim Iklan (Menunggu Verifikasi)";
+    }
+
+    cancelEditBtn.addEventListener("click", () => {
+      resetFormMode();
+      errorBox.style.display = "none";
+      successBox.style.display = "none";
+    });
+
+    function getAdStateInfo(ad) {
+      const budget = Number(ad.budget || 0);
+      const quota = Number(ad.quota || (budget > 0 ? Math.floor(budget / 200) : 0));
+      const likes = Number(ad.totalLikes || 0);
+      const isQuotaExhausted = quota > 0 && likes >= quota;
+      const isFinishedStatus = ad.status === "Selesai" || ad.status === "Habis Kuota" || isQuotaExhausted;
+      const isVerifiedActive = !isFinishedStatus && (ad.isActive === true || ad.status === "Aktif");
+
+      if (isFinishedStatus) {
+        return {
+          key: "finished",
+          label: "Selesai / Habis Kuota",
+          badgeClass: "tag finished"
+        };
+      }
+      if (isVerifiedActive) {
+        return {
+          key: "active",
+          label: "Aktif",
+          badgeClass: "tag active"
+        };
+      }
+      return {
+        key: "pending",
+        label: ad.status || "Menunggu Verifikasi",
+        badgeClass: "tag pending"
+      };
+    }
+
+    function extractValidPhotos(ad) {
+      const raw = Array.isArray(ad.photos)
+        ? ad.photos
+        : (ad.photos && typeof ad.photos === "object" ? Object.values(ad.photos) : []);
+      return raw.filter((src) => typeof src === "string" && (src.startsWith("data:image/") || src.startsWith("http")));
+    }
+
+    function populateFormFromAd(ad, mode) {
+      editingCampaignId = mode === "edit" ? ad.id : null;
+      continuingCampaignId = mode === "continue" ? ad.id : null;
+
+      document.getElementById("adTitle").value = ad.title || "";
+      document.getElementById("adDescription").value = ad.description || "";
+      document.getElementById("targetProvince").value = ad.targetProvince || ad.targetRegion || "Nasional";
+      document.getElementById("targetCity").value = ad.targetCity || "";
+      document.getElementById("targetGender").value = ad.targetGender || "Semua";
+      document.getElementById("targetAge").value = ad.targetAge || "Semua Usia";
+      budgetInput.value = String(Math.max(20000, Number(ad.budget || 20000)));
+      updateBudgetPreview();
+
+      compressedPhotos = extractValidPhotos(ad).map((src, idx) => ({
+        name: `Foto ${idx + 1}`,
+        dataUrl: src,
+        approxKb: Math.max(1, Math.round((src.length * 3) / 4 / 1024))
+      }));
+      renderPhotoPreviews();
+
+      cancelEditBtn.style.display = "inline-block";
+      if (mode === "continue") {
+        formHeading.textContent = "Lanjutkan & Edit Kampanye";
+        publishAdBtn.textContent = "Ajukan Lanjutan Kampanye (Menunggu Verifikasi)";
+      } else {
+        formHeading.textContent = "Edit Iklan (Belum Diverifikasi)";
+        publishAdBtn.textContent = "Simpan Perubahan Iklan";
+      }
+
+      errorBox.style.display = "none";
+      successBox.style.display = "none";
+      document.getElementById("formSection").scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
     adPhotosInput.addEventListener("change", async (e) => {
@@ -843,17 +987,13 @@
       }
     });
 
-    // Kirim iklan ke Realtime Database dengan status Menunggu Verifikasi (tidak langsung aktif)
-    const campaignForm = document.getElementById("campaignForm");
-    const publishAdBtn = document.getElementById("publishAdBtn");
-
     campaignForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       errorBox.style.display = "none";
       successBox.style.display = "none";
 
       if (!currentUser) {
-        showError("Silakan daftar atau masuk terlebih dahulu untuk mengajukan iklan.");
+        showError("Silakan daftar atau masuk terlebih dahulu untuk mengajukan atau mengubah iklan.");
         return;
       }
 
@@ -876,66 +1016,90 @@
       }
 
       publishAdBtn.disabled = true;
-      publishAdBtn.textContent = "Mengirim...";
+      publishAdBtn.textContent = "Menyimpan...";
 
       try {
         const photosToSave = compressedPhotos
           .map((p) => p.dataUrl)
           .filter((src) => typeof src === "string" && (src.startsWith("data:image/") || src.startsWith("http")));
+        const quota = Math.floor(budget / 200);
 
-        const newRef = push(ref(db, "campaigns"));
-        await set(newRef, {
-          advertiserId: currentUser.uid,
-          title,
-          description,
-          photos: photosToSave,
-          targetProvince,
-          targetRegion: targetProvince,
-          targetCity,
-          targetGender,
-          targetAge,
-          budget,
-          status: "Menunggu Verifikasi",
-          isActive: false,
-          totalLikes: 0,
-          totalSecondsSpent: 0,
-          createdAt: Date.now()
-        });
+        if (editingCampaignId) {
+          const existing = latestCampaigns.find((c) => c.id === editingCampaignId);
+          if (!existing) {
+            throw new Error("Data iklan tidak ditemukan.");
+          }
+          const stateInfo = getAdStateInfo(existing);
+          if (stateInfo.key === "active") {
+            throw new Error("Iklan yang sudah diverifikasi aktif tidak dapat diedit.");
+          }
 
-        campaignForm.reset();
-        compressedPhotos = [];
-        renderPhotoPreviews();
-        budgetInput.value = "20000";
-        updateBudgetPreview();
-        showSuccess("Iklan berhasil dikirim dengan status Menunggu Verifikasi. Iklan akan aktif setelah deposit diverifikasi admin.");
+          const payload = {
+            title,
+            description,
+            photos: photosToSave,
+            targetProvince,
+            targetRegion: targetProvince,
+            targetCity,
+            targetGender,
+            targetAge,
+            budget,
+            quota,
+            status: "Menunggu Verifikasi",
+            isActive: false,
+            updatedAt: Date.now()
+          };
+
+          if (stateInfo.key === "finished") {
+            payload.totalLikes = 0;
+            payload.totalSecondsSpent = 0;
+          }
+
+          await update(ref(db, `campaigns/${editingCampaignId}`), payload);
+          resetFormMode();
+          showSuccess("Iklan berhasil diperbarui dan menunggu verifikasi admin.");
+        } else {
+          const newRef = push(ref(db, "campaigns"));
+          await set(newRef, {
+            advertiserId: currentUser.uid,
+            continuedFrom: continuingCampaignId || null,
+            title,
+            description,
+            photos: photosToSave,
+            targetProvince,
+            targetRegion: targetProvince,
+            targetCity,
+            targetGender,
+            targetAge,
+            budget,
+            quota,
+            status: "Menunggu Verifikasi",
+            isActive: false,
+            totalLikes: 0,
+            totalSecondsSpent: 0,
+            createdAt: Date.now()
+          });
+
+          resetFormMode();
+          showSuccess("Kampanye iklan berhasil dikirim dengan status Menunggu Verifikasi.");
+        }
       } catch (err) {
-        showError("Gagal mengirim iklan: " + err.message);
+        showError("Gagal menyimpan iklan: " + err.message);
       } finally {
         publishAdBtn.disabled = false;
-        publishAdBtn.textContent = "Kirim Iklan (Menunggu Verifikasi)";
+        if (!editingCampaignId && !continuingCampaignId) {
+          publishAdBtn.textContent = "Kirim Iklan (Menunggu Verifikasi)";
+        }
       }
     });
 
-    function extractValidPhotos(ad) {
-      const raw = Array.isArray(ad.photos)
-        ? ad.photos
-        : (ad.photos && typeof ad.photos === "object" ? Object.values(ad.photos) : []);
-      return raw.filter((src) => typeof src === "string" && (src.startsWith("data:image/") || src.startsWith("http")));
-    }
-
-    // Tampilkan laporan iklan
     const reportsContainer = document.getElementById("reportsContainer");
 
-    onValue(ref(db, "campaigns"), (snap) => {
-      const raw = snap.val();
-      if (!raw) {
+    function renderCampaignsList(list) {
+      if (!list.length) {
         reportsContainer.innerHTML = `<div class="empty-state">Belum ada iklan yang tercatat.</div>`;
         return;
       }
-
-      const list = Object.entries(raw)
-        .map(([id, data]) => ({ id, ...(data || {}) }))
-        .sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
 
       reportsContainer.innerHTML = list.map((d) => {
         const likes = Number(d.totalLikes || 0);
@@ -945,20 +1109,36 @@
           ? `${d.targetProvince || d.targetRegion || "Nasional"} — ${d.targetCity}`
           : (d.targetProvince || d.targetRegion || "Nasional");
         const ageLabel = d.targetAge || "Semua Usia";
-        const isActive = d.isActive === true || d.status === "Aktif";
-        const statusLabel = isActive ? "Aktif" : (d.status || "Menunggu Verifikasi");
-        const statusClass = isActive ? "tag active" : "tag pending";
+        const stateInfo = getAdStateInfo(d);
+        const isOwner = Boolean(currentUser && d.advertiserId && d.advertiserId === currentUser.uid);
 
         const validPhotos = extractValidPhotos(d);
         const photoThumbs = validPhotos.length
           ? `<div class="campaign-thumbs">${validPhotos.map((src) => `<img src="${src}" alt="Foto iklan" />`).join("")}</div>`
           : "";
 
+        let actionsHtml = "";
+        if (isOwner && stateInfo.key === "pending") {
+          actionsHtml = `
+            <div class="campaign-actions">
+              <button type="button" class="btn-action btn-edit" data-edit-ad="${d.id}">Edit</button>
+              <button type="button" class="btn-action btn-delete" data-delete-ad="${d.id}">Hapus</button>
+            </div>
+          `;
+        } else if (isOwner && stateInfo.key === "finished") {
+          actionsHtml = `
+            <div class="campaign-actions">
+              <button type="button" class="btn-action btn-continue" data-continue-ad="${d.id}">Lanjutkan Kampanye</button>
+              <button type="button" class="btn-action btn-edit" data-edit-finished-ad="${d.id}">Edit</button>
+            </div>
+          `;
+        }
+
         return `
           <div class="campaign-item">
             <div class="campaign-title">${d.title || "Tanpa Judul"}</div>
             <div class="tags">
-              <span class="${statusClass}">${statusLabel}</span>
+              <span class="${stateInfo.badgeClass}">${stateInfo.label}</span>
               <span class="tag">${locationLabel}</span>
               <span class="tag">${d.targetGender || "Semua"}</span>
               <span class="tag">${ageLabel}</span>
@@ -974,9 +1154,73 @@
                 <span class="metric-val">${seconds.toLocaleString("id-ID")} dtk (${minutesText} mnt)</span>
               </div>
             </div>
+            ${actionsHtml}
           </div>
         `;
       }).join("");
+
+      document.querySelectorAll("[data-edit-ad]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const ad = latestCampaigns.find((item) => item.id === btn.dataset.editAd);
+          if (!ad) return;
+          if (getAdStateInfo(ad).key === "active") {
+            showError("Iklan yang sudah diverifikasi aktif tidak dapat diedit.");
+            return;
+          }
+          populateFormFromAd(ad, "edit");
+        });
+      });
+
+      document.querySelectorAll("[data-edit-finished-ad]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const ad = latestCampaigns.find((item) => item.id === btn.dataset.editFinishedAd);
+          if (!ad) return;
+          populateFormFromAd(ad, "edit");
+        });
+      });
+
+      document.querySelectorAll("[data-continue-ad]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const ad = latestCampaigns.find((item) => item.id === btn.dataset.continueAd);
+          if (!ad) return;
+          populateFormFromAd(ad, "continue");
+        });
+      });
+
+      document.querySelectorAll("[data-delete-ad]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const ad = latestCampaigns.find((item) => item.id === btn.dataset.deleteAd);
+          if (!ad) return;
+          if (getAdStateInfo(ad).key === "active") {
+            showError("Iklan yang sudah diverifikasi aktif tidak dapat dihapus.");
+            return;
+          }
+          if (!confirm("Yakin ingin menghapus iklan ini sebelum diverifikasi?")) return;
+
+          try {
+            await remove(ref(db, `campaigns/${ad.id}`));
+            if (editingCampaignId === ad.id) resetFormMode();
+            showSuccess("Iklan berhasil dihapus.");
+          } catch (err) {
+            showError("Gagal menghapus iklan: " + err.message);
+          }
+        });
+      });
+    }
+
+    onValue(ref(db, "campaigns"), (snap) => {
+      const raw = snap.val();
+      if (!raw) {
+        latestCampaigns = [];
+        renderCampaignsList([]);
+        return;
+      }
+
+      latestCampaigns = Object.entries(raw)
+        .map(([id, data]) => ({ id, ...(data || {}) }))
+        .sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
+
+      renderCampaignsList(latestCampaigns);
     }, () => {
       reportsContainer.innerHTML = `<div class="empty-state">Belum dapat memuat laporan iklan.</div>`;
     });
