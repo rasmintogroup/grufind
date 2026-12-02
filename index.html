@@ -15,7 +15,6 @@
       --accent: #2563eb;
       --accent-hover: #1d4ed8;
       --success: #059669;
-      --muted-badge: #64748b;
       --text: #1e293b;
       --muted: #57657a;
       --border: #e2e8f0;
@@ -33,7 +32,7 @@
     /* Pola Latar Belakang Ornamen Indonesia Rapat ala WhatsApp */
     body {
       background-color: var(--bg);
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23b45309' stroke-opacity='0.14' stroke-width='1.15'%3E%3C!-- Kawung / Kelopak Indonesia --%3E%3Cellipse cx='24' cy='24' rx='9' ry='5' transform='rotate(45 24 24)'/%3E%3Cellipse cx='24' cy='24' rx='9' ry='5' transform='rotate(-45 24 24)'/%3E%3Ccircle cx='24' cy='24' r='2.2'/%3E%3C!-- Parang / Lereng Motif --%3E%3Cpath d='M48 8 C58 14, 58 24, 48 30 C38 36, 38 46, 48 52'/%3E%3Cpath d='M56 12 C64 18, 64 26, 56 32'/%3E%3C!-- Bunga Melati / Truntum Rapat --%3E%3Ccircle cx='76' cy='22' r='3'/%3E%3Ccircle cx='76' cy='15' r='2.2'/%3E%3Ccircle cx='76' cy='29' r='2.2'/%3E%3Ccircle cx='69' cy='22' r='2.2'/%3E%3Ccircle cx='83' cy='22' r='2.2'/%3E%3C!-- Tumpal / Segitiga Pucuk Rebung --%3E%3Cpath d='M12 68 L22 52 L32 68 Z'/%3E%3Cpath d='M16 68 L22 58 L28 68'/%3E%3C!-- Sulur Batik & Awan Mega --%3E%3Cpath d='M44 74 Q52 64 62 72 Q70 64 78 72 Q84 78 76 82 L50 82 Q42 80 44 74 Z'/%3E%3Ccircle cx='12' cy='42' r='2'/%3E%3Ccircle cx='88' cy='50' r='2'/%3E%3Ccircle cx='48' cy='90' r='2'/%3E%3C/g%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23b45309' stroke-opacity='0.14' stroke-width='1.15'%3E%3Cellipse cx='24' cy='24' rx='9' ry='5' transform='rotate(45 24 24)'/%3E%3Cellipse cx='24' cy='24' rx='9' ry='5' transform='rotate(-45 24 24)'/%3E%3Ccircle cx='24' cy='24' r='2.2'/%3E%3Cpath d='M48 8 C58 14, 58 24, 48 30 C38 36, 38 46, 48 52'/%3E%3Cpath d='M56 12 C64 18, 64 26, 56 32'/%3E%3Ccircle cx='76' cy='22' r='3'/%3E%3Ccircle cx='76' cy='15' r='2.2'/%3E%3Ccircle cx='76' cy='29' r='2.2'/%3E%3Ccircle cx='69' cy='22' r='2.2'/%3E%3Ccircle cx='83' cy='22' r='2.2'/%3E%3Cpath d='M12 68 L22 52 L32 68 Z'/%3E%3Cpath d='M16 68 L22 58 L28 68'/%3E%3Cpath d='M44 74 Q52 64 62 72 Q70 64 78 72 Q84 78 76 82 L50 82 Q42 80 44 74 Z'/%3E%3Ccircle cx='12' cy='42' r='2'/%3E%3Ccircle cx='88' cy='50' r='2'/%3E%3Ccircle cx='48' cy='90' r='2'/%3E%3C/g%3E%3C/svg%3E");
       background-size: 96px 96px;
       background-repeat: repeat;
       color: var(--text);
@@ -252,7 +251,7 @@
       margin-left: 4px;
     }
 
-    /* Header & Filter Daftar Iklan */
+    /* Header & Dropdown Filter Daftar Iklan */
     .section-header {
       display: flex;
       align-items: center;
@@ -271,42 +270,29 @@
       color: var(--primary);
     }
 
-    .filter-group {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .filter-btn {
-      background: #f8fafc;
+    .filter-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-color: #f8fafc;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230f172a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-size: 15px 15px;
       border: 1px solid var(--border);
-      color: var(--text);
-      padding: 7px 13px;
-      border-radius: 999px;
-      font-size: 0.82rem;
+      color: var(--primary);
+      padding: 8px 36px 8px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .filter-btn:hover {
-      border-color: #93c5fd;
-      color: var(--accent);
-    }
-
-    .filter-btn.active {
-      background: var(--accent);
+    .filter-select:hover,
+    .filter-select:focus {
+      outline: none;
       border-color: var(--accent);
-      color: #ffffff;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      margin-bottom: 22px;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
     }
 
     .empty-like-state {
@@ -359,11 +345,6 @@
     .tag.age {
       background: #ecfdf5;
       color: var(--success);
-    }
-
-    .tag.locked {
-      background: #f1f5f9;
-      color: var(--muted-badge);
     }
 
     .ad-card h3 {
@@ -424,20 +405,6 @@
 
     .btn-primary:hover {
       background: var(--accent-hover);
-    }
-
-    .btn-secondary-muted {
-      background: #f1f5f9;
-      color: var(--muted);
-      padding: 9px 16px;
-      border-radius: 8px;
-      font-weight: 600;
-      border: 1px solid var(--border);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.86rem;
     }
 
     /* Modal Interaksi Iklan (Buka -> Timer 5 Detik -> Like) */
@@ -681,19 +648,18 @@
       </div>
     </section>
 
-    <!-- Daftar Postingan Iklaner Aktif + Filter Bisa di-Like / Tidak -->
+    <!-- Daftar Postingan Iklaner Aktif + Dropdown Filter -->
     <section>
       <div class="section-header">
         <h2>Postingan Iklaner Aktif</h2>
-        <div class="filter-group" role="group" aria-label="Filter status Like">
-          <button type="button" class="filter-btn active" data-like-filter="all">Semua Iklan</button>
-          <button type="button" class="filter-btn" data-like-filter="can_like">Bisa Diberi Like</button>
-          <button type="button" class="filter-btn" data-like-filter="cannot_like">Tidak Dapat Diberi Like</button>
-        </div>
+        <select id="likeFilterSelect" class="filter-select" aria-label="Filter promosi">
+          <option value="all">Semua Promosi</option>
+          <option value="like_promo">Like Promosi</option>
+        </select>
       </div>
 
       <div class="ads-grid" id="adsContainer">
-        <div class="empty-like-state">Belum ada yang bisa di-Like.</div>
+        <div class="empty-like-state">Belum ada promosi.</div>
       </div>
     </section>
 
@@ -939,10 +905,10 @@
 
     function checkLikeEligibility(ad) {
       const budget = Number(ad.budget || 0);
-      const quota = Number(ad.quota || (budget >= 100000 ? Math.floor(budget / 1000) : 0));
+      const quota = Number(ad.quota || (budget >= 20000 ? Math.floor(budget / 200) : 0));
       const likesCount = Number(ad.totalLikes || 0);
       if (quota > 0 && likesCount >= quota) {
-        return { canLike: false, reason: "Kuota kampanye iklan ini sudah terpenuhi." };
+        return { canLike: false, reason: "Kuota kampanye promosi ini sudah terpenuhi." };
       }
 
       if (!currentUser) {
@@ -989,51 +955,34 @@
     }
 
     /* =========================================================
-       4. DAFTAR POSTINGAN IKLANER & FILTER BISA / TIDAK BISA DI-LIKE
+       4. DAFTAR PROMOSI & DROPDOWN FILTER (SEMUA PROMOSI / LIKE PROMOSI)
        ========================================================= */
     let allCampaigns = [];
     const adsContainer = document.getElementById("adsContainer");
+    const likeFilterSelect = document.getElementById("likeFilterSelect");
 
-    document.querySelectorAll("[data-like-filter]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        activeFilter = btn.dataset.likeFilter;
-        document.querySelectorAll("[data-like-filter]").forEach((b) => {
-          b.classList.toggle("active", b === btn);
-        });
-        renderCampaigns();
-      });
+    likeFilterSelect.addEventListener("change", () => {
+      activeFilter = likeFilterSelect.value;
+      renderCampaigns();
     });
 
     function renderCampaigns() {
       const activeAds = allCampaigns.filter(isAdVerifiedActive);
 
       if (activeAds.length === 0) {
-        adsContainer.innerHTML = `<div class="empty-like-state">Belum ada yang bisa di-Like.</div>`;
+        adsContainer.innerHTML = `<div class="empty-like-state">Belum ada promosi.</div>`;
         return;
       }
 
-      const enriched = activeAds.map((ad) => ({
-        ad,
-        eligibility: checkLikeEligibility(ad)
-      }));
+      const eligibleOnly = activeAds.filter((ad) => checkLikeEligibility(ad).canLike);
+      const listToShow = activeFilter === "like_promo" ? eligibleOnly : eligibleOnly;
 
-      let filteredList = enriched;
-      if (activeFilter === "can_like") {
-        filteredList = enriched.filter((item) => item.eligibility.canLike);
-      } else if (activeFilter === "cannot_like") {
-        filteredList = enriched.filter((item) => !item.eligibility.canLike);
-      }
-
-      if (filteredList.length === 0) {
-        const emptyMsg =
-          activeFilter === "can_like"
-            ? "Belum ada yang bisa di-Like."
-            : "Tidak ada iklan pada kategori filter ini.";
-        adsContainer.innerHTML = `<div class="empty-like-state">${emptyMsg}</div>`;
+      if (listToShow.length === 0) {
+        adsContainer.innerHTML = `<div class="empty-like-state">Belum ada promosi.</div>`;
         return;
       }
 
-      adsContainer.innerHTML = filteredList.map(({ ad, eligibility }) => {
+      adsContainer.innerHTML = listToShow.map((ad) => {
         const prov = ad.targetProvince || ad.targetRegion || "Nasional";
         const locationLabel = ad.targetCity ? `${prov} — ${ad.targetCity}` : prov;
         const ageLabel = ad.targetAge || "Semua Usia";
@@ -1042,25 +991,17 @@
           ? `<div class="ad-card-photos">${photos.map((src) => `<img src="${src}" alt="Foto iklan" />`).join("")}</div>`
           : "";
 
-        const statusBadge = eligibility.canLike
-          ? `<span class="tag age">Dapat Diberi Like</span>`
-          : `<span class="tag locked">Tidak Dapat Diberi Like</span>`;
-
-        const actionBtnHtml = eligibility.canLike
-          ? `<button type="button" class="btn-primary" style="width:100%; margin-top:12px;" data-open-ad="${ad.id}">Buka Postingan Iklan</button>`
-          : `<button type="button" class="btn-secondary-muted" style="width:100%; margin-top:12px;" data-info-ad="${ad.id}">${eligibility.reason || "Belum Memenuhi Syarat Like"}</button>`;
-
         return `
           <article class="ad-card">
             <div>
               <div class="ad-meta">
-                ${statusBadge}
+                <span class="tag age">Like Promosi</span>
                 <span class="tag">${locationLabel}</span>
                 <span class="tag">${ad.targetGender || "Semua Gender"}</span>
                 <span class="tag age">${ageLabel}</span>
               </div>
               <h3>${ad.title || "Tanpa Judul"}</h3>
-              <p class="ad-preview-hint">${eligibility.canLike ? "Tekan postingan untuk membuka deskripsi lengkap dan mengaktifkan timer 5 detik." : (eligibility.reason || "Iklan ini sedang tidak dapat diberi Like untuk akun Anda.")}</p>
+              <p class="ad-preview-hint">Tekan promosi untuk membuka deskripsi lengkap dan mengaktifkan timer 5 detik.</p>
               ${photosHtml}
             </div>
             <div>
@@ -1068,7 +1009,9 @@
                 <span>Total Like: <strong>${Number(ad.totalLikes || 0).toLocaleString("id-ID")}</strong></span>
                 <span>Total Waktu: <strong>${Number(ad.totalSecondsSpent || 0).toLocaleString("id-ID")} dtk</strong></span>
               </div>
-              ${actionBtnHtml}
+              <button type="button" class="btn-primary" style="width:100%; margin-top:12px;" data-open-ad="${ad.id}">
+                Buka Postingan Iklan
+              </button>
             </div>
           </article>
         `;
@@ -1076,15 +1019,6 @@
 
       document.querySelectorAll("[data-open-ad]").forEach((btn) => {
         btn.addEventListener("click", () => openAdModal(btn.dataset.openAd));
-      });
-
-      document.querySelectorAll("[data-info-ad]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const targetAd = allCampaigns.find((a) => a.id === btn.dataset.infoAd);
-          if (!targetAd) return;
-          const info = checkLikeEligibility(targetAd);
-          alert(info.reason || "Iklan ini belum dapat diberi Like saat ini.");
-        });
       });
     }
 
@@ -1100,7 +1034,7 @@
         .sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
       renderCampaigns();
     }, () => {
-      adsContainer.innerHTML = `<div class="empty-like-state">Belum ada yang bisa di-Like.</div>`;
+      adsContainer.innerHTML = `<div class="empty-like-state">Belum ada promosi.</div>`;
     });
 
     /* =========================================================
@@ -1132,7 +1066,7 @@
 
       const eligibility = checkLikeEligibility(activeAd);
       if (!eligibility.canLike) {
-        alert(eligibility.reason || "Anda belum dapat memberi Like pada iklan ini.");
+        alert(eligibility.reason || "Anda belum dapat memberi Like pada promosi ini.");
         return;
       }
 
@@ -1187,7 +1121,7 @@
 
       const eligibility = checkLikeEligibility(activeAd);
       if (!eligibility.canLike) {
-        alert(eligibility.reason || "Anda belum dapat memberi Like pada iklan ini.");
+        alert(eligibility.reason || "Anda belum dapat memberi Like pada promosi ini.");
         return;
       }
 
