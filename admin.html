@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Panel Admin — Grufind</title>
   <meta name="description" content="Panel Admin Grufind — Setiap Detik Terukur, Setiap Like Bernilai." />
+  <link rel="icon" type="image/jpeg" href="logo-grufind.jpg" />
+  <link rel="apple-touch-icon" href="logo-grufind.jpg" />
   <style>
     :root {
       --bg: #f8fafc;
@@ -14,8 +16,6 @@
       --accent-hover: #1d4ed8;
       --success: #059669;
       --danger: #dc2626;
-      --gold-soft: #fffbeb;
-      --gold-border: #fde68a;
       --text: #1e293b;
       --muted: #64748b;
       --border: #e2e8f0;
@@ -62,16 +62,14 @@
       gap: 11px;
     }
 
-    .gold-like-icon {
+    .brand-logo {
       width: 44px;
       height: 44px;
-      border-radius: 12px;
-      background: linear-gradient(145deg, var(--gold-soft) 0%, #fef3c7 100%);
-      border: 1px solid var(--gold-border);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 3px 10px rgba(180, 83, 9, 0.14);
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1);
       flex-shrink: 0;
     }
 
@@ -251,6 +249,19 @@
     textarea {
       min-height: 76px;
       resize: vertical;
+    }
+
+    .slot-img-preview {
+      margin-top: 6px;
+      max-height: 96px;
+      width: auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: none;
+    }
+
+    .slot-img-preview.show {
+      display: block;
     }
 
     .btn-primary {
@@ -461,20 +472,7 @@
   <header>
     <div class="nav-container">
       <div class="brand-row">
-        <span class="gold-like-icon" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
-            <path d="M14 2L15.3 5.1L18.4 6.4L15.3 7.7L14 10.8L12.7 7.7L9.6 6.4L12.7 5.1L14 2Z" fill="#b45309" />
-            <path d="M8.5 13.5H11.2L13.5 7.8C14.1 6.4 16.2 6.8 16.2 8.4V12.2H20.8C22.2 12.2 23.2 13.5 22.9 14.9L21.6 21.1C21.3 22.4 20.2 23.3 18.8 23.3H8.5V13.5Z" fill="url(#grufindGoldGrad)" stroke="#92400e" stroke-width="1.3" stroke-linejoin="round" />
-            <rect x="4.5" y="12.8" width="4" height="11.2" rx="1.6" fill="#f59e0b" stroke="#92400e" stroke-width="1.2" />
-            <defs>
-              <linearGradient id="grufindGoldGrad" x1="8.5" y1="7" x2="22.5" y2="23.3" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#fde047" />
-                <stop offset="55%" stop-color="#f59e0b" />
-                <stop offset="100%" stop-color="#b45309" />
-              </linearGradient>
-            </defs>
-          </svg>
-        </span>
+        <img src="logo-grufind.jpg" alt="Logo Grufind" class="brand-logo" onerror="this.style.display='none'" />
         <div class="brand">
           <a href="index.html" class="brand-title">Grufind</a>
           <span class="brand-tagline">Setiap Detik Terukur, Setiap Like Bernilai.</span>
@@ -548,7 +546,7 @@
           <span class="kpi-label">Akumulasi Saldo Admin</span>
           <div class="kpi-value green" id="adminBalance">Rp0</div>
           <div style="font-size:0.78rem; color:var(--muted); margin-top:2px;">
-            Otomatis bertambah Rp80 per like valid (Rp120 ke pengguna).
+            Terakumulasi otomatis dari interaksi tervalidasi.
           </div>
         </div>
       </section>
@@ -557,7 +555,7 @@
       <section class="card">
         <h2>Verifikasi &amp; Aktivasi Iklan Masuk</h2>
         <p class="subtitle" style="margin-bottom:12px;">
-          Iklan baru masuk dengan status <strong>Menunggu Verifikasi</strong>. Aktifkan setelah pembayaran/deposit dipastikan masuk agar tampil di beranda.
+          Iklan baru masuk dengan status <strong>Menunggu Verifikasi</strong> (minimal deposit Rp20.000). Aktifkan setelah pembayaran/deposit dipastikan masuk agar tampil di beranda.
         </p>
         <div class="stack" id="adminCampaignsList">
           <div style="color:var(--muted); font-size:0.88rem;">Memuat data iklan masuk...</div>
@@ -594,6 +592,12 @@
               <input type="url" id="slotUrl" placeholder="https://contoh-tujuan.com" required />
             </div>
 
+            <div class="form-group">
+              <label for="slotImgFile">Gambar Banner (JPG/PNG)</label>
+              <input type="file" id="slotImgFile" accept="image/*" />
+              <img id="slotImgPreview" class="slot-img-preview" alt="Pratinjau gambar slot" />
+            </div>
+
             <button type="submit" class="btn-primary" id="saveSlotBtn">Simpan Slot Iklan Spesial</button>
             <div class="status-note" id="slotSavedMsg">Slot iklan spesial berhasil diperbarui.</div>
           </form>
@@ -603,7 +607,7 @@
         <section class="card" style="margin-bottom:0;">
           <h2>Verifikasi Pencairan Rekening</h2>
           <p class="subtitle" style="margin-bottom:12px;">
-            Pastikan <strong>Nama Rekening</strong> sama persis dengan <strong>Nama Pendaftaran</strong> sebelum menyetujui pencairan.
+            Pastikan <strong>Nama Rekening</strong> sama persis dengan <strong>Nama Pendaftaran</strong>. Jika berbeda, tolak dan terapkan batas perbaikan maksimal 3 hari kerja.
           </p>
 
           <div class="stack" id="adminWithdrawalsList">
@@ -771,8 +775,11 @@
     const slotTitleInput = document.getElementById("slotTitle");
     const slotDescInput = document.getElementById("slotDesc");
     const slotUrlInput = document.getElementById("slotUrl");
+    const slotImgFileInput = document.getElementById("slotImgFile");
+    const slotImgPreview = document.getElementById("slotImgPreview");
     const specialSlotForm = document.getElementById("specialSlotForm");
     const slotSavedMsg = document.getElementById("slotSavedMsg");
+    let currentSlotImageUrl = "";
 
     async function loadSlotForm(slotKey) {
       try {
@@ -782,10 +789,20 @@
           slotTitleInput.value = data.title || "";
           slotDescInput.value = data.description || "";
           slotUrlInput.value = data.targetUrl || "";
+          currentSlotImageUrl = data.imageUrl || data.image || "";
         } else {
           slotTitleInput.value = "";
           slotDescInput.value = "";
           slotUrlInput.value = "";
+          currentSlotImageUrl = "";
+        }
+        slotImgFileInput.value = "";
+        if (currentSlotImageUrl) {
+          slotImgPreview.src = currentSlotImageUrl;
+          slotImgPreview.classList.add("show");
+        } else {
+          slotImgPreview.removeAttribute("src");
+          slotImgPreview.classList.remove("show");
         }
       } catch (err) {
         console.warn("Gagal memuat data slot:", err.message);
@@ -795,6 +812,18 @@
     function initAdminFormsOnce() {
       if (dashboardInitialized) return;
       dashboardInitialized = true;
+
+      slotImgFileInput.addEventListener("change", () => {
+        const file = slotImgFileInput.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          currentSlotImageUrl = String(reader.result || "");
+          slotImgPreview.src = currentSlotImageUrl;
+          slotImgPreview.classList.add("show");
+        };
+        reader.readAsDataURL(file);
+      });
 
       slotSelect.addEventListener("change", () => {
         slotSavedMsg.style.display = "none";
@@ -815,6 +844,7 @@
             title,
             description,
             targetUrl,
+            imageUrl: currentSlotImageUrl,
             updatedAt: Date.now()
           });
 
@@ -977,7 +1007,7 @@
             const isMatched = norm(w.accountHolderName) === norm(w.registeredName);
             const matchBadge = isMatched
               ? `<span class="badge match-ok">Nama Cocok</span>`
-              : `<span class="badge match-no">Nama Tidak Sama</span>`;
+              : `<span class="badge match-no">Nama Tidak Sama (Batas 3 Hari Kerja)</span>`;
 
             const canAct = w.status === "Menunggu Verifikasi";
 
@@ -987,7 +1017,7 @@
                   <div>
                     <strong>Rp${Number(w.amount || 0).toLocaleString("id-ID")}</strong> &bull; ${w.bankName || "-"} (${w.accountNumber || "-"})
                   </div>
-                  <div style="display:flex; gap:6px; align-items:center;">
+                  <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
                     ${matchBadge}
                     <span class="badge">${w.status || "Menunggu"}</span>
                   </div>
