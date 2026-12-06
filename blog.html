@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Panduan & Blog — Grufind</title>
-  <meta name="description" content="Panduan sistem dan artikel Grufind — Setiap Detik Terukur, Setiap Like Bernilai." />
+  <title>Panduan &amp; Pusat Bantuan — Grufind</title>
+  <meta name="description" content="Syarat & Ketentuan, Kebijakan, Reward & Sanksi, Tata Cara, serta Pusat Bantuan Grufind — Setiap Detik Terukur, Setiap Like Bernilai." />
+  <link rel="icon" type="image/jpeg" href="logo-grufind.jpg" />
+  <link rel="apple-touch-icon" href="logo-grufind.jpg" />
   <style>
     :root {
       --bg: #f8fafc;
@@ -12,12 +14,10 @@
       --primary: #0f172a;
       --accent: #2563eb;
       --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
       --success: #059669;
-      --gold-soft: #fffbeb;
-      --gold-border: #fde68a;
-      --warning-bg: #fffbeb;
-      --warning-border: #fde68a;
-      --warning-text: #92400e;
+      --warning: #b45309;
+      --danger: #dc2626;
       --text: #1e293b;
       --muted: #64748b;
       --border: #e2e8f0;
@@ -36,10 +36,10 @@
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.65;
-      padding-bottom: calc(var(--bottom-nav-h) + 28px);
+      padding-bottom: calc(var(--bottom-nav-h) + 32px);
     }
 
-    /* Header Ringkas Seragam dengan index.html */
+    /* Header Ringkas Seragam */
     header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -64,16 +64,14 @@
       gap: 11px;
     }
 
-    .gold-like-icon {
+    .brand-logo {
       width: 44px;
       height: 44px;
-      border-radius: 12px;
-      background: linear-gradient(145deg, var(--gold-soft) 0%, #fef3c7 100%);
-      border: 1px solid var(--gold-border);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 3px 10px rgba(180, 83, 9, 0.14);
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1);
       flex-shrink: 0;
     }
 
@@ -120,131 +118,225 @@
     .container {
       max-width: 1080px;
       margin: 22px auto;
-      padding: 0 18px 20px;
+      padding: 0 18px 24px;
     }
 
-    .card {
+    .page-hero {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 22px;
-      margin-bottom: 20px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
     }
 
-    h1 {
-      font-size: 1.5rem;
+    .page-hero h1 {
+      font-size: 1.42rem;
       color: var(--primary);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
-    .subtitle {
-      font-size: 0.92rem;
-      color: var(--muted);
-    }
-
-    .articles-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 16px;
-      margin-bottom: 22px;
-    }
-
-    .article-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .article-tag {
-      display: inline-block;
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: #eff6ff;
-      color: var(--accent);
-      margin-bottom: 8px;
-    }
-
-    .article-card h2 {
-      font-size: 1.1rem;
-      color: var(--primary);
-      margin-bottom: 8px;
-      line-height: 1.35;
-    }
-
-    .article-excerpt {
+    .page-hero p {
       font-size: 0.9rem;
       color: var(--muted);
     }
 
-    .btn-read {
-      align-self: flex-start;
-      background: #f1f5f9;
-      color: var(--primary);
-      border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      cursor: pointer;
+    .section-group-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 22px 4px 10px;
     }
 
-    .btn-read:hover {
-      background: #e2e8f0;
-    }
-
-    .reader-card {
-      display: none;
-      margin-bottom: 22px;
-    }
-
-    .reader-card.open {
-      display: block;
-    }
-
-    .reader-header {
+    .acc-list {
       display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 14px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
+      flex-direction: column;
+      gap: 10px;
     }
 
-    .btn-close-reader {
-      background: #f1f5f9;
+    .acc-item {
+      background: var(--surface);
       border: 1px solid var(--border);
-      color: var(--primary);
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-weight: 700;
-      cursor: pointer;
-      font-size: 0.84rem;
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .reader-body p {
-      margin-bottom: 12px;
-      font-size: 0.95rem;
+    .acc-item.open {
+      border-color: #93c5fd;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.07);
+    }
+
+    .acc-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 15px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--primary);
+    }
+
+    .acc-trigger:hover {
+      background: #f8fafc;
+    }
+
+    .acc-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .acc-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .acc-icon.green {
+      background: #ecfdf5;
+      color: var(--success);
+    }
+
+    .acc-icon.amber {
+      background: #fffbeb;
+      color: var(--warning);
+    }
+
+    .acc-icon.purple {
+      background: #f5f3ff;
+      color: #6d28d9;
+    }
+
+    .acc-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .acc-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .acc-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.35;
+    }
+
+    .acc-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .acc-chevron {
+      width: 20px;
+      height: 20px;
+      color: var(--muted);
+      flex-shrink: 0;
+      transition: transform 0.22s ease;
+    }
+
+    .acc-item.open .acc-chevron {
+      transform: rotate(180deg);
+      color: var(--accent);
+    }
+
+    .acc-panel {
+      display: none;
+      padding: 0 18px 18px;
+      border-top: 1px solid #f1f5f9;
+      font-size: 0.91rem;
       color: var(--text);
     }
 
-    .notice-box {
-      background: var(--warning-bg);
-      border: 1px solid var(--warning-border);
-      color: var(--warning-text);
-      padding: 14px 16px;
-      border-radius: 12px;
-      font-size: 0.88rem;
+    .acc-item.open .acc-panel {
+      display: block;
     }
 
-    /* Navigasi Ikon di Bawah Layar (Seragam dengan index.html) */
+    .acc-panel h3 {
+      font-size: 0.95rem;
+      color: var(--primary);
+      margin: 15px 0 6px;
+    }
+
+    .acc-panel p {
+      margin-top: 10px;
+    }
+
+    .acc-panel ul,
+    .acc-panel ol {
+      margin: 8px 0 4px 20px;
+    }
+
+    .acc-panel li {
+      margin-bottom: 6px;
+    }
+
+    .notice-box {
+      margin-top: 12px;
+      padding: 13px 15px;
+      border-radius: 10px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #78350f;
+      font-size: 0.87rem;
+    }
+
+    .notice-box.danger {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #7f1d1d;
+    }
+
+    .faq-search {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+      background: #ffffff;
+    }
+
+    .faq-search:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .faq-q-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .faq-q-icon svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    /* Navigasi Ikon di Bawah Layar */
     .bottom-nav {
       position: fixed;
       left: 0;
@@ -287,20 +379,7 @@
   <header>
     <div class="nav-container">
       <div class="brand-row">
-        <span class="gold-like-icon" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
-            <path d="M14 2L15.3 5.1L18.4 6.4L15.3 7.7L14 10.8L12.7 7.7L9.6 6.4L12.7 5.1L14 2Z" fill="#b45309" />
-            <path d="M8.5 13.5H11.2L13.5 7.8C14.1 6.4 16.2 6.8 16.2 8.4V12.2H20.8C22.2 12.2 23.2 13.5 22.9 14.9L21.6 21.1C21.3 22.4 20.2 23.3 18.8 23.3H8.5V13.5Z" fill="url(#grufindGoldGrad)" stroke="#92400e" stroke-width="1.3" stroke-linejoin="round" />
-            <rect x="4.5" y="12.8" width="4" height="11.2" rx="1.6" fill="#f59e0b" stroke="#92400e" stroke-width="1.2" />
-            <defs>
-              <linearGradient id="grufindGoldGrad" x1="8.5" y1="7" x2="22.5" y2="23.3" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#fde047" />
-                <stop offset="55%" stop-color="#f59e0b" />
-                <stop offset="100%" stop-color="#b45309" />
-              </linearGradient>
-            </defs>
-          </svg>
-        </span>
+        <img src="logo-grufind.jpg" alt="Logo Grufind" class="brand-logo" onerror="this.style.display='none'" />
         <div class="brand">
           <a href="index.html" class="brand-title">Grufind</a>
           <span class="brand-tagline">Setiap Detik Terukur, Setiap Like Bernilai.</span>
@@ -320,212 +399,197 @@
   </header>
 
   <main class="container">
-
-    <section class="card">
-      <h1>Panduan & Artikel Grufind</h1>
-      <p class="subtitle">
-        Pelajari cara kerja pembukaan postingan iklan, timer 5 detik sebelum like, laporan jumlah like dan total waktu bagi Iklaner, serta aturan kecocokan nama rekening saat pencairan saldo.
+    <div class="page-hero">
+      <h1>Panduan, Aturan &amp; Pusat Bantuan Grufind</h1>
+      <p>
+        Ketuk setiap bagian atau pertanyaan di bawah ini untuk membuka penjelasannya. Bagian lain yang sedang terbuka akan otomatis tertutup agar mudah dibaca.
       </p>
-    </section>
-
-    <!-- Pembaca Artikel Lengkap -->
-    <section class="card reader-card" id="readerBox">
-      <div class="reader-header">
-        <div>
-          <span class="article-tag" id="readerCategory">Panduan</span>
-          <h2 id="readerTitle" style="font-size:1.35rem; color:var(--primary); margin-top:4px;">Judul Artikel</h2>
-        </div>
-        <button type="button" class="btn-close-reader" id="closeReaderBtn">Tutup Bacaan</button>
-      </div>
-      <div class="reader-body" id="readerContent"></div>
-    </section>
-
-    <!-- Daftar Artikel & Panduan -->
-    <section class="articles-grid" id="articlesGrid"></section>
-
-    <div class="notice-box">
-      <strong>Ringkasan Aturan Utama:</strong> Di halaman publik hanya tampil <strong>ID Otomatis</strong> sistem (bukan nama asli). Nama pendaftaran harus sama persis dengan <strong>nama pemilik rekening pencairan</strong>, dan jeda iklan yang sama berlaku selama <strong>30 hari</strong>.
     </div>
 
-  </main>
+    <div class="section-group-title">Dokumen Resmi &amp; Tata Cara</div>
 
-  <!-- Navigasi Ikon di Bawah Layar (Seperti Aplikasi HP) -->
-  <nav class="bottom-nav" aria-label="Menu Aplikasi">
-    <a href="index.html" title="Beranda">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" />
-      </svg>
-      <span>Beranda</span>
-    </a>
+    <div class="acc-list" id="allAccordionRoot">
 
-    <a href="pasang-iklan.html" title="Pasang Iklan">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="3" y="5" width="18" height="14" rx="2" />
-        <path d="M12 9v6" />
-        <path d="M9 12h6" />
-      </svg>
-      <span>Pasang</span>
-    </a>
-
-    <a href="dompet.html" title="Dompet">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M21 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5z" />
-        <path d="M16 12h5v4h-5a2 2 0 0 1 0-4z" />
-      </svg>
-      <span>Dompet</span>
-    </a>
-
-    <a href="blog.html" class="active" title="Panduan">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
-      </svg>
-      <span>Panduan</span>
-    </a>
-
-    <a href="daftar.html" id="navAuthBtn" title="Daftar / Masuk">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-        <circle cx="12" cy="7" r="4" />
-      </svg>
-      <span id="navAuthLabel">Masuk</span>
-    </a>
-  </nav>
-
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-    import {
-      getDatabase,
-      ref,
-      onValue
-    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js";
-    import {
-      getAuth,
-      onAuthStateChanged
-    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyD13fEQ4PL5Kj0gs-DjSZHCkVsOvqPG9dA",
-      authDomain: "grufind.firebaseapp.com",
-      databaseURL: "https://grufind-default-rtdb.asia-southeast1.firebasedatabase.app",
-      projectId: "grufind",
-      storageBucket: "grufind.firebasestorage.app",
-      messagingSenderId: "132901361475",
-      appId: "1:132901361475:web:64920853ce136fec2dc1f6",
-      measurementId: "G-XCXR1SJB62"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const db = getDatabase(app);
-    const auth = getAuth(app);
-
-    onAuthStateChanged(auth, (user) => {
-      const authLabel = document.getElementById("navAuthLabel");
-      if (authLabel) authLabel.textContent = user ? "Akun" : "Masuk";
-    });
-
-    // Hitung pendaftar otomatis dari Realtime Database
-    const totalUsersEl = document.getElementById("totalUsersCount");
-    onValue(ref(db, "users"), (snap) => {
-      const val = snap.val();
-      const count = val ? Object.keys(val).length : 0;
-      totalUsersEl.textContent = count.toLocaleString("id-ID");
-    });
-
-    const defaultArticles = [
-      {
-        id: "alur-timer-like",
-        category: "Cara Kerja",
-        title: "Buka Postingan, Lewati Timer 5 Detik, Lalu Beri Like",
-        excerpt: "Pahami mengapa setiap postingan iklan perlu dibuka dahulu untuk menampilkan deskripsi dan mengaktifkan timer 5 detik sebelum like tercatat.",
-        paragraphs: [
-          "Di Grufind, pengguna membuka postingan iklan terlebih dahulu agar detail informasi tampil dan timer 5 detik mulai berjalan.",
-          "Setelah waktu 5 detik terpenuhi, tombol like aktif dan interaksi tercatat secara terukur pada postingan terkait.",
-          "Bagi Iklaner, sistem mencatat jumlah like yang masuk serta total waktu yang dihabiskan selama pengguna membuka dan membaca detail iklan."
-        ]
-      },
-      {
-        id: "id-otomatis-dan-rekening",
-        category: "Keamanan & Pencairan",
-        title: "Mengapa ID Otomatis Tampil di Publik dan Nama Rekening Wajib Sama",
-        excerpt: "Nama asli tidak ditampilkan di halaman publik situs, sementara pencairan dana mewajibkan nama rekening sama persis dengan nama pendaftaran.",
-        paragraphs: [
-          "Saat mendaftar di Grufind, pengguna mengisi data lengkap seperti nama lengkap, tempat dan tanggal lahir, jenis kelamin, serta nomor HP aktif. Di halaman publik situs, identitas yang tampil hanyalah ID Otomatis yang dibuat oleh sistem.",
-          "Untuk menjaga ketertiban pencairan dana, nama yang didaftarkan pada akun harus sama persis dengan nama pemilik rekening tujuan pencairan. Jika berbeda, pencairan tidak dapat diproses.",
-          "Selain itu, setiap postingan iklan yang sama memiliki jeda 30 hari sebelum dapat di-like kembali oleh akun yang sama."
-        ]
-      },
-      {
-        id: "strategi-iklaner-target",
-        category: "Untuk Iklaner",
-        title: "Menargetkan Lokasi, Jenis Kelamin, dan Memantau Basis Pendaftar",
-        excerpt: "Cara Iklaner menyesuaikan target kampanye, memantau jumlah pendaftar, dan mengatur deposit sesuai kebutuhan.",
-        paragraphs: [
-          "Iklaner dapat memilih target provinsi atau kota spesifik serta target jenis kelamin saat menerbitkan iklan di Grufind.",
-          "Setiap postingan iklan juga menampilkan catatan jumlah like dan akumulasi waktu yang dihabiskan audiens."
-        ]
-      }
-    ];
-
-    const articlesGrid = document.getElementById("articlesGrid");
-    const readerBox = document.getElementById("readerBox");
-    const readerCategory = document.getElementById("readerCategory");
-    const readerTitle = document.getElementById("readerTitle");
-    const readerContent = document.getElementById("readerContent");
-    let currentArticles = [...defaultArticles];
-
-    function openArticle(articleId) {
-      const found = currentArticles.find((a) => a.id === articleId);
-      if (!found) return;
-      readerCategory.textContent = found.category || "Panduan";
-      readerTitle.textContent = found.title;
-      const paras = Array.isArray(found.paragraphs)
-        ? found.paragraphs
-        : String(found.content || "").split("\n\n").filter(Boolean);
-      readerContent.innerHTML = paras.map((p) => `<p>${p}</p>`).join("");
-      readerBox.classList.add("open");
-      readerBox.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-
-    document.getElementById("closeReaderBtn").addEventListener("click", () => {
-      readerBox.classList.remove("open");
-    });
-
-    function renderArticles(list) {
-      articlesGrid.innerHTML = list.map((art) => `
-        <article class="article-card">
-          <div>
-            <span class="article-tag">${art.category || "Panduan"}</span>
-            <h2>${art.title}</h2>
-            <p class="article-excerpt">${art.excerpt || ""}</p>
+      <!-- 1. SYARAT & KETENTUAN -->
+      <article class="acc-item" data-acc-item>
+        <button type="button" class="acc-trigger" aria-expanded="false">
+          <div class="acc-left">
+            <span class="acc-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+              </svg>
+            </span>
+            <div class="acc-title-wrap">
+              <span class="acc-title">Syarat &amp; Ketentuan</span>
+              <span class="acc-sub">Kepatuhan mutlak, status freelance tanpa ikatan kontrak, dan aturan operasional</span>
+            </div>
           </div>
-          <button type="button" class="btn-read" data-article-id="${art.id}">Baca Panduan</button>
-        </article>
-      `).join("");
+          <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+        <div class="acc-panel">
+          <div class="notice-box">
+            <strong>Kepatuhan Mutlak Pengguna:</strong> Dengan mendaftarkan akun, masuk ke sistem, memasang promosi iklan, maupun melakukan interaksi <em>Like</em> di platform Grufind, <strong>semua pengguna menyatakan tunduk dan patuh sepenuhnya pada seluruh aturan, syarat, kebijakan, serta keputusan verifikasi yang berlaku di Grufind</strong> tanpa pengecualian.
+          </div>
 
-      document.querySelectorAll("[data-article-id]").forEach((btn) => {
-        btn.addEventListener("click", () => openArticle(btn.dataset.articleId));
-      });
-    }
+          <h3>1. Status Pengguna yang Melakukan Like (Freelance / Pekerja Lepas)</h3>
+          <ul>
+            <li>Setiap pengguna yang melihat postingan promosi dan memberikan <em>Like</em> berstatus sebagai <strong>pekerja lepas independen (freelance)</strong> dan <strong>tidak terikat kontrak kerja</strong> dalam bentuk apa pun dengan Grufind.</li>
+            <li>Pengguna bebas menentukan waktu aktivitasnya sendiri tanpa kewajiban target harian, jam kerja tetap, gaji pokok, maupun ikatan hubungan ketenagakerjaan.</li>
+            <li>Imbalan poin <strong>hanya dibayarkan ketika pekerjaan interaksi diselesaikan dengan sah</strong> sesuai ketentuan sistem (membuka iklan dan menyelesaikan hitungan detik terukur) serta mencapai <strong>batas minimal penarikan tertentu</strong> yang ditetapkan pada halaman Dompet.</li>
+          </ul>
 
-    renderArticles(currentArticles);
+          <h3>2. Persyaratan Akun &amp; Identitas Asli</h3>
+          <ul>
+            <li>Setiap individu hanya diizinkan memiliki <strong>1 (satu) akun aktif</strong> menggunakan data identitas asli yang sah (Nama Lengkap sesuai rekening bank/e-wallet tujuan pencairan, tempat dan tanggal lahir valid, jenis kelamin, domisili, serta nomor HP aktif).</li>
+            <li>Di halaman publik situs hanya ditampilkan <strong>ID Otomatis</strong> buatan sistem sebagai pelindung privasi nama asli pengguna.</li>
+            <li>Nama pemilik rekening tujuan pencairan dana <strong>wajib sama persis</strong> dengan nama lengkap yang terdaftar pada akun Grufind.</li>
+            <li>Pembaruan profil hanya dapat dilakukan setelah melewati masa jeda keamanan <strong>7 hari</strong> sejak pendaftaran atau perubahan profil terakhir.</li>
+          </ul>
 
-    // Jika ada artikel tambahan di Realtime Database "articles", gabungkan ke daftar
-    onValue(ref(db, "articles"), (snap) => {
-      const raw = snap.val();
-      if (!raw) {
-        currentArticles = [...defaultArticles];
-        renderArticles(currentArticles);
-        return;
-      }
-      const remote = Object.entries(raw)
-        .map(([id, data]) => ({ id, ...(data || {}) }))
-        .sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
-      currentArticles = [...remote, ...defaultArticles];
-      renderArticles(currentArticles);
-    }, () => {
-      // Tetap gunakan panduan bawaan bila path belum tersedia
-    });
-  </script>
-</body>
-</html>
+          <h3>3. Ketentuan Pengiklan &amp; Status Kampanye</h3>
+          <ul>
+            <li>Pengiklan bertanggung jawab penuh atas kebenaran informasi, legalitas produk/jasa, foto, dan tautan yang dipromosikan.</li>
+            <li>Deposit minimal pemasangan kampanye adalah <strong>Rp20.000</strong>. Iklan baru akan aktif di Beranda setelah pembayaran deposit dan materi iklan diverifikasi oleh Admin.</li>
+            <li>Selama iklan berstatus <em>Menunggu Verifikasi</em>, pengiklan dapat mengedit maupun menghapus iklan. Setelah iklan berstatus <em>Aktif</em>, materi iklan dikunci dan tidak dapat diedit atau dihapus selama kampanye berjalan.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 2. KEBIJAKAN -->
+      <article class="acc-item" data-acc-item>
+        <button type="button" class="acc-trigger" aria-expanded="false">
+          <div class="acc-left">
+            <span class="acc-icon green">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <polyline points="9 12 11 14 15 10"/>
+              </svg>
+            </span>
+            <div class="acc-title-wrap">
+              <span class="acc-title">Kebijakan</span>
+              <span class="acc-sub">Privasi anggota, standar moderasi iklan, dan masa jeda interaksi 3 bulan</span>
+            </div>
+          </div>
+          <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+        <div class="acc-panel">
+          <p>
+            Seluruh pengguna dan pengiklan wajib mematuhi kebijakan perlindungan data, kelayakan konten, dan keaslian interaksi yang berlaku di ekosistem Grufind.
+          </p>
+
+          <h3>1. Kebijakan Privasi &amp; Keamanan Data</h3>
+          <ul>
+            <li>Data pribadi pengguna seperti nama lengkap, email, nomor HP, tanggal lahir, dan informasi rekening pencairan hanya digunakan untuk autentikasi akun, pencocokan target demografi promosi, serta verifikasi pencairan dana oleh admin.</li>
+            <li>Identitas nama asli pengguna tidak dipublikasikan di halaman Beranda; publik hanya melihat ID Otomatis.</li>
+            <li>Grufind tidak memperjualbelikan data pribadi pengguna kepada pihak luar.</li>
+          </ul>
+
+          <h3>2. Kebijakan Moderasi Konten Promosi</h3>
+          <ul>
+            <li>Dilarang keras mempromosikan konten perjudian online, pinjaman ilegal, penipuan investasi, pornografi, kekerasan, ujaran kebencian, obat terlarang, pelanggaran hak cipta, maupun tautan berbahaya (<em>phishing/malware</em>).</li>
+            <li>Admin berhak menolak, menangguhkan, atau menurunkan materi promosi yang melanggar hukum yang berlaku di Indonesia maupun kebijakan platform.</li>
+          </ul>
+
+          <h3>3. Kebijakan Interaksi Terukur &amp; Masa Jeda 3 Bulan</h3>
+          <ul>
+            <li>Setiap interaksi mewajibkan pengguna membuka detail promosi dan menyelesaikan hitungan detik terukur sebelum tombol <em>Like</em> dapat ditekan.</li>
+            <li>Pengguna yang sudah pernah memberi <em>Like</em> pada suatu promosi tidak dapat mengulang <em>Like</em> pada promosi yang sama selama masa jeda <strong>3 bulan (90 hari)</strong> agar pengiklan mendapatkan jangkauan audiens unik yang berkualitas.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 3. REWARD & SANKSI -->
+      <article class="acc-item" data-acc-item>
+        <button type="button" class="acc-trigger" aria-expanded="false">
+          <div class="acc-left">
+            <span class="acc-icon amber">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="6"/>
+                <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/>
+              </svg>
+            </span>
+            <div class="acc-title-wrap">
+              <span class="acc-title">Reward &amp; Sanksi</span>
+              <span class="acc-sub">Ketentuan imbalan freelance dan sanksi perbedaan nama rekening (batas 3 hari kerja)</span>
+            </div>
+          </div>
+          <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+        <div class="acc-panel">
+          <h3>1. Ketentuan Reward (Imbalan Pekerja Lepas)</h3>
+          <ul>
+            <li>Pengguna berstatus <em>freelance</em> akan memperoleh penambahan saldo poin ke Dompet akun setiap kali menyelesaikan pembukaan promosi hingga hitungan detik terpenuhi dan menekan tombol <em>Like</em> secara sah.</li>
+            <li>Saldo poin hanya dapat diajukan pencairannya setelah mencapai batas minimal pencairan sebesar <strong>Rp20.000</strong> pada menu Dompet.</li>
+          </ul>
+
+          <h3>2. Sanksi Perbedaan Nama Rekening (Wajib Perbaikan Maksimal 3 Hari Kerja)</h3>
+          <div class="notice-box danger">
+            <strong>Sanksi Mutlak Ketidaksesuaian Nama Rekening:</strong><br />
+            Apabila pengguna mengajukan penarikan dana menggunakan <strong>nama pemilik rekening yang berbeda dengan nama pendaftaran akun dengan alasan apa pun</strong> (termasuk menggunakan rekening orang tua, pasangan, kerabat, teman, atau kesalahan penulisan nama), maka:<br /><br />
+            1. Pengajuan pencairan <strong>otomatis ditolak/ditahan</strong> oleh sistem verifikasi.<br />
+            2. Pengguna <strong>wajib memperbaiki dan melengkapi data/rekening yang sesuai dalam waktu maksimal 3 (tiga) hari kerja</strong>.<br />
+            3. Apabila sampai batas waktu <strong>3 hari kerja</strong> tersebut pengguna belum memperbaiki atau melengkapi kesesuaian nama rekening, maka <strong>seluruh saldo poin terkait otomatis dibatalkan/hangus dari akun pengguna dan dikembalikan ke tempat semula, yaitu kepada orang-orang (para pengiklan) yang memberikan iklan tersebut</strong>.
+          </div>
+
+          <h3>3. Sanksi Kecurangan &amp; Pelanggaran Aturan</h3>
+          <ul>
+            <li>Penggunaan bot, skrip otomatis, emulator massal, VPN manipulatif, pembuatan akun ganda oleh satu orang, atau upaya manipulasi sistem akan dikenakan sanksi pemblokiran akun permanen dan pembatalan saldo poin.</li>
+            <li>Seluruh pengguna tunduk dan patuh pada keputusan hasil audit serta verifikasi tim Grufind.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 4. TATA CARA (GABUNG JADI 1) -->
+      <article class="acc-item" data-acc-item>
+        <button type="button" class="acc-trigger" aria-expanded="false">
+          <div class="acc-left">
+            <span class="acc-icon purple">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <polygon points="10 8 16 12 10 16 10 8"/>
+              </svg>
+            </span>
+            <div class="acc-title-wrap">
+              <span class="acc-title">Tata Cara (Daftar, Kerjakan Like, Pasang Iklan, Tarik Dana &amp; Lainnya)</span>
+              <span class="acc-sub">Panduan lengkap seluruh langkah penggunaan fitur Grufind dalam satu bagian</span>
+            </div>
+          </div>
+          <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+        <div class="acc-panel">
+          <h3>1. Tata Cara Daftar Akun &amp; Mengatur Profil</h3>
+          <ol>
+            <li>Ketuk menu <strong>Masuk / Akun</strong> di bagian kanan bawah layar.</li>
+            <li>Pilih tab pendaftaran lalu isi <strong>Nama Lengkap (wajib sama persis dengan nama di rekening bank Anda)</strong>, email aktif, kata sandi, tempat dan tanggal lahir, jenis kelamin, provinsi/kota domisili, dan nomor HP aktif.</li>
+            <li>Simpan pendaftaran. Sistem akan otomatis membuatkan <strong>ID Otomatis</strong> publik untuk akun Anda.</li>
+          </ol>
+
+          <h3>2. Tata Cara Mengerjakan Like Promosi (Freelance)</h3>
+          <ol>
+            <li>Masuk ke akun Anda dan buka halaman <strong>Beranda</strong>.</li>
+            <li>Gunakan pilihan filter <strong>Semua Promosi</strong> atau <strong>Like Promosi</strong> untuk melihat promosi yang tersedia bagi kriteria akun Anda.</li>
+            <li>Ketuk tombol <strong>Buka Postingan Iklan</strong> pada kartu promosi, baca deskripsi hingga penghitung 5 detik selesai, lalu tekan tombol <strong>Like Postingan Ini</strong> agar poin tercatat ke Dompet Anda.</li>
+          </ol>
+
+          <h3>3. Tata Cara Pasang Iklan, Edit, Hapus &amp; Lanjutkan Kampanye</h3>
+          <ol>
+            <li>Buka menu <strong>Pasang</strong> pada navigasi bawah layar.</li>
+            <li>Isi judul promosi, deskripsi lengkap, unggah foto/banner produk (maksimal 4 foto), tentukan target lokasi, jenis kelamin, rentang usia, serta nominal deposit (minimal <strong>Rp20.000</strong>).</li>
+            <li>Kirim kampanye dan selesaikan konfirmasi deposit agar diverifikasi Admin.</li>
+            <li><strong>Edit &amp; Hapus:</strong> Selama status iklan masih <em>Menunggu Verifikasi</em>, Anda dapat menekan tombol <strong>Edit</strong> atau <strong>Hapus</strong>. Setelah diverifikasi <em>Aktif</em>, iklan terkunci dan tidak dapat diedit/dihapus.</li>
+            <li><strong>Lanjutkan Kampanye:</strong> Jika kampanye sudah selesai dan kuotanya habis, gunakan tombol <strong>Lanjutkan Kampanye</strong> atau <strong>Edit</strong> pada daftar kampanye Anda untuk menggunakannya kembali.</li>
+          </ol>
+
+          <h3>4. Tata Cara Tarik Dana (Pencairan Saldo Dompet)</h3>
+          <ol
