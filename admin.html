@@ -1105,7 +1105,10 @@
 
       try {
         const adminSnap = await get(ref(db, `admins/${user.uid}`));
-        if (adminSnap.exists() && adminSnap.val() === true) {
+        const val = adminSnap.val();
+        const isAdmin = val === true || val === "true";
+
+        if (adminSnap.exists() && isAdmin) {
           clearLoginError();
           adminLoginView.style.display = "none";
           adminDashboardView.style.display = "block";
@@ -1114,7 +1117,7 @@
           adminDashboardView.style.display = "none";
           adminLoginView.style.display = "block";
           await signOut(auth);
-          showLoginError("Akun ini tidak memiliki hak akses admin.");
+          showLoginError(`Akun ini tidak memiliki hak akses admin. (UID: ${user.uid}, nilai: ${String(val)})`);
         }
       } catch (err) {
         adminDashboardView.style.display = "none";
